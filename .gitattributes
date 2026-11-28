@@ -1,0 +1,19 @@
+* text=auto
+
+# Figures are read by the documentation page byte-for-byte; never touch them.
+docs/img/*.png binary
+docs/img/*.jpg binary
+docs/img/*.gif binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+
+# Binary 3D payloads.
+*.glb binary
+*.gltf binary
+*.ply binary
+*.splat binary
+*.safetensors binary
+*.pt binary
+*.pth binary

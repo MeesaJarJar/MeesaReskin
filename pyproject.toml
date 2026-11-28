@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spz-tex"
+version = "0.1.0"
+description = "Prompt-to-texture CLI for arbitrary meshes, ported from StableProjectorz's projection pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+dependencies = [
+    "numpy>=1.24",
+    "trimesh>=4.0",
+    "pillow>=10.0",
+    "requests>=2.31",
+    # Ingestion extras.  They are imported lazily: a plain UV-mapped mesh run
+    # never imports open3d, and only UV-less meshes touch xatlas / only PLY
+    # payloads touch plyfile.  Kept as hard dependencies so `pip install
+    # spz-tex` can accept every advertised input without extra steps.
+    "open3d>=0.18",  # point-cloud / gaussian-splat Poisson reconstruction
+    "xatlas>=0.0.9",  # UV unwrapping for meshes without texture coordinates
+    "plyfile>=1.0",  # reading point-cloud / splat PLY vertex payloads
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+spz-tex = "spz_tex.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["spz_tex*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

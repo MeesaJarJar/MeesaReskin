@@ -1,0 +1,24 @@
+# Runtime dependencies for spz_ctl (the standalone depth-ControlNet service).
+#
+# NOTHING TO INSTALL.  spz_ctl is meant to run inside the Forge venv, which
+# already contains every package below.  This file documents the minimum set so
+# the service can be reproduced elsewhere; pin the versions that match your
+# weights and GPU.
+#
+# Tested interpreter (the Forge venv, pointed at with SPZ_FORGE_VENV):
+#   <forge>/webui/venv/Scripts/python.exe
+#   Python 3.10.6, CUDA 12.8 build of torch, RTX 4070 (12 GB)
+#
+# torch==2.7.1+cu128          # CUDA runtime + Generator/manual_seed
+# diffusers==0.29.2           # ControlNetModel.from_single_file, SD1.5 pipelines
+# transformers==4.44.0        # CLIP text encoder/tokenizer
+# accelerate>=0.26            # low-memory single-file loading path
+# safetensors>=0.4            # .safetensors checkpoint reader
+# pillow>=10.0                # PNG encode/decode for the API payloads
+# numpy>=1.24                 # diffusers image preprocessing
+# fastapi>=0.100              # HTTP routes
+# uvicorn>=0.23               # ASGI server
+# pydantic>=1.10             # FastAPI request models
+#
+# spz_tex itself (the CLI that talks to this service) needs numpy, trimesh,
+# pillow and requests only; see ../requirements.txt.

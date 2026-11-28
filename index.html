@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeesaReskin — prompt-to-texture for any 3D asset</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Cpath d='M8 22V10l5 8 5-8v12' stroke='%235eb0ef' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='21' r='3' fill='%233fb950'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3441;
+    --fg:#d7dee8; --dim:#8b99ab; --accent:#5eb0ef; --good:#3fb950;
+    --warn:#d29922; --bad:#f85149; --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 24px 96px}
+  header{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:40px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  h1{font-size:34px;line-height:1.25;margin:10px 0 12px;font-weight:650;letter-spacing:-.02em}
+  h1 code{font-size:0.82em}
+  .sub{color:var(--dim);font-size:17px;max-width:74ch;margin:0}
+  h2{font-size:22px;margin:60px 0 6px;font-weight:640;letter-spacing:-.01em}
+  h2 .num{color:var(--line);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:700}
+  h3{font-size:15px;margin:34px 0 8px;color:var(--accent);font-weight:640;text-transform:uppercase;letter-spacing:.07em}
+  h4{font-size:15px;margin:22px 0 6px;font-weight:640}
+  p{max-width:80ch}
+  a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:.15em .4em;border-radius:4px;border:1px solid var(--line)}
+  pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.55}
+  pre code{background:none;border:0;padding:0;font-size:inherit}
+  .lede{color:var(--dim);margin-top:6px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:20px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card .k{color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  .card .v{font-size:21px;font-weight:640;margin-top:6px;font-variant-numeric:tabular-nums}
+  .card .n{color:var(--dim);font-size:13px;margin-top:4px}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th{text-align:left;color:var(--dim);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line);padding:9px 12px 9px 0;font-weight:600}
+  td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+  td:first-child{white-space:nowrap}
+  tbody tr:hover{background:#12171f}
+  .ok{color:var(--good)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+  .pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.05em;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);text-transform:uppercase}
+  .pill.ok{color:var(--good);border-color:#23532e;background:#0f2415}
+  .pill.bad{color:var(--bad);border-color:#5b2323;background:#23100f}
+  .pill.warn{color:var(--warn);border-color:#4d3a12;background:#231b08}
+  .flow{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:22px 0;font-family:var(--mono);font-size:13px;line-height:1.8;color:var(--dim);overflow-x:auto}
+  .flow b{color:var(--fg);font-weight:600}
+  .flow .hl{color:var(--accent)}
+  .note{border-left:3px solid var(--warn);background:#1a1608;padding:14px 18px;border-radius:0 8px 8px 0;margin:20px 0}
+  .note.bad{border-color:var(--bad);background:#1d1010}
+  .note.ok{border-color:var(--good);background:#0e1a12}
+  .note p{margin:0;font-size:14.5px}
+  .note p+p{margin-top:8px}
+  ul{max-width:82ch} li{margin:5px 0}
+  footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+  .toc{columns:2;column-gap:32px;font-size:14px;margin:18px 0 0}
+  .toc a{display:block;padding:3px 0;text-decoration:none;color:var(--dim)}
+  .toc a:hover{color:var(--accent)}
+
+  /* figures */
+  figure{margin:26px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  figure img,figure video{display:block;width:100%;height:auto;border-radius:6px;background:#0a0d12}
+  figcaption{color:var(--dim);font-size:13.5px;line-height:1.55;margin-top:10px}
+  figcaption b{color:var(--fg);font-weight:600}
+  .duo{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  .duo figure{margin:0}
+  .trio{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+  .trio figure{margin:0;padding:10px}
+  .trio figcaption{font-size:12.5px}
+  .stat{font-family:var(--mono);font-size:12px;color:var(--dim);display:block;margin-top:4px}
+  .kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600;margin:0 0 2px}
+
+  /* hero */
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(145deg,#1b2532,#0f151d);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:var(--accent);font-size:15px;letter-spacing:-.03em}
+  .brand .who{font-size:12.5px;color:var(--dim);letter-spacing:.04em}
+  .brand .who b{color:var(--fg);font-weight:600;letter-spacing:0}
+  .hero-links{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 0}
+  .hero-links a{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:550;text-decoration:none;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 13px;transition:border-color .15s,background .15s}
+  .hero-links a:hover{border-color:#3a4a5e;background:var(--panel2)}
+  .hero-links a.primary{background:#14304a;border-color:#24557f;color:#cfe8ff}
+  .hero-links a.primary:hover{background:#183a59}
+  .hero-links .ico{opacity:.75;font-size:14px}
+  @media(max-width:700px){.duo,.trio{grid-template-columns:1fr}.toc{columns:1}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <div class="mark">MR</div>
+    <div class="who">
+      <b>MeesaReskin</b><br>
+      by MeesaJarJar · AGPL-3.0
+    </div>
+  </div>
+  <h1>Anything you can model, you can reskin.</h1>
+  <p class="sub">
+    One command takes a mesh, a UV-less scan, a Gaussian splat or a rigged animated GLB, and returns a
+    textured asset: <b>prompt in, albedo out</b>. Depth-conditioned Stable Diffusion, projected into UV
+    space, baked, seam-blended, optionally occluded and retopologised — with no Unity, no DCC and no
+    cloud API. The approach is ported from Igor Aherne's StableProjectorz; this is the standalone
+    Python reimplementation.
+  </p>
+  <div class="hero-links">
+    <a class="primary" href="https://github.com/MeesaJarJar/MeesaReskin"><span class="ico">◆</span> Source on GitHub</a>
+    <a href="https://meesajarjar.github.io/MeesaReskin/"><span class="ico">▸</span> Live documentation</a>
+    <a href="#worked"><span class="ico">▸</span> See a worked example</a>
+    <a href="#cli"><span class="ico">▸</span> CLI reference</a>
+  </div>
+  <nav class="toc">
+    <a href="#what">1 · What MeesaReskin is</a>
+    <a href="#stack">2 · Tech stack</a>
+    <a href="#how">3 · How it works</a>
+    <a href="#cli">4 · The CLI</a>
+    <a href="#evidence">5 · Visual evidence</a>
+    <a href="#bakeoff">6 · Bake-off</a>
+    <a href="#round2">7 · Experiments</a>
+    <a href="#worked">8 · Worked examples</a>
+    <a href="#numbers">9 · Performance</a>
+    <a href="#bugs">10 · Bugs found</a>
+    <a href="#limits">11 · Limitations</a>
+    <a href="#run">12 · Running it</a>
+  </nav>
+</header>
+
+<h2 id="what"><span class="num">01</span>What MeesaReskin is</h2>
+<p class="lede"><code>github.com/MeesaJarJar/MeesaReskin</code> · CLI <code>spz-tex</code> · GNU AGPL-3.0</p>
+
+<p>
+  A command-line tool that gives a 3D asset a new surface from a text prompt. You point it at a model,
+  describe the material you want, and it renders the object from several angles, generates
+  depth-conditioned images of that material, projects them back into the model's UV space, and writes
+  a finished texture plus a textured <code>.glb</code>/<code>.obj</code>.
+</p>
+<p>
+  Four inputs, one command: <b>ordinary meshes</b>, meshes with <b>no UVs</b>, <b>Gaussian-splat point
+  clouds</b>, and <b>rigged animated GLBs</b> — where the texture is spliced in without touching the
+  skeleton. It is local-first: the only backend is a Stable Diffusion WebUI you run yourself, and the
+  tool ships an optional standalone ControlNet service for when that UI's ControlNet is unavailable.
+</p>
+<p>
+  Everything on this page is measured on real runs, including the failures. Where a feature did not
+  earn its cost, it says so.
+</p>
+
+<div class="grid">
+  <div class="card"><div class="k">Inputs</div><div class="v">4 kinds</div><div class="n">mesh · UV-less · splat · rigged GLB</div></div>
+  <div class="card"><div class="k">Outputs</div><div class="v">GLB + OBJ</div><div class="n">atlas PNG · PBR maps · preview · turntable</div></div>
+  <div class="card"><div class="k">Backends</div><div class="v">2</div><div class="n">A1111/Forge, or the bundled <code>spz_ctl</code> service</div></div>
+  <div class="card"><div class="k">Tests</div><div class="v">319</div><div class="n">offline by default; live paths opt-in</div></div>
+</div>
+
+<h3>Origin and credit</h3>
+<p>
+  The projection approach — render depth from the mesh, generate a depth-conditioned image, bake it
+  back into UVs, blend multiple points of view — comes from <b>StableProjectorz</b> by
+  <b>Igor Aherne</b> (<a href="https://github.com/IgorAherne/StableProjectorz">github.com/IgorAherne/StableProjectorz</a>,
+  AGPL-3.0). That project is a Unity application; this is a standalone Python reimplementation of the
+  pipeline, plus the parts a CLI needs: automatic unwrapping, splat reconstruction, retopology, and
+  in-place retexturing of skinned models. Section 2 describes the Unity original as the reference this
+  was ported from.
+</p>
+
+<h2 id="stack"><span class="num">02</span>Tech stack</h2>
+<table>
+  <thead><tr><th>MeesaReskin</th><th></th></tr></thead>
+  <tbody>
+    <tr><td>Runtime</td><td>Python ≥ 3.10 (tested 3.12); pure CPU for all geometry — no GPU needed except diffusion</td></tr>
+    <tr><td>Core</td><td><code>numpy</code>, <code>trimesh</code>, <code>pillow</code>, <code>requests</code>, <code>scipy</code></td></tr>
+    <tr><td>Optional</td><td><code>xatlas</code> (unwrapping), <code>open3d</code> (Poisson / quadric), <code>plyfile</code> (splats), <code>pygltflib</code> (rigged GLB surgery) — imported lazily, so plain mesh runs never touch them</td></tr>
+    <tr><td>Backends</td><td>A1111/Forge on <code>:7860</code>, or the bundled <code>spz_ctl</code> FastAPI + diffusers service on <code>:7861</code></td></tr>
+    <tr><td>Rendering</td><td>Own numpy rasteriser and soft preview renderer; Blender/Cycles only for documentation sheets</td></tr>
+  </tbody>
+</table>
+
+<h3>The Unity original (reference)</h3>
+<p class="lede">
+  StableProjectorz v2.4.5 — the application this pipeline was ported from. Everything below describes
+  that codebase, not MeesaReskin.
+</p>
+<table>
+  <tbody>
+    <tr><td>Engine</td><td>Unity <b>6000.2.6f2</b> (Unity 6.2), Built-in Render Pipeline, gamma colour space</td></tr>
+    <tr><td>Language</td><td>C# (namespace <code>spz</code>), HLSL/Cg, compute shaders. No Boo, no JS, no UI Toolkit</td></tr>
+    <tr><td>UI</td><td>uGUI + TextMeshPro only. 43 hand-rolled widgets; zero <code>.uxml</code>/<code>.uss</code> files</td></tr>
+    <tr><td>Key packages</td><td>Newtonsoft JSON, Input System, Unity FBX exporter (Autodesk SDK), Burst, Mathematics</td></tr>
+    <tr><td>Vendored</td><td>AssimpNetter (3D import, native DLLs committed), SimpleFileBrowser, Voxell UnityNLP/UnityAI/UnityUtil</td></tr>
+    <tr><td>Architecture</td><td>84 singletons + ~50 additively loaded scenes + a frame-ordered callback bus + a string-keyed event registry</td></tr>
+    <tr><td>Its backends</td><td>SD WebUI on <code>:7860</code> (<code>/sdapi/v1/*</code>, <code>/controlnet/*</code>), 3D server on <code>:7960</code></td></tr>
+  </tbody>
+</table>
+
+<h2 id="how"><span class="num">03</span>How the app works</h2>
+
+<p>
+  The important insight about the texturing pipeline — and the thing that makes it portable to a
+  CLI — is that <b>there is no depth-based 3D reconstruction</b>. Depth is rendered <i>from the
+  existing mesh</i>, used only as ControlNet conditioning and as a visibility mask. The geometry
+  never changes; only the texture does.
+</p>
+
+<div class="flow">
+<b>model.obj</b> ──▶ <span class="hl">Assimp import</span> → sub-meshes with 16-bit IDs, UDIM scan, original bytes cached
+     │
+     ├─▶ <span class="hl">View camera</span>      → high-res view + depth (mesh picking)<br>
+     ├─▶ <span class="hl">Depth camera</span>     → linear 0..1 depth ramp  ──┐<br>
+     ├─▶ <span class="hl">Content camera</span>   → flat-shaded reference       ├─▶ ControlNet input<br>
+     └─▶ <span class="hl">Normals camera</span>   → camera-space normals      ──┘<br>
+     │
+     ▼
+<span class="hl">payload maker</span> → POST /sdapi/v1/txt2img  { prompt, sampler, CFG, seed, alwayson_scripts.controlnet }
+     │
+     ▼
+<span class="hl">base64 images</span> → GenData2D  (image + the exact payload + camera POV that made it)
+     │
+     ▼
+<span class="hl">ProjectorCamera</span> → per-POV visibility masks (render → dilate → per-pixel alignment pass)
+     │                → "shine" the image into UV space, one Texture2DArray slice per UDIM
+     ▼
+<span class="hl">compositor</span> → base colour + projections + brush layers + baked AO + 5px seam dilation
+     │
+     ▼
+<span class="hl">export</span> → per-UDIM PNGs · FBX · .spz project (JSON + PNG sidecars)
+</div>
+
+<h3>The two tricks worth stealing</h3>
+<ul>
+  <li><b>UV-space projection, not screen-space splatting.</b> Triangles are rasterised using their
+      UVs as screen coordinates; each texel interpolates a world position, projects back into the
+      rendered view, and is weighted by <code>dot(normal, to_camera)^n</code>. That is a texture
+      bake — no holes, correct on oblique angles.</li>
+  <li><b>Weighted multi-POV accumulation.</b> Several camera angles write into the same atlas and are
+      blended by facing weight, so the back of the model gets covered without hard seams. A 5px
+      dilation pass then bleeds colour across island borders.</li>
+</ul>
+
+<h2 id="cli"><span class="num">04</span>The CLI: <code>spz-tex</code></h2>
+
+<p>
+  A standalone Python package at <code>D:\repos\spz-texture-cli</code> that reimplements those ideas
+  without Unity, without a GPU, and without a project file.
+</p>
+
+<pre><code>spz-tex model.obj -p "rusted iron with green paint, game texture" -o out/barrel --views 6</code></pre>
+
+<h3>Module map</h3>
+<table>
+  <thead><tr><th>Module</th><th>Responsibility</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><code>geometry.py</code></td><td>Load, validate, unweld UV seams, UDIM tile detection and atlas packing, GLB + OBJ export</td><td>trimesh; exports at the model's <b>original scale</b></td></tr>
+    <tr><td><code>coverage.py</code></td><td>Auto-framing and the whole-object camera sweep</td><td>n−2 ring at +12°, plus near-top and near-bottom poles</td></tr>
+    <tr><td><code>camera.py</code></td><td>View/projection matrices, project points, invert depth back to world space</td><td>linear depth convention, round-trip error 6.8e-4</td></tr>
+    <tr><td><code>renderer.py</code></td><td>CPU rasteriser producing depth, world normals and world position per pixel</td><td>no backface culling; sub-pixel triangles culled in a prepass</td></tr>
+    <tr><td><code>a1111.py</code> <code>payload.py</code></td><td>WebUI client, ControlNet unit, distilled-CFG handling, model discovery</td><td>one ControlNet unit, auto-picked depth model</td></tr>
+    <tr><td><code>probe.py</code></td><td>Detects whether the server actually honours ControlNet</td><td>gradient vs. inverse, cached, never raises</td></tr>
+    <tr><td><code>spz_ctl/</code></td><td>Optional standalone depth-ControlNet service — FastAPI + diffusers, run from Forge's venv on :7861</td><td>fallback that cannot be broken by a Forge update</td></tr>
+    <tr><td><code>project.py</code></td><td>The bake: UV-space rasterisation, visibility test, facing weight, seam dilation</td><td>order-independent weighted average across views</td></tr>
+    <tr><td><code>cli.py</code></td><td>Orchestration, progress, export, exit codes</td><td>injectable client, so tests run offline</td></tr>
+  </tbody>
+</table>
+
+<h3>Key options</h3>
+<table>
+  <thead><tr><th>Flag</th><th>Default</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>-p</code> prompt</td><td>required</td><td>what the texture should be</td></tr>
+    <tr><td><code>--views</code></td><td>6</td><td>cameras around the model, or <code>auto</code> for greedy area coverage — see §6</td></tr>
+    <tr><td><code>--res</code></td><td>1024</td><td>render and generation resolution</td></tr>
+    <tr><td><code>--atlas</code></td><td>2048</td><td>baked texture size</td></tr>
+    <tr><td><code>--steps</code> / <code>--cfg</code></td><td>28 / 7.0</td><td>sampling quality</td></tr>
+    <tr><td><code>--seed</code></td><td>random, reused</td><td>one seed for every view keeps the style coherent</td></tr>
+    <tr><td><code>--format</code></td><td>both</td><td><code>glb</code>, <code>obj</code> or both</td></tr>
+    <tr><td><code>--mode</code></td><td>auto</td><td><code>controlnet</code> (depth-conditioned) or <code>img2img</code> (normals-guided); <code>auto</code> probes which one the server actually honours</td></tr>
+    <tr><td><code>--denoise</code></td><td>0.70</td><td>img2img strength — see the sweep in §5.3 for why this is a compromise</td></tr>
+    <tr><td><code>--require-controlnet</code></td><td>off</td><td>hard-fail instead of falling back when the server ignores ControlNet</td></tr>
+    <tr><td><code>--dry-run</code></td><td>off</td><td>render + save depth maps, no server calls</td></tr>
+    <tr><td><code>--refine N</code></td><td>0</td><td>gap-targeted inpaint passes; measured to cost more than it returns — see §6</td></tr>
+    <tr><td><code>--style "…"</code></td><td>—</td><td>material text composed once so every view receives identical wording</td></tr>
+    <tr><td><code>--preview</code></td><td>on</td><td>lit orbit contact sheet, no Blender needed</td></tr>
+    <tr><td><code>--pbr</code> / <code>--udim-files</code></td><td>off</td><td>derived roughness/height/metallic maps; per-tile side-cars + manifest</td></tr>
+    <tr><td><code>--seam-blend</code></td><td>on</td><td>gradient-domain relaxation across view boundaries — the biggest measured win</td></tr>
+    <tr><td><code>--ao</code></td><td>off</td><td>bake ray-cast ambient occlusion into the albedo (+10 s)</td></tr>
+    <tr><td><code>--auto-prompt</code></td><td>off</td><td>caption the mesh with BLIP and use it as the prompt; prints it for editing</td></tr>
+    <tr><td><code>--grow</code></td><td>off</td><td>experimental autoregressive texturing; buys detail, costs ~50% more time</td></tr>
+    <tr><td><code>--host</code> / <code>--port</code></td><td>127.0.0.1:7860</td><td>any A1111-compatible backend — Forge, or the bundled <code>spz_ctl</code> service on :7861</td></tr>
+  </tbody>
+</table>
+
+<h3>What it accepts — meshes, UV-less meshes, and splats</h3>
+
+<p>
+  The front door is <code>spz_tex/ingest.py</code>. Three input kinds, chosen automatically:
+</p>
+
+<table>
+  <thead><tr><th>Input</th><th>What happens</th><th>Measured</th></tr></thead>
+  <tbody>
+    <tr><td>Mesh with UVs</td><td>Straight through; no extra imports touched</td><td>the whole pipeline above</td></tr>
+    <tr><td>Mesh <b>without</b> UVs</td><td><code>xatlas</code> parametrisation, applied automatically</td><td>25 ms on the barrel; 28 charts; coherent bake</td></tr>
+    <tr><td>Point cloud / <b>3DGS splat</b></td><td>outlier + opacity filter → normals → Poisson → density trim → decimate → <b>box unwrap</b></td><td>150k points → 248k faces in ~16 s; 16 charts; unwrap 0.7 s</td></tr>
+  </tbody>
+</table>
+
+<p>
+  Splats need a different unwrapper because any chart-based algorithm shreds a marching-cubes
+  surface: <code>xatlas</code> produced <b>7,559 charts</b> (median 3 faces), Blender's Smart UV
+  Project <b>31,055</b>, and Blender's voxel remesh crashes outright on this mesh. So reconstructions
+  use per-face dominant-axis projection into a 3×2 atlas, which cannot fragment — <b>16 charts</b>,
+  0.7 s.
+</p>
+
+<figure>
+  <img src="docs/img/22-splat.jpg" alt="Atlas baked from a Poisson reconstruction before and after fixing inverted normals">
+  <figcaption>
+    <b>The splat bug, before and after.</b> Left: confetti — small blocky colour squares. Right: six
+    continuous panels. The cause was not the unwrap, the bake or the art: the Poisson mesh came back
+    <b>inside-out</b> (signed volume −800,754; only 26.2% of faces pointing outward), so the baker's
+    <code>facing &gt; 0</code> gate discarded ~72% of the visible surface and kept only crease noise.
+    Flipping each shell whose signed volume is negative fixed it.
+    <span class="stat">coverage 29.1% → 77.3% · painted per face 0.35 → 0.94 · texels below 1% median weight 3.9% → 0.9%</span>
+  </figcaption>
+</figure>
+
+<div class="note">
+  <p><b>What splats still cost you.</b> Poisson <i>invents</i> the surface: thin structures fuse or
+     vanish, and a splat of foliage will not survive. The bag reconstruction is a genus-~470 sponge,
+     and box projection is non-injective — 22% of UV texels are claimed by opposing layers — so the
+     texture is approximate wherever front and back fold onto the same cell. Use a 2048 atlas for
+     reconstructed inputs: at 1024 there is under one painted texel per face, which caps sharpness.
+     Four views also leave the usual unseen-surface holes.</p>
+</div>
+
+<h2 id="evidence"><span class="num">05</span>Visual evidence</h2>
+
+<p>
+  All runs below use seed <code>20261125</code>, checkpoint
+  <code>realisticvisionv51_v51vae [5acf2d4c43]</code>, sampler DPM++ 2M / Karras, on
+  <code>barrel.obj</code> from StableProjectorz's own test meshes (259 verts, 366 faces) unless
+  stated otherwise.
+</p>
+
+<figure>
+  <img src="docs/img/10-overview.jpg" alt="Four-stage pipeline contact sheet: depth map, normals render, generated art, baked atlas">
+  <figcaption>
+    <b>The whole pipeline in four frames.</b> Depth is rendered from the mesh (top left) and is what
+    a working ControlNet would condition on. Because this server ignores ControlNet, the tool instead
+    feeds the camera-space normals render (top right) to <code>img2img</code>. The model returns a
+    painted vessel (bottom left) which is then baked into UV space (bottom right) — the islands are
+    the barrel's own unwrap, and the right-hand band is the part of the atlas no camera saw, so it
+    stays empty.
+  </figcaption>
+</figure>
+
+<h3>5.1 · What the geometry passes look like</h3>
+
+<div class="duo">
+  <figure>
+    <img src="docs/img/01-depth.png" alt="Linear depth map of the barrel">
+    <figcaption>
+      <b>Depth, 512².</b> Linear near→far ramp, exactly the encoding StableProjectorz's
+      <code>Depth_UserCamera</code> produces and ControlNet was trained on.
+      <span class="stat">0.0 = near plane · 1.0 = far · background exactly 0</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="docs/img/02-normals.png" alt="Camera-space normals render">
+    <figcaption>
+      <b>Normals, camera-relative.</b> Encoded as <code>0.5·(n+1)</code> per channel. Used as the
+      <code>img2img</code> init image, and also a valid ControlNet input on a working server.
+      <span class="stat">background (128,128,255) · surface varies blue→magenta→cyan</span>
+    </figcaption>
+  </figure>
+</div>
+
+<h3>5.2 · What happens when conditioning is missing</h3>
+
+<p>
+  Same mesh, same camera, same seed, same prompt. The only difference is that the left image was
+  generated with the normals render as an init image, and the right one was generated through the
+  ControlNet path that this server silently discards.
+</p>
+
+<div class="duo">
+  <figure>
+    <img src="docs/img/03-art-img2img.png" alt="Generated art via img2img from normals, denoise 0.70">
+    <figcaption>
+      <b><code>img2img</code>, denoise 0.70.</b> Riveted, painted metal that roughly follows the
+      silhouette — though at 0.70 it also invents sky and a ground plane.
+      <span class="stat">mean |art − normals| 47–54 / 255 · edge corr 0.02</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="docs/img/04-art-txt2img.png" alt="Generated art with dead ControlNet">
+    <figcaption>
+      <b>Dead ControlNet, plain txt2img.</b> A complete scene: barrel in a grassy field with a
+      vignette. Nothing in it knows where the object is.
+      <span class="stat">mean |art − normals| 95–96 / 255 · edge corr −0.02</span>
+    </figcaption>
+  </figure>
+</div>
+
+<figure>
+  <img src="docs/img/06-atlas-dead-controlnet.png" alt="UV atlas baked from the dead-ControlNet run, showing grass and horizon smeared into the islands">
+  <figcaption>
+    <b>Why that matters, baked.</b> Projecting the geometry-blind image writes three copies of the
+    whole barrel-plus-grass into the UV islands. Horizon and sky end up as texture. This is the
+    failure the probe exists to prevent — and the reason the tool refuses to pretend ControlNet
+    worked.
+  </figcaption>
+</figure>
+
+<h3>5.3 · The denoise compromise</h3>
+
+<p>
+  This sweep documents the <b>fallback</b> path, taken before the ControlNet payload was fixed:
+  without conditioning, denoise has to do two jobs at once — keep the object's shape, and replace
+  the blue/purple normals with actual material. Those pull in opposite directions. With depth
+  ControlNet working, the shape no longer depends on denoise, so the trade-off largely disappears.
+</p>
+
+<figure>
+  <img src="docs/img/07-denoise-sweep.jpg" alt="Three atlases side by side at denoise 0.55, 0.70 and 0.85">
+  <figcaption>
+    <b>The sweep, left to right.</b> 0.55 keeps the geometry almost perfectly but barely paints —
+    it is mostly normal-map colour, unusable as a texture. 0.70 is the default: recognisable painted
+    metal, some scene bleed. 0.85 re-imagines whole barrels and a wooden background; the silhouette
+    is gone.
+  </figcaption>
+</figure>
+
+<table>
+  <thead><tr><th>Run</th><th>mean |art − normals|</th><th>Sobel edge corr.</th><th>Atlas mean RGB</th><th>Read</th></tr></thead>
+  <tbody>
+    <tr><td><code>img2img</code> 0.55</td><td><b>12.0–12.6</b></td><td><b>0.25–0.36</b></td><td>112, 106, 196</td><td class="warn">most shape-faithful, but it is a normal map, not a texture</td></tr>
+    <tr><td><code>img2img</code> 0.70</td><td>47.2–53.6</td><td>−0.005 … 0.022</td><td>90, 75, 100</td><td class="ok">the usable compromise — what the default picks</td></tr>
+    <tr><td><code>img2img</code> 0.85</td><td>73.9–78.1</td><td>−0.043 … 0.016</td><td>97, 86, 78</td><td class="bad">object re-invented</td></tr>
+    <tr><td>dead ControlNet</td><td>95.5–96.2</td><td>−0.024</td><td>120, 115, 96</td><td class="bad">geometry-blind; worst of all four</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <p><b>Honest reading:</b> on the fallback path, no denoise value both preserves the shape <i>and</i>
+     produces a clean material — 0.70 is the least-bad point, not a good point. That is exactly why
+     fixing the ControlNet payload mattered more than any tuning here: once depth conditioning
+     actually arrives, the silhouette stops being denoise's job.</p>
+</div>
+
+<h3>5.4 · A whole object: six views, 2048 atlas</h3>
+
+<figure>
+  <img src="docs/img/08-bag-hero.jpg" alt="Baked leather bag atlas with brass buckles and stitching">
+  <figcaption>
+    <b><code>travellers_leather_bag.obj</code> — 2,306 faces, 6 cameras, 1024² per view, 16 steps.</b>
+    Leather panels, stitched seams, straps and brass buckles all land in the right islands, and the
+    multi-view blend covers front, back and both sides. Regions the diffusion pass left as backdrop
+    are rejected by the art mask and filled from neighbouring leather rather than baked as lavender.
+    <span class="stat">185 s total · ~29 s generation per view · 0.5 s bake per view · 86.8% atlas coverage · 73.4% non-background texels</span>
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="docs/img/05-atlas-img2img-070.png" alt="Barrel atlas at denoise 0.70 with three views blended">
+  <figcaption>
+    <b>Barrel, 3 views, same settings at 512².</b> The barrel is rotationally symmetric, so three
+    cameras see only ~74% of its surface — the right-hand third of the atlas is legitimately empty.
+    Note the sky and sand from the generated art continuing into the lower island.
+    <span class="stat">14.7 s · 53.3% atlas coverage · 36.7% non-background texels</span>
+  </figcaption>
+</figure>
+
+<h3>5.5 · UDIM models</h3>
+
+<figure>
+  <img src="docs/img/09-udim-atlas.png" alt="Three UDIM tiles flattened into a 2x2 atlas">
+  <figcaption>
+    <b>Three UDIM tiles, flattened into one 2×2 atlas.</b> The source model uses tiles 1001–1003;
+    each is packed into a quadrant and the exported GLB's UVs are remapped into
+    <code>[0.008, 0.992]</code>. The result is smeared because this sphere's polar UV unwrap stretches
+    badly — an artefact of the source mesh, not the projection. Shown for completeness rather than
+    as a beauty shot.
+    <span class="stat">13.4 s · 3 views · 80.7% atlas coverage</span>
+  </figcaption>
+</figure>
+
+<h3>5.6 · The result, on the model</h3>
+
+<p>
+  An atlas proves the bake is correct; only a lit render proves the model actually wears it. These
+  are the exported <code>.glb</code> files from runs using <b>real depth ControlNet</b>, imported
+  into Blender and rendered with Cycles on a neutral studio setup — four orbit angles, camera-framed
+  from the bounding box, no post-processing beyond exposure.
+</p>
+
+<figure>
+  <img src="docs/img/12-render-bag.jpg" alt="Four orbit renders of the leather bag with the generated texture applied">
+  <figcaption>
+    <b>Leather bag, 2,306 faces, six views, real depth ControlNet.</b> This is the result worth
+    judging the tool by: coherent brown leather across all four angles, brass buckles, straps and
+    stitching landing on the panels they belong to, and the silhouette respected rather than
+    re-imagined.
+    <br><b>Hard edges survive.</b> Buckles and panel seams read as creases because the loader keeps
+    the file's 1,527 authored normals instead of averaging them into 1,190 smooth ones.
+    <br><b>Remaining defects:</b> adjacent views disagree about where the hardware sits, and the
+    facing-weighted bake blends that disagreement into dark smears around the front-left buckle; the
+    bottom edge blows out to white where a bright texel meets the studio light. Six views give
+    coverage, not agreement.
+    <span class="stat">86.5% atlas coverage · 105.6 s · art mask rejected 0.5% of texels</span>
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="docs/img/11-render-barrel.jpg" alt="Four orbit renders of the barrel with green paint and rust, correctly mapped">
+  <figcaption>
+    <b>The same pipeline, now conditioned on depth — barrel, three views.</b> Green enamel and rust
+    follow the staves and sit on the iron hoops at every angle; the rim, the mid-band spikes and the
+    silhouette are the mesh's own. Compare this with the pre-ControlNet renders: the iridescent
+    smearing and the invented "holes" are gone, because the diffusion pass was shown the depth
+    silhouette instead of guessing it.
+    <br><b>Remaining defects:</b> a visible seam stripe at azimuth 0 where the three views meet, a
+    painted-on bung/spout on the top face that belongs to no mesh part, and the underside still bare
+    at three views.
+    <span class="stat">54.8% coverage · 8.4 s warm (41 s cold) · 12 steps · seed 20261125</span>
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="docs/img/15-depth-conditioning-proof.jpg" alt="Depth map, depth-conditioned result, and inverted-control result side by side">
+  <figcaption>
+    <b>Proof the conditioning is real, not decorative.</b> Identical prompt, seed, sampler and step
+    count — only the control image changes. Left: the actual linear depth render of the barrel that
+    the pipeline feeds in. Middle: the result, following the object's shape. Right: the same request
+    with the depth map inverted, which does not.
+    <br>Before the payload fix, Forge returned <b>byte-identical</b> pixels for these cases, because
+    it was parsing the unit, writing it into <code>info</code>, and then discarding it.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="docs/img/13-render-compare.jpg" alt="Side-by-side render: depth ControlNet versus img2img fallback">
+  <figcaption>
+    <b>Conditioning versus fallback, on the object.</b> Left: depth ControlNet, which holds the
+    barrel's bands and silhouette. Right: the <code>img2img</code> path used when no ControlNet is
+    available — it keeps normal-map colour and drifts off the shape. On this mesh the fallback also
+    collapses coverage from 54.8% to 17.9%, because the art mask rejects most of what it produces.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="docs/img/14-turntable.gif" alt="Twelve-frame turntable of the texture-mapped barrel">
+  <figcaption>
+    <b>Turntable, twelve frames.</b> The rotation shows where the three camera views meet: mostly
+    continuous, with a seam stripe and the bare underside. More coverage still needs more views —
+    better conditioning does not invent geometry it never saw.
+    <span class="stat">480 px</span>
+  </figcaption>
+</figure>
+
+<div class="note">
+  <p><b>The renders earned their keep — they found three bugs the atlas could not show.</b></p>
+  <p><b>1 · Chrome export.</b> Every GLB omitted <code>metallicFactor</code>, and glTF defaults it to
+     <b>1.0</b>, so painted leather shipped as polished metal. Now an explicit dielectric
+     (<code>metallicFactor 0.0</code>, <code>roughnessFactor 0.85</code>), asserted by a test that
+     reads the GLB's JSON chunk.</p>
+  <p><b>2 · Welded-away normals.</b> The loader welded by position and recomputed normals, collapsing
+     the bag's 1,527 authored normals into 1,190 and erasing every hard edge — which is what made the
+     buckles look smeared into the leather. It now unwelds on
+     <code>(position, uv, normal)</code> and keeps the file's normals exactly (max deviation 0.0°).</p>
+  <p><b>3 · Backdrop baked as texture.</b> The baker only asked whether <i>geometry</i> covered a
+     texel, never whether the <i>art</i> had a subject there, so the diffuser's
+     <code>(128,128,255)</code> backdrop became lavender leather — 30.7% of the written bag atlas.
+     An art mask now rejects backdrop; measured atlas lavender drops from 30.7% to 0.12%.</p>
+</div>
+
+<h2 id="bakeoff"><span class="num">06</span>Bake-off: what actually improved</h2>
+
+<p>
+  Five configurations, three meshes, fifteen runs, one seed — scored on metrics that do not reward
+  brightness. Coverage and bare area are geometric. <code>seam_disagreement</code> compares
+  <b>chromaticity</b> (RGB normalised by luma) across atlas texels where the dominant contributing
+  view changes, divided by the same statistic inside a single view: <b>1.0 means view boundaries are
+  no worse than interiors</b>, and a per-view flat-colour atlas scores ~165 on the same metric, so it
+  genuinely localises disagreement. Raw mean RGB would have measured the light rig, not the material.
+</p>
+
+<figure>
+  <img src="docs/img/16-bakeoff.jpg" alt="Five configs of the barrel side by side labelled with coverage and seam metrics">
+  <figcaption>
+    <b>barrel.obj, one camera each, 12 steps, atlas 2048.</b> The differences are real but small —
+    which is the honest result. The cheap path (3 views + 3 refine passes) is visibly the weakest at
+    the crown, and costs the most.
+    <span class="stat">base 0.802 · adaptive 0.926 · style 0.807 · cheap+refine 0.687 · all 0.930</span>
+  </figcaption>
+</figure>
+
+<table>
+  <thead><tr><th>Config</th><th>Views</th><th>Barrel cov. / seam</th><th>Bag cov. / seam</th><th>Cauldron cov. / seam</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td><code>base</code> — 6, raw prompt</td><td>6</td><td>0.802 / 5.26</td><td>0.865 / 5.25</td><td>0.950 / 1.49</td><td>the previous behaviour</td></tr>
+    <tr><td><code>adaptive</code> — <code>--views auto</code></td><td>6 / 5 / 5</td><td><b>0.926</b> / 5.45</td><td>0.813 / 5.39</td><td>0.960 / 5.78</td><td class="warn">coverage-max for enclosed meshes; can regress seams</td></tr>
+    <tr><td><code>style</code> — 6 + material text</td><td>6</td><td>0.807 / <b>5.16</b></td><td>0.865 / <b>4.18</b></td><td>0.937 / <b>1.33</b></td><td class="ok">best agreement at base cost — the default</td></tr>
+    <tr><td><code>cheap+refine</code> — 3 + 3 passes</td><td>3+3</td><td>0.687 / 3.18</td><td>0.807 / 5.84</td><td>0.936 / 5.41</td><td class="bad">never matches base, and often slower</td></tr>
+    <tr><td><code>all</code> — auto + refine + style</td><td>6 / 5 / 5</td><td>0.930 / 4.56</td><td>0.857 / 5.18</td><td>0.966 / 4.89</td><td>top raw rank, inconsistent per mesh</td></tr>
+  </tbody>
+</table>
+
+<p>
+  Combined rank across coverage ↑, seam ↓ and wall time ↓: <b>all 22 · style 23 · base 25 · adaptive 30
+  · cheap+refine 35</b>. <code>all</code> and <code>style</code> are one point apart — not a clean
+  separation, so the tiebreak is consistency: <code>style</code> improved seams on <b>all three</b>
+  meshes, while <code>all</code> inherits adaptive's seam regression on the cauldron (4.89 vs 1.49).
+</p>
+
+<h3>What did not work, plainly</h3>
+<ul>
+  <li><b>The refine loop does not pay for itself.</b> Three views plus three gap passes never reaches
+      base coverage (0.687 vs 0.802 on the barrel) and usually takes longer, because every pass
+      re-resolves the full 2048 atlas. It wins only where a surface is enclosed and no camera can
+      reach it — which is why it stays available and stays off by default.</li>
+  <li><b>Adaptive views optimise surface area, not atlas coverage.</b> On the bag it stops at five
+      views with 0.813 against base's 0.865 and 3.7% bare area. Good for the barrel, not a universal
+      default.</li>
+  <li><b>The style lock's gain is partly the negative prompt.</b> It adds scenery suppression as well
+      as material text, so the seam improvement cannot be attributed to the positive wording alone.
+      Its real job is guaranteeing that every view receives byte-identical text — an invariant that
+      used to hold only by accident.</li>
+</ul>
+
+<figure>
+  <img src="docs/img/17-refine-progression.jpg" alt="Three-view barrel before refine, after pass 1 and after pass 3, model and atlas rows">
+  <figcaption>
+    <b>Where refine's gain actually lands.</b> The orbit render barely changes between passes, because
+    seam dilation had already smeared colour into the holes; the atlas row shows the real work —
+    coverage 0.548 → 0.638 → 0.687. Most newly filled texels are enclosed underside and interior
+    surfaces the camera cannot see, which is exactly the case refine is good at and a poor reason to
+    run it by default.
+  </figcaption>
+</figure>
+
+<div class="note">
+  <p><b>Measurement caveat:</b> one seed per cell, no repeats. Treat differences below ~0.1 coverage
+     or ~0.2 seam as noise, and note that wall time varied 2× for identical work — generation
+     <i>count</i> is the trustworthy cost axis, not seconds.</p>
+</div>
+
+<h2 id="round2"><span class="num">07</span>Experiments: what earned a default</h2>
+
+<p>
+  The first bake-off said the remaining defect was cross-view agreement, so the next round attacked
+  it directly — plus three things nobody asked for. Two earned a default, two stayed opt-in, and one
+  failed in a way that exposed a bug more valuable than the feature.
+</p>
+
+<h3>7.1 · Seam blending — the real win</h3>
+<p>
+  Instead of averaging at view boundaries, run a gradient-domain relaxation in a 3px band around
+  texels whose dominant view changes. Everything outside the band is fixed, so interior detail is
+  untouched. The subtlety: the naive Poisson step is <i>tautologically</i> satisfied by the existing
+  image and would be a no-op — the solve has to zero only the gradient that crosses a boundary.
+</p>
+<table>
+  <thead><tr><th>Mesh</th><th>Before</th><th>After</th><th>Boundary chroma</th><th>Interior</th><th>Cost</th></tr></thead>
+  <tbody>
+    <tr><td>barrel</td><td>4.915</td><td><b>0.415</b></td><td>0.1420 → 0.0120</td><td class="ok">unchanged</td><td>0.98 s</td></tr>
+    <tr><td>bag</td><td>6.086</td><td><b>0.604</b></td><td>0.1054 → 0.0104</td><td class="ok">unchanged</td><td>2.64 s</td></tr>
+  </tbody>
+</table>
+<p class="lede">
+  An 8–10× drop in boundary chromaticity with coverage, bare area and interior detail bit-identical.
+  On by default.
+</p>
+
+<figure>
+  <img src="docs/img/18-seam-blend.jpg" alt="Barrel previews with and without seam blending, plus a 1:1 atlas crop of a view boundary">
+  <figcaption>
+    <b>What "seam blend" actually changes.</b> Top: the same six-view barrel baked with and without
+    the relaxation. Bottom: a 1:1 crop of the atlas at a dominance boundary (column x=545, the
+    strongest sustained chromaticity step in the unblended atlas), enlarged 2× — chunky dark green
+    fringing along the rail edge on the left, continuous on the right.
+    <br>Honest scale: this is a thin-band fix. Only ~5% of crop pixels differ by more than 8/255 —
+    visible at 2×, not dramatic at preview size, which is exactly why the metric had to be measured
+    rather than eyeballed.
+  </figcaption>
+</figure>
+
+<h3>7.2 · Ambient occlusion — grounded, not dirty</h3>
+<p>
+  A dependency-free numpy BVH (24 faces/leaf, Möller–Trumbore, packet traversal) ray-casts 16
+  cosine-weighted samples per texel. 3.26 M rays at 512² for the bag in <b>11.6 s</b>; AO range
+  0.372–1.0, mean 0.844 on covered texels, background left at exactly 1.0. Upsampling is a masked
+  joint bilateral with per-island labels, so AO cannot bleed across UV seams.
+</p>
+<p class="lede">
+  Reads as contact shading — buckle recesses, flap underside, strap folds — rather than grime.
+  Opt-in because of the cost, not the quality.
+</p>
+
+<figure>
+  <img src="docs/img/19-ao-bake.jpg" alt="Leather bag before and after ambient occlusion baking, with a crease detail strip">
+  <figcaption>
+    <b>AO before and after, with a crease detail strip.</b> The difference is deliberately subtle: the
+    pocket crease and flap shadow darken, flat panels stay clean. Mean absolute difference over the
+    detail crop is 1.62/255 with 12.5% of pixels above 4 levels.
+    <span class="stat">512² · 16 samples · 3.26 M rays · 11.6 s · AO 0.372–1.0 (mean 0.844) · background exactly 1.0</span>
+  </figcaption>
+</figure>
+
+<h3>7.3 · Harmonisation — measured, not material</h3>
+<p>
+  Per-view Reinhard colour transfer in a decorrelated space, before accumulation. Barrel −0.178
+  (below the 0.2 noise floor), bag −0.700. It shifts whole views uniformly, which the seam metric is
+  largely blind to; it never makes things worse and slightly reduces chroma entropy, but it does not
+  fix seams on its own. Off by default.
+</p>
+
+<h3>7.4 · Auto-prompt — honest captions, bad ones</h3>
+<p>
+  BLIP now runs inside the <code>spz_ctl</code> service behind an A1111-compatible
+  <code>/sdapi/v1/interrogate</code> (the <code>clip</code> model name is an alias — CLIP cannot
+  caption, and pretending otherwise would be the dishonest choice). Cold load 19.5 s / 945 MB,
+  warm 0.05–0.12 s.
+</p>
+<table>
+  <tbody>
+    <tr><td>bag, untextured render</td><td>"the small leather messenger bag in grey" — <span class="ok">usable</span></td></tr>
+    <tr><td>barrel, untextured render</td><td>"a large, gray, plastic cup" — <span class="bad">wrong material, wrong object</span></td></tr>
+    <tr><td>cauldron, untextured render</td><td>"two white teapots sitting on a black background" — <span class="bad">shape-plausible, useless</span></td></tr>
+    <tr><td>barrel, <i>textured</i> render</td><td>"an old green metal barrel on a black background" — <span class="ok">accurate, named correctly</span></td></tr>
+  </tbody>
+</table>
+<p class="lede">
+  The captioner is fine; a grey untextured mesh is simply poor input. So the flag prints the caption
+  and lets you edit it, and stays off by default.
+</p>
+
+<figure>
+  <img src="docs/img/20-autoprompt.jpg" alt="Grey barrel and bag renders with their BLIP captions, next to a textured render with an accurate caption">
+  <figcaption>
+    <b>What the captioner sees.</b> The same endpoint, three inputs: untextured barrel geometry, the
+    bag, and a finished bake. Caption quality is unstable on grey geometry and accurate once the
+    mesh carries texture — which is the whole argument for printing the caption instead of silently
+    using it.
+  </figcaption>
+</figure>
+
+<h3>7.5 · Sequential growth — failed, then worked</h3>
+<p>
+  The idea: make generation autoregressive. Bake view 1, render the mesh <i>wearing</i> that texture
+  from view 2, mask the already-filled texels, and inpaint only the gaps — so each view continues
+  committed material instead of inventing its own.
+</p>
+<p>
+  <b>First attempt failed hard.</b> At denoise 0.55 the atlas went to 25% → 83% near-black texels: an
+  unwritten surface renders as dark background, and with <code>inpainting_fill=original</code> the
+  backend dutifully continued that darkness. Switching to <code>inpainting_fill=2</code> (latent
+  noise) then produced <b>rainbow speckle</b> on Forge, because noise at denoise 0.35 is only 35%
+  denoised. Two individually correct changes, incompatible in combination.
+</p>
+<p>
+  At <b>denoise 0.92</b> with latent-noise fill it works, and the benefit turns out not to be the one
+  I designed for:
+</p>
+<table>
+  <thead><tr><th>barrel</th><th>sweep + seam blend</th><th>grow @0.92</th></tr></thead>
+  <tbody>
+    <tr><td>coverage</td><td>0.8068</td><td>0.8078</td></tr>
+    <tr><td>seam_disagreement</td><td>0.5084</td><td><b>0.4443</b></td></tr>
+    <tr><td>edge energy (detail)</td><td>4.71</td><td><b>6.53 (+39%)</b></td></tr>
+    <tr><td>wall time</td><td>24.3 s</td><td>37.9 s</td></tr>
+  </tbody>
+</table>
+<p class="lede">
+  Growth buys <b>detail</b>, not seams — regenerating each view at near-full denoise avoids inheriting
+  the sweep's blur. Opt-in, for hero assets, at ~50% more time.
+</p>
+
+<figure>
+  <img src="docs/img/21-grow.jpg" alt="Three barrel montages: sweep with seam blend, growth at denoise 0.35 showing rainbow speckle, growth at 0.92 clean">
+  <figcaption>
+    <b>Why the first growth attempt wasn't just "worse numbers".</b> Left: the plain sweep with seam
+    blending. Middle, red border: growth at denoise 0.35 after switching to latent-noise fill — the
+    filled regions are rainbow speckle, because noise at 35% denoise stays noise. Right, green border:
+    the same loop at 0.92, coherent and noticeably crisper.
+    <br>This is the panel that mattered: the seam metric <i>improved</i> in the middle case while the
+    asset was ruined, because dark speckle is dark <i>subject</i> pixels and <code>bare_area</code>
+    only counts background-coloured ones.
+  </figcaption>
+</figure>
+
+<h3>7.6 · Retopology — the one that turns a scan into an asset</h3>
+<p>
+  A 248k-face Poisson reconstruction is not a game asset. <code>--retopo N</code> decimates, re-unwraps
+  with the chart-bounded logic, and <b>transfers the existing texture by nearest-surface lookup</b> —
+  no new diffusion at all.
+</p>
+
+<figure>
+  <img src="docs/img/23-retopo.jpg" alt="A 248k-face splat reconstruction beside the same object retopologised to 20k faces with the texture transferred">
+  <figcaption>
+    <b>248,215 → 20,000 faces, same camera.</b> Silhouette difference 0.74%, render MAD 5.96/255,
+    6.2 s, GLB 7.6 MB → 1.16 MB. At this camera the two are visually indistinguishable, which is the
+    point: the expensive part (diffusion) is already done.
+    <span class="stat">floor sweep: 20k Δ0.74% · 10k Δ1.43% · 5k Δ5.22% · 1k Δ8.83% (strap breaks)</span>
+  </figcaption>
+</figure>
+
+<p class="lede">
+  Texture survives decimation; the silhouette fails first, and thin features fail first. Practical
+  floor is ~5k faces for this bag, ~8k if you want silhouette error under 2%. The default 20k is a
+  safe hero-asset target, not the limit.
+</p>
+
+<h3>7.7 · Atlas-space inpainting — a documented failure</h3>
+<p>
+  The obvious next idea: stop refining in view space and inpaint the <b>atlas</b> directly, since holes
+  and seams live there. One masked img2img pass over the texture, tiled with feathered overlap, no
+  projection involved.
+</p>
+
+<figure>
+  <img src="docs/img/24-atlas-inpaint.jpg" alt="Barrel underside before inpainting (black) and after (a room interior with a window)">
+  <figcaption>
+    <b>What SD paints when it has no idea what surface it is filling.</b> Left: the barrel's unseen
+    underside, untouched. Right: after one masked atlas pass — a plaster wall, window frame, daylight,
+    ceiling beams and floor. The mask was correct; the context was missing.
+    <br>Metrics barely noticed: <code>bare_area</code> stayed 0.0000 because those holes are on
+    surfaces the orbit renders never see, and coverage is weight-based, so it cannot move. Only
+    "texture coverage" jumped to 1.0 — which counts <i>not background</i>, not <i>plausible</i>.
+  </figcaption>
+</figure>
+
+<table>
+  <thead><tr><th>Same barrel, same config</th><th>Generations</th><th>Coverage</th><th>Underside</th></tr></thead>
+  <tbody>
+    <tr><td>view-space <code>--refine</code></td><td>3</td><td>0.548 → <b>0.678</b></td><td class="ok">green riveted lid — plausible, because depth ControlNet knows it is round</td></tr>
+    <tr><td>atlas inpaint (denoise 0.9)</td><td>9 tiles</td><td>0.548 → 0.548</td><td class="bad">room interior</td></tr>
+    <tr><td>atlas inpaint, holes only (denoise 0.6)</td><td>9 tiles</td><td>0.548 → 0.548</td><td class="warn">weathered metal cap — plausible, no scenery</td></tr>
+  </tbody>
+</table>
+
+<p class="lede">
+  Shipped as <code>--atlas-inpaint</code>, off by default, marked experimental, and restricted to
+  <code>--atlas-inpaint-mode holes</code> at denoise 0.6. Denoise strength, not mask mode, turned out to
+  be the dominant control: the same holes mask at 0.9 paints grass and pavement, at 0.6 it continues
+  the surrounding metal. For anything larger than fringe, view-space refine with depth conditioning
+  remains the right tool.
+</p>
+
+<div class="note">
+  <p><b>What this round actually taught:</b></p>
+  <p><b>1 · The rubric was blind to the worst failure.</b> Growth's dark holes scored
+     <code>bare_area 0.0001</code> — because they are dark <i>subject</i> pixels, not
+     background-coloured silhouette pixels. The metric improved while the asset was ruined. Found by
+     looking at a preview, again.</p>
+  <p><b>2 · A silent mask bug outranked the feature.</b> Building growth revealed that
+     <code>spz_ctl</code> accepted <code>mask</code> and ignored it, so refine's "masked repaint" on
+     the fallback backend was a full-frame repaint wearing a mask. Now implemented as an explicitly
+     labelled post-composite approximation.</p>
+  <p><b>3 · Flags are coupled.</b> <code>inpainting_fill</code> and <code>denoise</code> only make
+     sense together; changing one invalidated a measurement that was correct when taken. Both
+     defaults now document the coupling in the code, not just the docs.</p>
+</div>
+
+<h2 id="worked"><span class="num">08</span>Worked example: one model, every step</h2>
+
+<p>
+  The capstone run. One model from StableProjectorz's test set, the settings that survived
+  measurement, and every stage captured. Nothing here is cherry-picked or hand-edited: the images are
+  the tool's own intermediates, and the final render is the exported <code>.glb</code> under a studio
+  rig with no material tweaks.
+</p>
+
+<pre><code>python -m spz_tex barrel.obj ^
+  -p "weathered green painted steel drum, chipped enamel, rust streaks, grime in the seams" ^
+  --style "weathered green painted steel drum, chipped enamel, rust streaks, grime in the seams" ^
+  --views 6 --res 1024 --atlas 2048 --steps 20 --cfg 6 --seed 20261127 ^
+  --ao --port 7860 --keep-work --save-views -o showcase/asset</code></pre>
+
+<p class="lede">
+  100.3 s total · 84.4 s of that is diffusion · 3.5 s baking · 0.9 s seam blending · 5.9 s AO.
+  Deliberately <b>not</b> used: <code>--grow</code> (50% more time for detail this resolution cannot
+  hold), <code>--retopo</code> (366 faces needs none), <code>--atlas-inpaint</code> (proven to paint
+  rooms into holes).
+</p>
+
+<h3>Step 1 · What the tool sees</h3>
+<figure>
+  <img src="docs/img/25-step-input.jpg" alt="Clay render of the barrel, its linear depth map, and its camera-space normals render">
+  <figcaption>
+    <b>Input geometry, depth conditioning, normals.</b> The mesh is 366 faces — low-poly on purpose.
+    The depth map is rendered <i>from</i> that mesh, which is the whole trick: the diffusion model is
+    shown the silhouette it must paint inside, so it cannot invent a different object.
+  </figcaption>
+</figure>
+
+<h3>Step 2 · Six views, one object</h3>
+<figure>
+  <img src="docs/img/26-step-views.jpg" alt="Six depth-conditioned generated views of the same drum from different angles">
+  <figcaption>
+    <b>Every generated view, with its camera and cost.</b> Four sides at +12° elevation plus the lid
+    at +75° and the underside at −75°, because rings never see the caps. Same prompt, same seed for
+    all six — the style lock composes the text once so every view receives byte-identical wording.
+    <span class="stat">~14 s per view · 1.4% of lit texels rejected as generated backdrop</span>
+  </figcaption>
+</figure>
+
+<h3>Step 3 · Baking into UV space</h3>
+<figure>
+  <img src="docs/img/27-step-atlas.jpg" alt="The 2048 atlas and a 1:1 crop of one UV island">
+  <figcaption>
+    <b>The atlas, and a 1:1 crop.</b> Each view is projected through its own camera onto the mesh's
+    UVs and blended by facing weight. 80.1% of the shell area is covered; the body island is
+    742 × 2,012 texels, which at 1:1 is prop resolution — paint grain and rivets hold, hero detail
+    would not.
+  </figcaption>
+</figure>
+
+<h3>Step 4 · Seam blending and occlusion</h3>
+<figure>
+  <img src="docs/img/28-step-seam-ao.jpg" alt="Boundary crop before and after seam blending, plus the AO map and its effect on the albedo">
+  <figcaption>
+    <b>Two deterministic passes, no generation.</b> Top: the same boundary with and without the
+    gradient-domain relaxation — <code>seam_disagreement</code> <b>4.065 → 0.370</b>, interior chroma
+    unchanged at 0.0270, 8.1% of crop texels changed and none of them background.
+    Bottom: the ray-cast AO map and its effect — visible in the lid channel and under the strap,
+    with all 2,569,560 texels outside the shell left byte-identical so the backdrop never darkens.
+  </figcaption>
+</figure>
+
+<h3>Step 5 · The exported asset, rendered</h3>
+<figure>
+  <img src="docs/img/29-final-render.jpg" alt="Four orbit renders of the exported GLB showing weathered green painted steel">
+  <figcaption>
+    <b><code>asset.glb</code> as exported — no material edits.</b> Weathered green paint with rust
+    blooms, galvanised skirting, riveted hoops, and the same material at every angle. Matte dielectric
+    (<code>metallicFactor 0</code>, <code>roughness 0.85</code>), 3.47 MB with an embedded 2048²
+    texture.
+    <span class="stat">OBJ re-import: 366 faces, material resolves, bounds agree to 3.7e-07</span>
+  </figcaption>
+</figure>
+
+<h3>Step 6 · Detail and motion</h3>
+<figure>
+  <img src="docs/img/30-final-closeup.jpg" alt="One-to-one close-up render of the drum surface showing texel density and weathering detail">
+  <figcaption>
+    <b>1:1 close-up.</b> Texel density and weathering hold up at arm's length. The dark wedge at the
+    rim is a notch in the source mesh, not missing texture — it appears in the flat clay pass too, and
+    a magenta-holes render from all six cameras plus an extra angle returns zero unpainted pixels.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="docs/img/31-final-turntable.gif" alt="Twelve-frame turntable of the finished drum">
+  <figcaption>
+    <b>Turntable, twelve frames.</b> The rotation is the honesty check: a texture can pass four stills
+    and still swim in motion. This one holds — the rust pattern and hoop wear are fixed to the surface
+    rather than the camera.
+  </figcaption>
+</figure>
+
+<div class="note">
+  <p><b>What is still wrong with it, plainly:</b></p>
+  <p><b>1 · The light is painted in.</b> The generated views are lit studio shots, so vertical highlight
+     streaks and a soft horizontal shadow band are in the texel data and will not move when you relight
+     the asset. This is the single biggest reason it is not a true albedo.</p>
+  <p><b>2 · 19.9% of the shell was never seen</b> — hidden under the rim and belt. It is invisible from
+     every camera tested, but it is unpainted data inside the UV layout.</p>
+  <p><b>3 · The skirting drifted</b> to bare galvanised steel rather than green. All four side views
+     agreed, so it is coherent, not a seam — but it departs from the prompt.</p>
+  <p><b>4 · One white fragment</b> from the generated art is baked into the 90° lid edge.</p>
+  <p><b>Verdict:</b> shippable as a mid-distance environment prop. Not a hero asset, and not for
+     dynamic relighting, until the lighting is removed (a delight pass) and density goes to 4k.</p>
+</div>
+
+<h3>8.1 · The same mesh, a second material</h3>
+
+<p>
+  Nothing in the pipeline is material-specific, so the same 366-face mesh takes a completely different
+  prompt unchanged — same cameras, same seed family, same settings. This is the cheapest possible test
+  of that claim: only the prompt and the seed differ from §8.
+</p>
+
+<pre><code>python -m spz_tex barrel.obj ^
+  -p "aged oak barrel, vertical wooden staves, iron hoops, wood grain, weathered timber with dark banding" ^
+  --style "aged oak barrel, vertical wooden staves, iron hoops, wood grain, weathered timber with dark banding" ^
+  --views 6 --res 1024 --atlas 2048 --steps 20 --cfg 6 --seed 20261128 ^
+  --ao --port 7860 -o showcase/barrel_oak</code></pre>
+
+<figure>
+  <img src="docs/img/32-wood-render.jpg" alt="Four orbit renders of the barrel model textured as an aged oak barrel with iron bands">
+  <figcaption>
+    <b>Same 366 faces, second prompt, 88 s.</b> Vertical staves land on the drum's facets rather than
+    fighting them, and the protruding rings read as riveted iron bands. Grain orientation is measured,
+    not asserted: mean horizontal vs vertical luminance gradient <b>1.74–1.83</b> (a smeared grain
+    would be below 1), so the staves run vertically as they should.
+    <span class="stat">coverage 80.8% · seam 3.271 → 0.367 · AO 0.38–1.00 (mean 0.97) in 5.0 s</span>
+  </figcaption>
+</figure>
+
+<div class="duo">
+  <figure>
+    <img src="docs/img/33-wood-detail.jpg" alt="One-to-one atlas island and render crop showing wood grain and rivets">
+    <figcaption>
+      <b>1:1 detail.</b> Native-resolution atlas island (rotated for readability — this mesh's
+      <i>u</i> runs along the height) beside a 1:1 render crop. Grain and rivet edges hold without
+      upscaling.
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="docs/img/34-steel-vs-wood.jpg" alt="The same camera angle rendered with green steel and with oak, silhouettes identical">
+    <figcaption>
+      <b>Steel vs oak, identical camera.</b> Silhouettes are pixel-identical — both GLBs share
+      bit-identical vertices, faces and UVs, and the alpha masks XOR to zero. Only the material differs.
+    </figcaption>
+  </figure>
+</div>
+
+<figure>
+  <img src="docs/img/35-wood-turntable.gif" alt="Twelve-frame turntable of the oak-textured barrel">
+  <figcaption>
+    <b>Turntable.</b> The check that a material is fixed to the surface rather than the camera: the
+    stave pattern rotates with the object.
+  </figcaption>
+</figure>
+
+<div class="note">
+  <p><b>Where it is inexact.</b> On azimuth 0° and 270° the protruding hoop is painted as stained oak
+     with rivets rather than iron; 90° and 180° read correctly as banded iron. That is a
+     <i>prompt</i> failure, not a projection one — the camera cannot fix a material naming problem.
+     The measured remedy is textual: <code>"blackened wrought-iron hoops, dark steel bands, vertical
+     wooden staves"</code>, dropping “dark banding”, which is what pulls the hoop toward timber.</p>
+  <p>SD also invents a bail handle and vertical straps that exist only in the generated views — the
+     same "hardware drift" limitation documented in §11.</p>
+</div>
+
+<h3>8.2 · Animated, skinned models: five pigs, one rig</h3>
+
+<p>
+  The previous examples are static meshes, where the tool can re-export geometry freely. An animated
+  GLB is a different contract: <code>pig_rigged.glb</code> carries <b>49,732 verts, 79,990 tris, one
+  skin (35 joints) and seven animation clips</b> — Idle, Walk, Run, Fidget, Attack1, Gethit, Die1.
+  Re-exporting through the normal path would return a beautifully textured, completely motionless pig.
+</p>
+<p>
+  So the pipeline runs in <b>retexture-in-place</b> mode: bake into the model's <i>authored</i> UV
+  layout (<code>--unwrap never</code>), then splice only the PNG back into the original glTF as a new
+  bufferView. Nodes, joints, weights and every animation channel are untouched.
+</p>
+
+<pre><code># bake into the pig's own UVs (no unwrap, no retopo — either would break the skin)
+python -m spz_tex pig_rigged.glb -p "pink domestic pig skin, fine sparse bristles" ^
+  --views 8 --res 1024 --atlas 2048 --steps 18 --cfg 6 --seed 20261128 --ao --port 7860
+
+# splice the atlas back, preserving skin + animations
+from spz_tex.glb_texture import replace_texture
+replace_texture("pig_rigged.glb", "asset.png", "pig_pink.glb")</code></pre>
+
+<figure>
+  <img src="docs/img/37-pig-variants.jpg" alt="Five pig variants: pink, boar, berkshire, mangalitsa and muddy, all on the same rigged model">
+  <figcaption>
+    <b>Five hides, one rig, 8 views each at 1024², baked into a 2048 atlas.</b> Only prompt, seed and
+    (for muddy) ControlNet weight differ. Every exported GLB still contains 7 animations, 1 skin,
+    35 joints, and the original 49,732 verts / 79,990 tris — verified by re-parsing each file, not
+    assumed.
+    <span class="stat">135–230 s per variant · atlas coverage 95.8–96.9% · seam_disagreement 0.40–0.62</span>
+  </figcaption>
+</figure>
+
+<table>
+  <thead><tr><th>Variant</th><th>Prompt</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td><code>pink</code></td><td>pink domestic pig skin, fine sparse bristles, slight mud on the hooves</td><td class="ok">clean — reads as a domestic pig, correctly registered</td></tr>
+    <tr><td><code>boar</code></td><td>wild boar hide, dark coarse bristles, scarred leathery skin, mud-caked legs</td><td class="ok">clean — the strongest of the five</td></tr>
+    <tr><td><code>berkshire</code></td><td>black pig, black bristly hide covering the entire body, pink snout, black hooves</td><td class="warn">works after a prompt fix; residual pink at ear base and a faint UV-island band</td></tr>
+    <tr><td><code>mangalitsa</code></td><td>mangalitsa pig, thick curly blonde fleece covering the body</td><td class="warn">blonde and woolly, but lank rather than curly; bare head and legs</td></tr>
+    <tr><td><code>muddy</code></td><td>pink pig covered in thick wet mud, mud caked over the whole body and legs</td><td class="bad">reads as a thin wet film, not caked mud</td></tr>
+  </tbody>
+</table>
+
+<div class="duo">
+  <figure>
+    <img src="docs/img/36-pig-original.jpg" alt="The original rigged pig model from four angles, untextured by the tool">
+    <figcaption>
+      <b>Baseline: the model as shipped.</b> Note the source material is
+      <code>metallicFactor 1.0</code> with a 0.4 base colour, so it renders near-black. The
+      documentation renders rebuild a plain diffuse BSDF around the same image — identically for the
+      baseline and every variant — and the texture pixels are never modified.
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="docs/img/42-pig-before-after.jpg" alt="The original pig beside the pink retextured pig at the same camera and frame">
+    <figcaption>
+      <b>Original vs <code>pink</code>, identical camera and frame.</b> Silhouette masks are identical
+      (IoU 1.0000, XOR 0 px) — the geometry and pose are untouched; only the hide changed.
+    </figcaption>
+  </figure>
+</div>
+
+<div class="duo">
+  <figure>
+    <img src="docs/img/38-pig-pink.jpg" alt="Four orbit renders of the pink pig variant">
+    <figcaption><b>Pink, four orbits.</b> Registration holds around the body, including the belly and inner legs, which is where eight views earn their cost.</figcaption>
+  </figure>
+  <figure>
+    <img src="docs/img/39-pig-boar.jpg" alt="Four orbit renders of the wild boar variant">
+    <figcaption><b>Boar, four orbits.</b> Coarse bristle direction follows the body rather than the camera.</figcaption>
+  </figure>
+</div>
+
+<figure>
+  <img src="docs/img/41-pig-animation.gif" alt="Walk-cycle animation of the mangalitsa pig showing the legs deforming under the new texture">
+  <figcaption>
+    <b>The proof the rig survived.</b> Walk cycle, 16 frames, on the mangalitsa hide. Frames differ by
+    up to <b>10.35/255</b> mean absolute, with the change confined to the legs — the skeleton is
+    driving the same mesh, and the texture deforms with it.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="docs/img/40-pig-closeup.jpg" alt="One-to-one close-up of the berkshire pig head and shoulder">
+  <figcaption>
+    <b>1:1 head close-up, berkshire.</b> Snout is pink, hide is black, hooves are black — the colours
+    land on the parts they name. What you can also see is the one structural limitation this exposed:
+    a faint vertical band behind the ear is a <b>UV island edge</b>, and seam blending only relaxes
+    boundaries <i>inside</i> a chart, so island edges keep their step.
+  </figcaption>
+</figure>
+
+<div class="note">
+  <p><b>What this case taught:</b></p>
+  <p><b>1 · Retexturing beats re-exporting for rigged assets.</b> Baking into authored UVs and
+     splicing one PNG preserved seven animation clips perfectly, at the cost of one new module
+     (<code>glb_texture.py</code>, 8 tests) — far less work than reconstructing a rig.</p>
+  <p><b>2 · One bad view ruins a variant.</b> The first <code>muddy</code> attempt collapsed a single
+     depth view into a macro skin close-up; back-projection then produced an almost clean pink pig
+     while every metric looked healthy. Raising ControlNet weight to 1.0 and changing the seed fixed
+     it. Views must be inspected, not just scored.</p>
+  <p><b>3 · Prompts decide the anatomy, not the pipeline.</b> "Black pig… covering the entire body"
+     produced a black hide; "berkshire pig, black hide with a pink snout and white socks" produced
+     patches and no socks. The geometry never changed.</p>
+  <p><b>4 · Island edges are still a seam.</b> The remaining fix is not more blending but better UV
+     packing (padding/gutter), or a dilation pass across islands — documented, not yet built.</p>
+</div>
+
+<h2 id="numbers"><span class="num">09</span>Performance</h2>
+
+<div class="grid">
+  <div class="card"><div class="k">Depth render</div><div class="v">118 ms</div><div class="n">2,000 triangles at 512²</div></div>
+  <div class="card"><div class="k">Depth render</div><div class="v">210 ms</div><div class="n">500,000 triangles at 256², bounded by prepass</div></div>
+  <div class="card"><div class="k">UV bake</div><div class="v">0.48 s</div><div class="n">2048² atlas, 5,120 faces</div></div>
+  <div class="card"><div class="k">Bake fidelity</div><div class="v">1.06 / 255</div><div class="n">mean absolute error vs. ground-truth re-projection</div></div>
+</div>
+
+<p>
+  Diffusion dominates wall time; geometry is effectively free. On the six-view bag run the CPU
+  rasteriser and bake together accounted for under 4 seconds out of 185.
+</p>
+
+<table>
+  <thead><tr><th>Run</th><th>Settings</th><th>Elapsed</th><th>Coverage</th></tr></thead>
+  <tbody>
+    <tr><td>barrel, 3 views</td><td>512² · 1024 atlas · 10 steps</td><td>14.7 s</td><td>53.3%</td></tr>
+    <tr><td>barrel, 0.55</td><td>same</td><td>11.9 s</td><td>53.3%</td></tr>
+    <tr><td>barrel, 0.85</td><td>same</td><td>16.2 s</td><td>53.3%</td></tr>
+    <tr><td>barrel, ControlNet (Forge)</td><td>512² · 1024 atlas · 12 steps</td><td>8.4 s warm / 41.5 s cold</td><td>54.8%</td></tr>
+    <tr><td>barrel, ControlNet (service)</td><td>same</td><td>10.2 s warm / 64.6 s cold</td><td>54.8%</td></tr>
+    <tr><td>UDIM sphere, 3 views</td><td>512² · 1024 atlas · 8 steps</td><td>13.4 s</td><td>80.7%</td></tr>
+    <tr><td>leather bag, ControlNet</td><td>1024² · 2048 atlas · 16 steps</td><td>105.6 s</td><td>86.5%</td></tr>
+  </tbody>
+</table>
+
+<p class="lede">
+  Earlier measurements on this machine with the server fully warm gave roughly 10–13 s per 1024²
+  view; the bag numbers above were taken cold and are the honest figure to plan with. Exported mesh
+  bounds match the source to 5.4&nbsp;×&nbsp;10⁻⁶, so the model comes back at its original scale.
+</p>
+
+<h2 id="bugs"><span class="num">10</span>Bugs found along the way</h2>
+
+<div class="note ok">
+  <p><b>ControlNet was never broken — our payload was.</b> The first diagnosis (for the whole project)
+     was wrong, and worth recording because the failure mode was so convincing: a bogus model name
+     returned HTTP 200 with byte-identical pixels to the real one, which looked like proof the server
+     ignored ControlNet entirely.</p>
+  <p>It wasn't. Three client-side mistakes stacked up, and Forge swallowed each one via
+     <code>errors.report()</code> to stderr — no log file, no HTTP error:</p>
+  <p><b>1 ·</b> <code>module: "none"</code> instead of the registered <code>"None"</code>. The
+     lookup returns <code>None</code>, and the next line dereferences it — raising before the model is
+     ever resolved, which is why the bogus name behaved identically.<br>
+     <b>2 ·</b> The <code>[cfd03158]</code> suffix stripped from the model name, while Forge keys
+     <code>controlnet_filename_dict</code> on the full <code>name [hash]</code> string.<br>
+     <b>3 ·</b> My own acceptance test used <i>solid black</i> control frames, which trip a
+     <code>unit_image_fg is None</code> comparison and silently no-op even on a healthy server. That
+     invalidated the test that "confirmed" the bug.</p>
+  <p><b>After the fix:</b> probe reports <code>active=True</code> on both backends (3.9 s on Forge,
+     0.4 s on the standalone service), control-vs-inverse difference is <b>30.5/255</b> where it used
+     to be exactly 0, and depth conditioning visibly shapes the bake. The regression test that would
+     have caught it — asserting the emitted <code>module</code> and hashed <code>model</code> strings —
+     now exists.</p>
+</div>
+
+<table>
+  <thead><tr><th>Finding</th><th>Where</th><th>Impact</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="bad">ControlNet silently ignored</td><td><code>payload.py</code>, <code>a1111.py</code></td>
+      <td>Lower-case <code>module</code> and a hash-stripped model name both made Forge raise inside a swallowed handler, so every unit was parsed, echoed into <code>info</code>, and dropped. Fixed; a test now pins the emitted unit strings.</td>
+    </tr>
+    <tr>
+      <td class="warn">scheduler field</td><td><code>payload.py</code></td>
+      <td>Forge accepts <code>scheduler</code> and silently ignores <code>scheduler_name</code> — the wrong one makes sampler schedules look broken.</td>
+    </tr>
+    <tr>
+      <td class="warn">winding sign</td><td><code>renderer.py</code></td>
+      <td>Screen-space winding leaked into the perspective-correct denominator, rejecting every negative-winding triangle — looked like "only the back hemisphere renders".</td>
+    </tr>
+    <tr>
+      <td class="warn">UV origin flip</td><td><code>geometry.py</code> ↔ <code>project.py</code></td>
+      <td>glTF UVs are bottom-left, atlases are top-left. Without an explicit flip the bake lands upside down.</td>
+    </tr>
+    <tr>
+      <td class="warn">normalisation</td><td><code>geometry.py</code></td>
+      <td>The loader normalises to a unit sphere for stable framing; exports must undo it or the user's model returns the wrong size.</td>
+    </tr>
+    <tr>
+      <td class="warn">quoted trailing slash</td><td><code>cli.py</code></td>
+      <td><code>-o "out\"</code> loses its backslash to the C runtime's quote escaping before Python sees argv. Documented, not fixable in-process.</td>
+    </tr>
+    <tr>
+      <td class="bad">metallic GLB export</td><td><code>geometry.py</code></td>
+      <td>Exported <code>SimpleMaterial</code> omitted <code>metallicFactor</code>, which glTF defaults to 1.0 — every asset rendered as polished chrome. Caught only by looking at a lit render of the output. Now an explicit dielectric, with a test that reads the GLB JSON chunk.</td>
+    </tr>
+    <tr>
+      <td class="bad">welded-away normals</td><td><code>geometry.py</code></td>
+      <td>Welding by position and recomputing normals collapsed 1,527 authored normals to 1,190 and destroyed every hard edge (mean deviation 19°, p90 49°) — the "melted bag". Fixed by unwelding on <code>(position, uv, normal)</code>, with a 40° crease fallback for meshes that ship no normals.</td>
+    </tr>
+    <tr>
+      <td class="bad">backdrop baked as texture</td><td><code>project.py</code></td>
+      <td>The bake validated geometry coverage but never checked whether the <i>art</i> had a subject at that texel, so the diffuser's lavender backdrop became leather — 30.7% of the written bag atlas. Fixed with an art mask; now 0.12%.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Also noted in StableProjectorz itself</h3>
+<ul>
+  <li><code>TypeNameHandling.Auto</code> is used when deserialising user-supplied <code>.spz</code>
+      project files, and the stored version is written but never checked on load.</li>
+  <li>A confirmed texture leak: <code>GenData2D.ClearAllTextures_ToColor</code> creates two
+      <code>Texture2D</code>s per generation and stores only the second.</li>
+  <li><code>Settings_MGR.Update()</code> does a component lookup by string every single frame.</li>
+  <li>Vestigial URP assets are referenced in <code>QualitySettings</code> while the URP package is
+      absent from the manifest — expect missing-asset warnings on a clean clone.</li>
+  <li><code>SD_Generation.cs</code> is a dead stub; the real orchestration lives in
+      <code>StableDiffusion_Hub</code>.</li>
+</ul>
+
+<h2 id="limits"><span class="num">11</span>Honest limitations</h2>
+<table>
+  <tbody>
+    <tr><td><b>Cross-view disagreement</b></td><td>The dominant defect now that conditioning works. Each view invents its own hardware — a buckle, a strap, a bung — and the facing-weighted blend smears the disagreement at island edges. Six views give coverage, not agreement.</td></tr>
+    <tr><td><b>Bare surfaces</b></td><td>Anything no camera saw stays untextured: the barrel's underside at three views, the ruler-straight seam where views meet. Only more views fix this — better conditioning cannot invent geometry it never observed.</td></tr>
+    <tr><td><b>UV stretch</b></td><td>Polar or poorly scaled UV islands bake as smears. The UDIM sphere in §5.5 is the clearest example — an artefact of the source unwrap, not the projection.</td></tr>
+    <tr><td><b>UVs required</b></td><td>The mesh must already have a UV map. Pure-Python loading means no automatic unwrap (use Blender or xatlas first).</td></tr>
+    <tr><td><b>CPU rasterising</b></td><td>Deterministic and dependency-free, but a multi-million-triangle mesh will be slow. Around 250k triangles is the comfortable ceiling before decimation.</td></tr>
+    <tr><td><b>UDIM flattened</b></td><td>Tiled models are packed into one atlas grid rather than written as separate 1001/1002 files.</td></tr>
+    <tr><td><b>Not ported</b></td><td>No inpaint masking, brush layers, AO bake or background removal — those StableProjectorz features were left out.</td></tr>
+    <tr><td><b>Licence</b></td><td>AGPL-3.0-or-later, derived from StableProjectorz by Igor Aherne.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="run"><span class="num">12</span>Running it</h2>
+
+<pre><code>cd D:\repos\spz-texture-cli
+pip install -e .
+
+# full run — whole model, both formats
+python -m spz_tex "D:\models\barrel.obj" ^
+  -p "chipped green painted iron barrel with rust, game texture" ^
+  --views 6 --res 1024 --atlas 2048 -o out\barrel
+
+# no GPU server needed: check framing and depth only
+python -m spz_tex "D:\models\barrel.obj" -p "test" --dry-run
+
+# tests (offline)
+python -m pytest -q</code></pre>
+
+<p class="lede">
+  Requires a local A1111 / Forge WebUI started with <code>--api</code>, and a working depth ControlNet
+  model if you want conditioning to actually land — <code>--mode auto</code> tells you which you have.
+</p>
+
+<footer>
+  <b>MeesaReskin</b> by MeesaJarJar — AGPL-3.0. Derived from
+  <a href="https://github.com/IgorAherne/StableProjectorz">StableProjectorz</a> by Igor Aherne (AGPL-3.0);
+  original authors credited, no endorsement implied.
+  <br>
+  Every image and number on this page was produced on this machine: Python 3.12, Forge 2.0.1 with
+  SD1.5, CPU geometry, GPU diffusion. Raw artifacts and per-run statistics are in
+  <code>docs/img/</code> alongside this page, including <code>manifest.json</code>.
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,2466 @@
+{
+ "seed": 20261125,
+ "server": "http://127.0.0.1:7860",
+ "checkpoint": "realisticvisionv51_v51vae.safetensors [5acf2d4c43]",
+ "sd_model_checkpoint_option": null,
+ "negative_prompt": "low quality, blurry, jpeg artifacts, watermark, text, signature, deformed, seam, stretched",
+ "background_rgb": [
+  24,
+  24,
+  24
+ ],
+ "method": {
+  "atlas": "PIL RGB read of the work-dir atlas.png. Background texels are pixels exactly equal to (24,24,24); non-background texel % is the fraction of the atlas that is not that colour (includes the 5 px seam dilation). mean RGB and per-channel std are computed over non-background texels with numpy (float64). Re-baked 2026-11-25 from the same saved art with the generated-backdrop mask: texels the mask rejected are filled from surrounding written texels rather than left as lavender or black.",
+  "per_view": "Recomputed outside the CLI by re-running load_mesh + plan_views + render_view for the same mesh/views/res, encoding the normals render with spz_tex.renderer.as_controlnet_normals(space='view') (identical code path the CLI uses for the img2img init image), then comparing it against the saved <view>_art.png. MAD = mean(abs(art - normals)) over all RGB samples (0..255). Sobel-edge correlation = Pearson r between the Sobel gradient magnitudes of the two greyscale images (luma 0.299/0.587/0.114, scipy.ndimage.sobel), evaluated only on the union of lit pixels (normals != neutral background 128,128,255). The normals render for run 1's az000 view is docs/img/02-normals.png. Timings/coverage come from the CLI's own stdout summary."
+ },
+ "runs": [
+  {
+   "id": "r1",
+   "mesh": "barrel.obj",
+   "prompt": "rusted iron barrel, game texture",
+   "mode_requested": "img2img",
+   "mode_resolved": "img2img",
+   "denoise": 0.7,
+   "views": 3,
+   "res": 512,
+   "atlas": 1024,
+   "steps": 10,
+   "cfg": 5.0,
+   "sampler": "DPM++ 2M",
+   "scheduler": "Karras",
+   "seed": 20261125,
+   "elapsed_s": 14.7,
+   "estimated_surface_coverage_pct": 74.0,
+   "final_coverage_pct": 53.3,
+   "probe": null,
+   "atlas_image": "docs/img/05-atlas-img2img-070.png",
+   "note": "reference run: pipeline strip 01/02/03 and 05 come from here",
+   "views_detail": [
+    {
+     "label": "az000_el+12",
+     "gen_s": 4.6,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 22.2,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 53.425,
+     "sobel_edge_corr": -0.0051,
+     "sobel_pixels": 88493
+    },
+    {
+     "label": "az120_el+12",
+     "gen_s": 4.6,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 39.5,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 53.621,
+     "sobel_edge_corr": -0.0034,
+     "sobel_pixels": 90489
+    },
+    {
+     "label": "az240_el+12",
+     "gen_s": 4.5,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 53.3,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 47.241,
+     "sobel_edge_corr": 0.0221,
+     "sobel_pixels": 92697
+    }
+   ],
+   "atlas_stats": {
+    "px": [
+     1024,
+     1024
+    ],
+    "nonbg_texel_pct": 35.678,
+    "mean_rgb": [
+     86.43,
+     67.67,
+     86.95
+    ],
+    "std_rgb": [
+     58.1,
+     52.65,
+     48.99
+    ]
+   },
+   "atlas_note": "re-baked 2026-11-25 from the same saved per-view art with the backdrop mask and hard-edge normals; written % is lower because generated backdrop is no longer baked"
+  },
+  {
+   "id": "r2",
+   "mesh": "barrel.obj",
+   "prompt": "rusted iron barrel, game texture",
+   "mode_requested": "img2img",
+   "mode_resolved": "img2img",
+   "denoise": 0.55,
+   "views": 3,
+   "res": 512,
+   "atlas": 1024,
+   "steps": 10,
+   "cfg": 5.0,
+   "sampler": "DPM++ 2M",
+   "scheduler": "Karras",
+   "seed": 20261125,
+   "elapsed_s": 11.9,
+   "estimated_surface_coverage_pct": 74.0,
+   "final_coverage_pct": 53.3,
+   "probe": null,
+   "atlas_image": "docs/img/07-denoise-sweep.jpg#left",
+   "note": "denoise sweep panel 1",
+   "views_detail": [
+    {
+     "label": "az000_el+12",
+     "gen_s": 3.7,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 22.2,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 12.012,
+     "sobel_edge_corr": 0.3285,
+     "sobel_pixels": 88493
+    },
+    {
+     "label": "az120_el+12",
+     "gen_s": 3.6,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 39.5,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 12.577,
+     "sobel_edge_corr": 0.2496,
+     "sobel_pixels": 90489
+    },
+    {
+     "label": "az240_el+12",
+     "gen_s": 3.6,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 53.3,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 12.337,
+     "sobel_edge_corr": 0.3578,
+     "sobel_pixels": 92697
+    }
+   ],
+   "atlas_stats": {
+    "px": [
+     1024,
+     1024
+    ],
+    "nonbg_texel_pct": 34.88,
+    "mean_rgb": [
+     131.93,
+     80.18,
+     121.91
+    ],
+    "std_rgb": [
+     73.1,
+     60.87,
+     54.18
+    ]
+   },
+   "atlas_note": "re-baked 2026-11-25 from the same saved per-view art with the backdrop mask and hard-edge normals; written % is lower because generated backdrop is no longer baked"
+  },
+  {
+   "id": "r3",
+   "mesh": "barrel.obj",
+   "prompt": "rusted iron barrel, game texture",
+   "mode_requested": "img2img",
+   "mode_resolved": "img2img",
+   "denoise": 0.85,
+   "views": 3,
+   "res": 512,
+   "atlas": 1024,
+   "steps": 10,
+   "cfg": 5.0,
+   "sampler": "DPM++ 2M",
+   "scheduler": "Karras",
+   "seed": 20261125,
+   "elapsed_s": 16.2,
+   "estimated_surface_coverage_pct": 74.0,
+   "final_coverage_pct": 53.3,
+   "probe": null,
+   "atlas_image": "docs/img/07-denoise-sweep.jpg#right",
+   "note": "denoise sweep panel 3",
+   "views_detail": [
+    {
+     "label": "az000_el+12",
+     "gen_s": 5.0,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 22.2,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 75.768,
+     "sobel_edge_corr": -0.0427,
+     "sobel_pixels": 88493
+    },
+    {
+     "label": "az120_el+12",
+     "gen_s": 5.0,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 39.5,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 73.935,
+     "sobel_edge_corr": 0.0155,
+     "sobel_pixels": 90489
+    },
+    {
+     "label": "az240_el+12",
+     "gen_s": 5.1,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 53.3,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 78.131,
+     "sobel_edge_corr": 0.0065,
+     "sobel_pixels": 92697
+    }
+   ],
+   "atlas_stats": {
+    "px": [
+     1024,
+     1024
+    ],
+    "nonbg_texel_pct": 35.217,
+    "mean_rgb": [
+     91.6,
+     66.94,
+     49.21
+    ],
+    "std_rgb": [
+     69.53,
+     55.43,
+     43.43
+    ]
+   },
+   "atlas_note": "re-baked 2026-11-25 from the same saved per-view art with the backdrop mask and hard-edge normals; written % is lower because generated backdrop is no longer baked"
+  },
+  {
+   "id": "r4",
+   "mesh": "barrel.obj",
+   "prompt": "rusted iron barrel, game texture",
+   "mode_requested": "controlnet (--no-probe)",
+   "mode_resolved": "controlnet",
+   "denoise": null,
+   "denoise_note": "not applicable: controlnet mode sends the depth map and no init image",
+   "views": 3,
+   "res": 512,
+   "atlas": 1024,
+   "steps": 10,
+   "cfg": 5.0,
+   "sampler": "DPM++ 2M",
+   "scheduler": "Karras",
+   "seed": 20261125,
+   "controlnet_model": "control_v11f1p_sd15_depth",
+   "control_weight": 0.85,
+   "elapsed_s": 16.1,
+   "estimated_surface_coverage_pct": 74.0,
+   "final_coverage_pct": 53.3,
+   "probe": "skipped (--no-probe); unit was dropped by the client bugs (see controlnet_service), so this is a no-conditioning baseline",
+   "atlas_image": "docs/img/06-atlas-dead-controlnet.png",
+   "note": "no-conditioning txt2img baseline; 04 comes from here",
+   "views_detail": [
+    {
+     "label": "az000_el+12",
+     "gen_s": 5.0,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 22.2,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 96.203,
+     "sobel_edge_corr": -0.0244,
+     "sobel_pixels": 88493
+    },
+    {
+     "label": "az120_el+12",
+     "gen_s": 5.0,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 39.5,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 95.472,
+     "sobel_edge_corr": -0.024,
+     "sobel_pixels": 90489
+    },
+    {
+     "label": "az240_el+12",
+     "gen_s": 5.0,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 53.3,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 96.116,
+     "sobel_edge_corr": -0.0228,
+     "sobel_pixels": 92697
+    }
+   ],
+   "atlas_stats": {
+    "px": [
+     1024,
+     1024
+    ],
+    "nonbg_texel_pct": 35.76,
+    "mean_rgb": [
+     125.97,
+     113.91,
+     93.14
+    ],
+    "std_rgb": [
+     98.7,
+     101.81,
+     101.59
+    ]
+   },
+   "atlas_note": "re-baked 2026-11-25 from the same saved per-view art with the backdrop mask and hard-edge normals; written % is lower because generated backdrop is no longer baked"
+  },
+  {
+   "id": "r5",
+   "mesh": "travellers_leather_bag.obj",
+   "prompt": "worn brown leather with brass buckles, high detail game texture",
+   "mode_requested": "auto",
+   "mode_resolved": "img2img",
+   "denoise": 0.7,
+   "views": 6,
+   "res": 1024,
+   "atlas": 2048,
+   "steps": 16,
+   "cfg": 6.5,
+   "sampler": "DPM++ 2M",
+   "scheduler": "Karras",
+   "seed": 20261125,
+   "elapsed_s": 185.0,
+   "estimated_surface_coverage_pct": 99.9,
+   "final_coverage_pct": 86.8,
+   "probe": "ControlNet inert in 1.3s: control image had no effect (mean abs diff 0.0/255)",
+   "atlas_image": "docs/img/08-bag-hero.jpg",
+   "note": "hero image",
+   "views_detail": [
+    {
+     "label": "az000_el+12",
+     "gen_s": 29.5,
+     "bake_s": 0.6,
+     "cumulative_coverage_pct": 29.5,
+     "art_px": [
+      1024,
+      1024
+     ],
+     "mae_art_vs_normals": 49.428,
+     "sobel_edge_corr": 0.0277,
+     "sobel_pixels": 190166
+    },
+    {
+     "label": "az090_el+12",
+     "gen_s": 29.5,
+     "bake_s": 0.5,
+     "cumulative_coverage_pct": 43.4,
+     "art_px": [
+      1024,
+      1024
+     ],
+     "mae_art_vs_normals": 50.217,
+     "sobel_edge_corr": 0.0208,
+     "sobel_pixels": 193994
+    },
+    {
+     "label": "az180_el+12",
+     "gen_s": 28.9,
+     "bake_s": 0.5,
+     "cumulative_coverage_pct": 64.4,
+     "art_px": [
+      1024,
+      1024
+     ],
+     "mae_art_vs_normals": 47.037,
+     "sobel_edge_corr": 0.0678,
+     "sobel_pixels": 185775
+    },
+    {
+     "label": "az270_el+12",
+     "gen_s": 29.0,
+     "bake_s": 0.5,
+     "cumulative_coverage_pct": 70.8,
+     "art_px": [
+      1024,
+      1024
+     ],
+     "mae_art_vs_normals": 43.142,
+     "sobel_edge_corr": 0.0688,
+     "sobel_pixels": 175360
+    },
+    {
+     "label": "top",
+     "gen_s": 29.0,
+     "bake_s": 0.5,
+     "cumulative_coverage_pct": 71.7,
+     "art_px": [
+      1024,
+      1024
+     ],
+     "mae_art_vs_normals": 33.687,
+     "sobel_edge_corr": 0.0565,
+     "sobel_pixels": 184272
+    },
+    {
+     "label": "bottom",
+     "gen_s": 29.4,
+     "bake_s": 0.5,
+     "cumulative_coverage_pct": 86.8,
+     "art_px": [
+      1024,
+      1024
+     ],
+     "mae_art_vs_normals": 36.972,
+     "sobel_edge_corr": 0.0476,
+     "sobel_pixels": 208638
+    }
+   ],
+   "atlas_stats": {
+    "px": [
+     2048,
+     2048
+    ],
+    "nonbg_texel_pct": 73.854,
+    "mean_rgb": [
+     98.82,
+     78.05,
+     76.2
+    ],
+    "std_rgb": [
+     57.78,
+     53.93,
+     51.45
+    ]
+   },
+   "atlas_note": "re-baked 2026-11-25 from the same saved per-view art with the backdrop mask and hard-edge normals; written % is lower because generated backdrop is no longer baked"
+  },
+  {
+   "id": "r6",
+   "mesh": "vertex_painted_sphere_OBJ_3_UDIMs.obj",
+   "prompt": "weathered ceramic glaze, hand painted",
+   "mode_requested": "auto",
+   "mode_resolved": "img2img",
+   "denoise": 0.7,
+   "views": 3,
+   "res": 512,
+   "atlas": 1024,
+   "steps": 8,
+   "cfg": 7.0,
+   "sampler": "DPM++ 2M",
+   "scheduler": "Karras",
+   "seed": 20261125,
+   "elapsed_s": 13.4,
+   "estimated_surface_coverage_pct": 80.9,
+   "final_coverage_pct": 80.7,
+   "probe": "ControlNet inert in 1.3s: control image had no effect (mean abs diff 0.0/255)",
+   "atlas_image": "docs/img/09-udim-atlas.png",
+   "note": "3 UDIM tiles (1001, 1002, 1003) flattened into one 2x2 atlas",
+   "views_detail": [
+    {
+     "label": "az000_el+12",
+     "gen_s": 3.8,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 39.8,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 54.39,
+     "sobel_edge_corr": -0.0058,
+     "sobel_pixels": 37310
+    },
+    {
+     "label": "az120_el+12",
+     "gen_s": 3.6,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 62.4,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 40.768,
+     "sobel_edge_corr": -0.0553,
+     "sobel_pixels": 34390
+    },
+    {
+     "label": "az240_el+12",
+     "gen_s": 3.6,
+     "bake_s": 0.1,
+     "cumulative_coverage_pct": 80.7,
+     "art_px": [
+      512,
+      512
+     ],
+     "mae_art_vs_normals": 35.637,
+     "sobel_edge_corr": 0.0919,
+     "sobel_pixels": 31350
+    }
+   ],
+   "atlas_stats": {
+    "px": [
+     1024,
+     1024
+    ],
+    "nonbg_texel_pct": 38.791,
+    "mean_rgb": [
+     121.0,
+     102.16,
+     89.78
+    ],
+    "std_rgb": [
+     86.66,
+     83.59,
+     75.76
+    ]
+   },
+   "atlas_note": "re-baked 2026-11-25 from the same saved per-view art with the backdrop mask and hard-edge normals; written % is lower because generated backdrop is no longer baked"
+  }
+ ],
+ "files": [
+  {
+   "file": "docs/img/01-depth.png",
+   "content": "ControlNet depth conditioning image, run 1 az000_el+12"
+  },
+  {
+   "file": "docs/img/02-normals.png",
+   "content": "camera-space normals render used as img2img init, run 1 az000_el+12"
+  },
+  {
+   "file": "docs/img/03-art-img2img.png",
+   "content": "generated art, run 1 az000_el+12, img2img denoise 0.70"
+  },
+  {
+   "file": "docs/img/04-art-txt2img.png",
+   "content": "generated art, run 4 az000_el+12, no conditioning (the client dropped the unit; no img2img init)"
+  },
+  {
+   "file": "docs/img/05-atlas-img2img-070.png",
+   "content": "final atlas, run 1, denoise 0.70"
+  },
+  {
+   "file": "docs/img/06-atlas-dead-controlnet.png",
+   "content": "final atlas, run 4, no conditioning (historical filename)"
+  },
+  {
+   "file": "docs/img/07-denoise-sweep.jpg",
+   "content": "labelled 3-up: run 2 (0.55) / run 1 (0.70) / run 3 (0.85)"
+  },
+  {
+   "file": "docs/img/08-bag-hero.jpg",
+   "content": "leather bag 2048 atlas, run 5"
+  },
+  {
+   "file": "docs/img/09-udim-atlas.png",
+   "content": "UDIM sphere atlas (3 tiles flattened), run 6"
+  },
+  {
+   "file": "docs/img/10-overview.jpg",
+   "content": "2x2 contact sheet: 01 / 02 / 03 / 05"
+  },
+  {
+   "file": "docs/img/15-depth-conditioning-proof.jpg",
+   "content": "3-up depth conditioning proof: real linear depth control / ControlNet result / result from 255 - depth (mean abs diff 88.8/255)"
+  },
+  {
+   "file": "docs/img/16-bakeoff.jpg",
+   "content": "Barrel bake-off grid: base, adaptive, style, cheap+refine and all, one lit orbit view each from the saved atlas, labelled with coverage and seam_disagreement."
+  },
+  {
+   "file": "docs/img/17-refine-progression.jpg",
+   "content": "Barrel cheap+refine progression: atlas after 3 base views, after refine pass 1 and after pass 3, same camera, labelled with coverage."
+  },
+  {
+   "file": "docs/img/18-seam-blend.jpg",
+   "content": "Seam blend on the barrel from the shipped default run: the six-view bake without the relaxation (--no-seam-blend) against the default (seam blend), each as its 4-view orbit sheet, plus identical 1:1 crops of both atlases at x=395-695, y=596-857 (2x nearest). The boundary column x=545 is the largest sustained chromaticity step between adjacent columns of the previous atlas (0.177 over 261 rows; next best 0.057). Footer quotes seam_disagreement 4.915 -> 0.415 and boundary chroma 0.142 -> 0.012."
+  },
+  {
+   "file": "docs/img/19-ao-bake.jpg",
+   "content": "Leather bag 512/16 ambient-occlusion bake: lit render before and after AO, plus a zoomed flap-crease crop pair. AO range 0.372-1.0, mean 0.844, background exactly 1.0, 3.26 M rays in 11.6 s."
+  },
+  {
+   "file": "docs/img/20-autoprompt.jpg",
+   "content": "Auto-prompt: the mid-grey untextured 512 px three-quarter renders that suggest_prompt sends, captioned by BLIP through /sdapi/v1/interrogate (model clip). Raw returns: the barrel 'a 3d image of a large, gray, plastic cup' (cleaned to 'a large, gray, plastic cup'; wrong object and material) and the bag 'the small leather messenger bag in grey' (object/material right, grey is the input). One view of the textured bake returns 'an old green metal barrel on a black background' (accurate). Warm captions 0.09-0.12 s; first call 1.75 s including the BLIP load."
+  },
+  {
+   "file": "docs/img/21-grow.jpg",
+   "content": "Barrel grow pass: sweep+seam blend (seam 0.51, edge 4.71), grow at denoise 0.35 (rainbow latent-noise speckle) and grow at 0.92 (seam 0.44, edge 6.53). Full 2x2 orbit sheets; 0.35 outlined red, 0.92 outlined green."
+  },
+  {
+   "file": "docs/img/23-retopo.jpg",
+   "content": "Splat reconstruction to game asset, no new diffusion. bag.glb (248,215 faces, 125,412 verts, 1,024 atlas) loaded with its existing atlas.png, quadric-decimated with Open3D to 20,000 faces, re-unwrapped and texture-transferred by spz_tex.retopo.retopo; both panels are the same camera (az35_el12, 700 px, 40 deg fov). Footer numbers are this run: 10 charts, 6.2 s (6.2 s module time, 400k surface samples), silhouette delta 0.74%, render MAD 5.96/255 over lit pixels. The unwrap policy (xatlas preferred at a 1,000-chart budget) rejected xatlas at 2,293 charts and used box projection."
+  },
+  {
+   "file": "docs/img/24-atlas-inpaint.jpg",
+   "content": "The measured atlas-inpaint failure. Barrel underside at elevation -55 degrees, before (black: the underside is UV-covered empty atlas) and after a masked img2img pass in atlas space with the module-default denoise 0.90. With no depth map the model paints a room interior with a window into the hole. 9 tiles, 17.8 s, 41.1% of the atlas masked. The shipped CLI default (--atlas-inpaint-denoise 0.6, holes mode) was re-measured separately: 9 tiles, 8.4 s, 35.5% masked, and it paints a plausible weathered-metal underside rather than a room, so the failure is strongly reduced at 0.6 but not eliminated."
+  },
+  {
+   "file": "docs/img/36-pig-original.jpg",
+   "content": "Baseline: the untouched out/pig_rigged.glb under the same studio rig, Idle frame 1, four labelled views (front-left 3/4 az315, side az0, rear 3/4 az135, top az88). The source's own 2048 embeds a dark blue-grey hide. Presentation-only material normalisation: the source's baseColorFactor 0.4 / metallicFactor 1.0 are replaced by a plain diffuse BSDF around the same image; texture pixels untouched."
+  },
+  {
+   "file": "docs/img/37-pig-variants.jpg",
+   "content": "The five bakes as one labelled grid with the prompt under each: pink, boar, berkshire, mangalitsa, muddy. Same mesh and authored UV layout; pink/boar/mangalitsa come from seed 20261128, while berkshire and muddy were re-baked on seed 20261129 with refined prompts (muddy at ControlNet weight 1.0). Eight depth-ControlNet views at 1024, 18 steps/CFG 6 into the 2048 atlas, AO and seam blend on. Berkshire now reads as a black pig with a pink snout and black hooves; muddy is a fully visible wet-mud pig, though the mud reads as a thin film rather than thick cake. The other three panels are reused unchanged."
+  },
+  {
+   "file": "docs/img/38-pig-pink.jpg",
+   "content": "pig_pink.glb: four orbit views (az 315/45/135/225, elevation 14) at Idle frame 1, identical camera distance. Shows the injected pink hide wrapping nose-to-tail with no untextured or black patches and no baked-in scenery. 142 s, 96.9% atlas coverage, seam 0.59, AO 0.37-1.00 mean 0.96, GLB 11.2 MB."
+  },
+  {
+   "file": "docs/img/39-pig-boar.jpg",
+   "content": "pig_boar.glb: the same four-view orbit. Dark coarse bristles and mud-caked legs read at a glance; seam blend leaves no visible view boundary. 135 s, 96.9% coverage, seam 0.40, AO 0.37-1.00, GLB 11.4 MB."
+  },
+  {
+   "file": "docs/img/40-pig-closeup.jpg",
+   "content": "1:1 unresampled 1050x900 crop of a 1600 pixel, 64 spp Cycles render of the refined pig_berkshire.glb (crop x 150-1200, y 420-1320). The re-bake now reads as a black bristly hide with a pink snout and black hooves; residual pink patches remain at the ear base and inner thigh, and a faint vertical band behind the ear is still a UV-island boundary. 155 s, 95.8% coverage, seam 0.47, GLB 10.9 MB, 7 animations / 1 skin."
+  },
+  {
+   "file": "docs/img/41-pig-animation.gif",
+   "content": "Rig-survival proof: 16 frames of the mangalitsa variant playing Action 'Walk' (frame range 0-19.6 sampled at 1.225-frame steps, scene.frame_set with subframes), 480 px, 90 ms per frame, loop forever. Mean abs frame difference vs frame 0 peaks at 10.35/255 (frame 8) and consecutive frames differ by 3.76-6.56/255, with the change confined to the legs, so the armature is genuinely deforming the injected mesh."
+  },
+  {
+   "file": "docs/img/42-pig-before-after.jpg",
+   "content": "Original vs pink at the identical camera (front-left 3/4, az 315, elevation 14), identical Idle frame 1, identical render settings. 600 pixel transparent-background masks are pixel-identical (IoU 1.0000, XOR 0 px), so geometry, pose and framing are unchanged; only images[0] differs. Both containers carry 7 animations, 1 skin and 79,990 triangles."
+  }
+ ],
+ "pipeline_strip_source": "run 1 / view az000_el+12",
+ "rebake": {
+  "date": "2026-11-25",
+  "changed": [
+   "geometry.load_mesh preserves authored hard-edge normals",
+   "UvBaker rejects generated backdrop samples (spz_tex.artmask)"
+  ],
+  "art": "unchanged: reused the saved per-view PNGs from the original runs",
+  "lavender_pct_of_written": {
+   "before": {
+    "r1": 15.625,
+    "r2": 74.379,
+    "r3": 14.518,
+    "r4": 17.156,
+    "r5": 30.744,
+    "r6": 40.054
+   },
+   "after": {
+    "r1": 0.118,
+    "r2": 0.137,
+    "r3": 0.001,
+    "r4": 0.044,
+    "r5": 0.117,
+    "r6": 0.159
+   }
+  }
+ },
+ "controlnet_service": {
+  "generated": "2026-11-26",
+  "default_backend": "http://127.0.0.1:7860 (Forge)",
+  "why": "The Forge install on :7860 was always intact: the ControlNet implementation lives in Forge core, and extensions-builtin/sd_forge_controlnet (including lib_controlnet) is a UI/API shim that parses units and forwards them without sampling. Earlier entries here concluded 'dead ControlNet'; the real cause was three client-side bugs: module 'none' instead of the registered 'None'; stripping the '[hash]' suffix that Forge's controlnet_filename_dict is keyed on; and a solid black control image, which trips controlnet.py:209 (unit_image_fg is None) and fails silently. Forge reports these through errors.report() to stderr only (there is no log file), so they vanish. After the fix the probe reports active=True on both backends (Forge 3.9 s on the first probe, 0.6 s warm; standalone 0.4 s), the control-vs-inverse difference is 30.5/255 (Forge) and 30.3/255 (standalone), and the earlier byte-identical output is gone. Forge on :7860 is the default (5.7 s for a 3-view 512 barrel run, 7.4 s on this service; the first measurements were 41.5 s and 64.6 s); this standalone service is the fallback that a Forge update cannot break.",
+  "service": {
+   "role": "fallback; the default backend is Forge on :7860",
+   "command": "D:\\StableProjectorz\\stable-diffusion-webui-forge\\webui\\venv\\Scripts\\python.exe -m spz_ctl.serve --host 127.0.0.1 --port 7861",
+   "endpoint": "http://127.0.0.1:7861",
+   "checkpoint": "realisticvisionv51_v51vae.safetensors [f47e942ad4]",
+   "controlnet": "control_v11f1p_sd15_depth",
+   "torch": "2.7.1+cu128",
+   "diffusers": "0.29.2",
+   "gpu": "RTX 4070 12 GB",
+   "dtype": "fp16",
+   "vae_scaling_factor": 0.18215,
+   "load_seconds_cold": 3.3,
+   "load_seconds_warm": 2.2,
+   "peak_vram_gib_after_load": 2.7,
+   "config_note": "ControlNetModel.from_single_file needed no original_config. diffusers fetched the SD1.5 component configs and tokenizer vocabulary from the Hub (runwayml/stable-diffusion-v1-5 and lllyasviel/control_v11p_sd15_canny, about 1.5 MB of config/tokenizer files, no weights, cached under D:\\hf-cache). Forge's webui\\configs\\v1-inference.yaml does not exist, so the offline fallback named in the task was unavailable."
+  },
+  "proof": {
+   "generated": "2026-11-26",
+   "backend": "Forge 2.0.1 on http://127.0.0.1:7860, ControlNet active",
+   "prompt": "chipped green painted iron barrel with rust, game texture",
+   "negative_prompt": "low quality, blurry, jpeg artifacts, watermark, text, signature, deformed, seam, stretched",
+   "steps": 12,
+   "cfg": 5.0,
+   "size": 512,
+   "seed": 20261125,
+   "sampler": "DPM++ 2M",
+   "scheduler": "Karras",
+   "controlnet_model": "control_v11f1p_sd15_depth [cfd03158]",
+   "control_weight": 1.0,
+   "control_image": "real linear depth of barrel.obj, view az000_el+12 at 512, rendered with the pipeline itself (spz_tex.coverage.plan_views + renderer.render_view + renderer.as_controlnet_depth; effectively docs/img/01-depth.png, same view and settings up to a few edge pixels). Panel 3 uses 255 - depth and nothing else changes.",
+   "mean_abs_diff_0_255": {
+    "real_vs_inverted_depth": 88.764,
+    "probe_control_vs_inverse_forge": 30.5,
+    "probe_control_vs_inverse_standalone": 30.3
+   },
+   "changed_pixels_pct": {
+    "real_vs_inverted_depth": 99.742
+   },
+   "seconds": {
+    "real_depth": 2.53,
+    "inverted_depth": 2.06
+   },
+   "image": "docs/img/15-depth-conditioning-proof.jpg",
+   "note": "3-up: the depth control image / the ControlNet result from that map / the result from the inverted map. Panel 2 keeps the barrel silhouette, top taper and rolling hoops; panel 3 lifts the background to white and turns the silhouette into an implausible slab. Labels quote the measured 88.8/255 mean abs difference between panels 2 and 3."
+  },
+  "legacy_probe_note": "The 'ControlNet inert' probe strings in runs r4-r6 and the 'dead ControlNet' filenames (04-art-txt2img.png, 06-atlas-dead-controlnet.png) are historical. They were produced by the client bugs described in 'why', not by a broken Forge. Those images are genuine no-conditioning baselines and are kept unchanged.",
+  "runs": [
+   {
+    "id": "c1",
+    "mesh": "barrel.obj",
+    "prompt": "chipped green painted iron barrel with rust, game texture",
+    "mode_requested": "auto",
+    "mode_resolved": "controlnet",
+    "probe": "ControlNet active in 0.7s: control image changed the output (mean abs diff 30.3/255)",
+    "views": 3,
+    "res": 512,
+    "atlas": 1024,
+    "steps": 12,
+    "cfg": 5.0,
+    "sampler": "DPM++ 2M",
+    "scheduler": "Karras",
+    "seed": 20261125,
+    "controlnet_model": "control_v11f1p_sd15_depth",
+    "control_weight": 0.85,
+    "elapsed_s": 7.5,
+    "estimated_surface_coverage_pct": 73.8,
+    "final_coverage_pct": 54.8,
+    "art_mask_rejected_pct_of_lit_texels": 0.2,
+    "views_detail": [
+     {
+      "label": "az000_el+12",
+      "gen_s": 1.8,
+      "bake_s": 0.1,
+      "cumulative_coverage_pct": 23.1
+     },
+     {
+      "label": "az120_el+12",
+      "gen_s": 1.8,
+      "bake_s": 0.1,
+      "cumulative_coverage_pct": 41.1
+     },
+     {
+      "label": "az240_el+12",
+      "gen_s": 1.7,
+      "bake_s": 0.1,
+      "cumulative_coverage_pct": 54.8
+     }
+    ],
+    "atlas_image": "docs/img/05-atlas-img2img-070.png",
+    "render_image": "docs/img/11-render-barrel.jpg",
+    "atlas_stats": {
+     "px": [
+      1024,
+      1024
+     ],
+     "nonbg_texel_pct": 36.144,
+     "mean_rgb": [
+      51.05,
+      50.64,
+      23.24
+     ],
+     "std_rgb": [
+      47.46,
+      43.18,
+      30.3
+     ]
+    },
+    "note": "green/rust paint with real depth conditioning; filename 05-atlas-img2img-070.png is kept for index.html compatibility"
+   },
+   {
+    "id": "c2",
+    "mesh": "barrel.obj",
+    "prompt": "chipped green painted iron barrel with rust, game texture",
+    "mode_requested": "img2img",
+    "mode_resolved": "img2img",
+    "denoise": 0.7,
+    "views": 3,
+    "res": 512,
+    "atlas": 1024,
+    "steps": 12,
+    "cfg": 5.0,
+    "sampler": "DPM++ 2M",
+    "scheduler": "Karras",
+    "seed": 20261125,
+    "elapsed_s": 4.7,
+    "estimated_surface_coverage_pct": 73.8,
+    "final_coverage_pct": 17.9,
+    "art_mask_rejected_pct_of_lit_texels": 70.8,
+    "views_detail": [
+     {
+      "label": "az000_el+12",
+      "gen_s": 1.7,
+      "bake_s": 0.1,
+      "cumulative_coverage_pct": 7.3
+     },
+     {
+      "label": "az120_el+12",
+      "gen_s": 0.9,
+      "bake_s": 0.1,
+      "cumulative_coverage_pct": 14.4
+     },
+     {
+      "label": "az240_el+12",
+      "gen_s": 0.9,
+      "bake_s": 0.1,
+      "cumulative_coverage_pct": 17.9
+     }
+    ],
+    "render_image": "docs/img/13-render-compare.jpg#right",
+    "note": "same seed/settings as c1; normals-seeded init retains the normal-map colours and the art mask rejects the generated backdrop (70.8% of lit texels), so coverage collapses to 17.9%"
+   },
+   {
+    "id": "c3",
+    "mesh": "travellers_leather_bag.obj",
+    "prompt": "worn brown leather with brass buckles, high detail game texture",
+    "mode_requested": "auto",
+    "mode_resolved": "controlnet",
+    "probe": "ControlNet active in 0.6s: control image changed the output (mean abs diff 30.3/255)",
+    "views": 6,
+    "res": 1024,
+    "atlas": 2048,
+    "steps": 16,
+    "cfg": 6.5,
+    "sampler": "DPM++ 2M",
+    "scheduler": "Karras",
+    "seed": 20261125,
+    "controlnet_model": "control_v11f1p_sd15_depth",
+    "control_weight": 0.85,
+    "elapsed_s": 105.6,
+    "estimated_surface_coverage_pct": 99.9,
+    "final_coverage_pct": 86.5,
+    "art_mask_rejected_pct_of_lit_texels": 0.5,
+    "views_detail": [
+     {
+      "label": "az000_el+12",
+      "gen_s": 16.9,
+      "bake_s": 0.6,
+      "cumulative_coverage_pct": 29.0
+     },
+     {
+      "label": "az090_el+12",
+      "gen_s": 16.8,
+      "bake_s": 0.5,
+      "cumulative_coverage_pct": 43.1
+     },
+     {
+      "label": "az180_el+12",
+      "gen_s": 16.8,
+      "bake_s": 0.5,
+      "cumulative_coverage_pct": 63.8
+     },
+     {
+      "label": "az270_el+12",
+      "gen_s": 15.8,
+      "bake_s": 0.5,
+      "cumulative_coverage_pct": 70.4
+     },
+     {
+      "label": "top",
+      "gen_s": 15.5,
+      "bake_s": 0.5,
+      "cumulative_coverage_pct": 71.3
+     },
+     {
+      "label": "bottom",
+      "gen_s": 15.5,
+      "bake_s": 0.5,
+      "cumulative_coverage_pct": 86.5
+     }
+    ],
+    "render_image": "docs/img/12-render-bag.jpg",
+    "atlas_stats": {
+     "px": [
+      2048,
+      2048
+     ],
+     "nonbg_texel_pct": 74.856,
+     "mean_rgb": [
+      92.5,
+      59.18,
+      40.96
+     ],
+     "std_rgb": [
+      49.49,
+      44.9,
+      41.26
+     ]
+    },
+    "note": "brown leather and brass buckles align with the bag silhouette; some strap/buckle details are still melted (see README-ctl notes)"
+   }
+  ],
+  "images": {
+   "05-atlas-img2img-070.png": "replaced with c1 (ControlNet) atlas; historical filename kept",
+   "11-render-barrel.jpg": "replaced with c1 orbit renders",
+   "12-render-bag.jpg": "replaced with c3 orbit renders",
+   "13-render-compare.jpg": "replaced with c1 vs c2 az000 comparison, labelled",
+   "14-turntable.gif": "replaced with c1 12-frame turntable",
+   "15-depth-conditioning-proof.jpg": "rebuilt 2026-11-26 as a 3-up from a real depth map: depth control / ControlNet result / inverted-depth result; mean abs diff 88.8/255 between the two results"
+  },
+  "legacy_note": "Runs r1-r6 above are the 2026-11-25 Forge-backed history and are kept as-is. Images 05, 11, 12, 13 and 14 were overwritten in place by this section on 2026-11-26; 06, 07, 08, 09, 10 and 01-04 were not touched."
+ },
+ "bakeoff": {
+  "date": "2026-11-26",
+  "server": "http://127.0.0.1:7860 (Forge, SD1.5 realisticvisionv51_v51vae)",
+  "seed": 20261125,
+  "sampler": "DPM++ 2M / Karras",
+  "steps": 12,
+  "cfg": 5.0,
+  "atlas": 2048,
+  "res": {
+   "barrel": 768,
+   "witch_cauldron": 768,
+   "travellers_leather_bag": 1024
+  },
+  "configs": {
+   "base": "--views 6 --no-style-lock",
+   "adaptive": "--views auto --no-style-lock",
+   "style": "--views 6 --style <material phrase>",
+   "cheap+refine": "--views 3 --refine 3 --style <material phrase>",
+   "all": "--views auto --refine 2 --style <material phrase>"
+  },
+  "metric_notes": {
+   "coverage": "fraction of UV-covered atlas texels any view painted",
+   "bare_area": "mean fraction of silhouette pixels left at the 28,28,28 preview background over 4 orbit renders (holes)",
+   "seam_disagreement": "chromaticity jump at view boundaries / same-view neighbour jump; 1.0 = no seam, >1 = visible seam",
+   "chroma_entropy": "normalised hue x saturation entropy of written texels, 0..1; lower = more uniform material",
+   "edge_energy": "mean luma gradient magnitude of the preview (crispness proxy, reported only, shading-dependent)",
+   "seam_boundary_chroma": "mean chromaticity distance across view boundaries",
+   "seam_interior_chroma": "mean chromaticity distance inside one view",
+   "seam_boundary_pairs": "number of adjacent written texel pairs across views",
+   "seam_interior_pairs": "number of adjacent written texel pairs in one view"
+  },
+  "method": "In-process run_texture sweep; the UvBaker is captured at runtime so the seam metric can read dominant_view_map. Every config gets the same per-mesh material phrase as -p; style configs additionally pass it as --style, so the comparison isolates the style lock. Metrics from bench/rubric.py: coverage=UvBaker.coverage(); bare_area=mean silhouette fraction that renders as the empty-atlas reference over 4 orbit views; seam_disagreement=mean chromaticity distance across dominant-view boundaries / same-view neighbours (1.0 = no seam); chroma_entropy=normalised hue x saturation entropy of written texels; edge_energy=mean preview luma gradient (reported, not ranked).",
+  "outage_note": "Forge on :7860 exited during witch_cauldron/style at 12:29; the three witch_cauldron rows for style, cheap+refine and all failed with connection errors and were deleted from results.json and re-run after the server returned. No failed or partial cell is in the table; failed attempts are kept as error_attempt1_forge_outage.txt in their run directories.",
+  "figures": [
+   "docs/img/16-bakeoff.jpg",
+   "docs/img/17-refine-progression.jpg"
+  ],
+  "table": [
+   {
+    "mesh": "barrel",
+    "config": "base",
+    "prompt": "weathered green enamel with rust",
+    "res": 768,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 75.46,
+    "views": 6,
+    "refine_views": 0,
+    "generations": 6,
+    "coverage": 0.8015,
+    "bare_area": 0.0,
+    "seam_disagreement": 5.2616,
+    "chroma_entropy": 0.6911,
+    "edge_energy": 8.366,
+    "coverage_before_refine": 0.8015
+   },
+   {
+    "mesh": "barrel",
+    "config": "adaptive",
+    "prompt": "weathered green enamel with rust",
+    "res": 768,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 78.47,
+    "views": 6,
+    "refine_views": 0,
+    "generations": 6,
+    "coverage": 0.9257,
+    "bare_area": 0.0,
+    "seam_disagreement": 5.448,
+    "chroma_entropy": 0.6966,
+    "edge_energy": 7.097,
+    "coverage_before_refine": 0.9257
+   },
+   {
+    "mesh": "barrel",
+    "config": "style",
+    "prompt": "weathered green enamel with rust, weathered green enamel with rust, consistent material, uniform lighting, no background scenery, matte surface",
+    "res": 768,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 83.49,
+    "views": 6,
+    "refine_views": 0,
+    "generations": 6,
+    "coverage": 0.8068,
+    "bare_area": 0.0,
+    "seam_disagreement": 5.1551,
+    "chroma_entropy": 0.7083,
+    "edge_energy": 4.738,
+    "coverage_before_refine": 0.8068
+   },
+   {
+    "mesh": "barrel",
+    "config": "cheap+refine",
+    "prompt": "weathered green enamel with rust, weathered green enamel with rust, consistent material, uniform lighting, no background scenery, matte surface",
+    "res": 768,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 94.89,
+    "views": 3,
+    "refine_views": 3,
+    "generations": 6,
+    "coverage": 0.6875,
+    "bare_area": 0.0006,
+    "seam_disagreement": 3.1753,
+    "chroma_entropy": 0.7122,
+    "edge_energy": 5.076,
+    "coverage_before_refine": 0.5485
+   },
+   {
+    "mesh": "barrel",
+    "config": "all",
+    "prompt": "weathered green enamel with rust, weathered green enamel with rust, consistent material, uniform lighting, no background scenery, matte surface",
+    "res": 768,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 115.21,
+    "views": 6,
+    "refine_views": 0,
+    "generations": 6,
+    "coverage": 0.9297,
+    "bare_area": 0.0,
+    "seam_disagreement": 4.5625,
+    "chroma_entropy": 0.7264,
+    "edge_energy": 6.267,
+    "coverage_before_refine": 0.9297
+   },
+   {
+    "mesh": "travellers_leather_bag",
+    "config": "base",
+    "prompt": "worn brown leather with brass hardware",
+    "res": 1024,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 65.51,
+    "views": 6,
+    "refine_views": 0,
+    "generations": 6,
+    "coverage": 0.8655,
+    "bare_area": 0.00032,
+    "seam_disagreement": 5.2492,
+    "chroma_entropy": 0.4973,
+    "edge_energy": 7.362,
+    "coverage_before_refine": 0.8655
+   },
+   {
+    "mesh": "travellers_leather_bag",
+    "config": "adaptive",
+    "prompt": "worn brown leather with brass hardware",
+    "res": 1024,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 39.64,
+    "views": 5,
+    "refine_views": 0,
+    "generations": 5,
+    "coverage": 0.8127,
+    "bare_area": 0.03676,
+    "seam_disagreement": 5.3875,
+    "chroma_entropy": 0.4953,
+    "edge_energy": 8.18,
+    "coverage_before_refine": 0.8127
+   },
+   {
+    "mesh": "travellers_leather_bag",
+    "config": "style",
+    "prompt": "worn brown leather with brass hardware, worn brown leather with brass hardware, consistent material, uniform lighting, no background scenery, matte surface",
+    "res": 1024,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 51.26,
+    "views": 6,
+    "refine_views": 0,
+    "generations": 6,
+    "coverage": 0.8653,
+    "bare_area": 0.00032,
+    "seam_disagreement": 4.1832,
+    "chroma_entropy": 0.5431,
+    "edge_energy": 8.753,
+    "coverage_before_refine": 0.8653
+   },
+   {
+    "mesh": "travellers_leather_bag",
+    "config": "cheap+refine",
+    "prompt": "worn brown leather with brass hardware, worn brown leather with brass hardware, consistent material, uniform lighting, no background scenery, matte surface",
+    "res": 1024,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 51.65,
+    "views": 3,
+    "refine_views": 3,
+    "generations": 6,
+    "coverage": 0.8074,
+    "bare_area": 0.01637,
+    "seam_disagreement": 5.8355,
+    "chroma_entropy": 0.5078,
+    "edge_energy": 8.895,
+    "coverage_before_refine": 0.6477
+   },
+   {
+    "mesh": "travellers_leather_bag",
+    "config": "all",
+    "prompt": "worn brown leather with brass hardware, worn brown leather with brass hardware, consistent material, uniform lighting, no background scenery, matte surface",
+    "res": 1024,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 58.37,
+    "views": 5,
+    "refine_views": 2,
+    "generations": 7,
+    "coverage": 0.8569,
+    "bare_area": 0.00779,
+    "seam_disagreement": 5.1751,
+    "chroma_entropy": 0.492,
+    "edge_energy": 7.809,
+    "coverage_before_refine": 0.8127
+   },
+   {
+    "mesh": "witch_cauldron",
+    "config": "base",
+    "prompt": "cast iron with soot and verdigris",
+    "res": 768,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 52.15,
+    "views": 6,
+    "refine_views": 0,
+    "generations": 6,
+    "coverage": 0.9497,
+    "bare_area": 0.00023,
+    "seam_disagreement": 1.4867,
+    "chroma_entropy": 0.8676,
+    "edge_energy": 7.462,
+    "coverage_before_refine": 0.9497
+   },
+   {
+    "mesh": "witch_cauldron",
+    "config": "adaptive",
+    "prompt": "cast iron with soot and verdigris",
+    "res": 768,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 33.95,
+    "views": 5,
+    "refine_views": 0,
+    "generations": 5,
+    "coverage": 0.9602,
+    "bare_area": 0.00048,
+    "seam_disagreement": 5.7843,
+    "chroma_entropy": 0.7983,
+    "edge_energy": 6.834,
+    "coverage_before_refine": 0.9602
+   },
+   {
+    "mesh": "witch_cauldron",
+    "config": "style",
+    "prompt": "cast iron with soot and verdigris, cast iron with soot and verdigris, consistent material, uniform lighting, no background scenery, matte surface",
+    "res": 768,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 59.55,
+    "views": 6,
+    "refine_views": 0,
+    "generations": 6,
+    "coverage": 0.9366,
+    "bare_area": 0.00021,
+    "seam_disagreement": 1.328,
+    "chroma_entropy": 0.7585,
+    "edge_energy": 7.378,
+    "coverage_before_refine": 0.9366
+   },
+   {
+    "mesh": "witch_cauldron",
+    "config": "cheap+refine",
+    "prompt": "cast iron with soot and verdigris, cast iron with soot and verdigris, consistent material, uniform lighting, no background scenery, matte surface",
+    "res": 768,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 56.7,
+    "views": 3,
+    "refine_views": 3,
+    "generations": 6,
+    "coverage": 0.9359,
+    "bare_area": 0.00063,
+    "seam_disagreement": 5.4084,
+    "chroma_entropy": 0.8161,
+    "edge_energy": 7.958,
+    "coverage_before_refine": 0.8049
+   },
+   {
+    "mesh": "witch_cauldron",
+    "config": "all",
+    "prompt": "cast iron with soot and verdigris, cast iron with soot and verdigris, consistent material, uniform lighting, no background scenery, matte surface",
+    "res": 768,
+    "atlas": 2048,
+    "steps": 12,
+    "cfg": 5.0,
+    "seed": 20261125,
+    "elapsed_s": 51.82,
+    "views": 5,
+    "refine_views": 2,
+    "generations": 7,
+    "coverage": 0.9661,
+    "bare_area": 0.00043,
+    "seam_disagreement": 4.8948,
+    "chroma_entropy": 0.7667,
+    "edge_energy": 6.236,
+    "coverage_before_refine": 0.9583
+   }
+  ]
+ },
+ "retopo": {
+  "date": "2026-11-26",
+  "server": "http://127.0.0.1:7860 (Forge, SD1.5 realisticvisionv51_v51vae)",
+  "seed": 20261125,
+  "method": "proves --retopo: decimate (Open3D quadric), re-unwrap (xatlas preferred, box fallback), nearest-surface texture transfer from the existing atlas. Render MAD and silhouette delta are measured against the un-retopologised render at one fixed camera; duplicate write ratio is rasterised UV triangles x texel writes / unique texels.",
+  "splat_game_asset": {
+   "input": "%TEMP%/splat_fix/bag.glb + atlas.png",
+   "faces_before": 248215,
+   "faces_after": 20000,
+   "charts": 10,
+   "unwrap_strategy_used": "box",
+   "unwrap_max_charts": 1000,
+   "decimation": "open3d",
+   "seconds": 6.216,
+   "samples": 400000,
+   "duplicate_write_ratio": 1.5345,
+   "render_mad_255": 5.9635,
+   "silhouette_delta": 0.007365,
+   "outputs": [
+    "bag_policy.glb",
+    "bag_policy.obj"
+   ]
+  },
+  "box_vs_xatlas": {
+   "forced_xatlas_charts": 2293,
+   "forced_xatlas_duplicate_write_ratio": 1.0001,
+   "forced_xatlas_render_mad_255": 5.2489,
+   "box_duplicate_write_ratio": 1.5345,
+   "box_render_mad_255": 5.9635,
+   "verdict": "Forcing xatlas removed duplicate texel writes (1.53x -> 1.00x) and lowered render MAD by 12% (5.96 -> 5.25/255), but fragmented the 20k mesh into 2,293 charts. The prescribed max_charts budget of 1,000 therefore rejects it and the run uses box (10 charts); the better texture is not worth a 229x chart-count increase."
+  },
+  "uvless_barrel": {
+   "input": "barrel.obj with UVs stripped",
+   "faces_before": 338,
+   "faces_after": 150,
+   "charts": 16,
+   "unwrap_strategy_used": "xatlas",
+   "seconds": 1.967,
+   "render_mad_255": 11.886,
+   "silhouette_delta": 0.027165,
+   "bake_coverage": 0.5466,
+   "outputs": [
+    "barrel_asset.glb",
+    "barrel_asset.obj"
+   ]
+  },
+  "atlas_inpaint_holes": {
+   "mesh": "barrel.obj",
+   "views": 3,
+   "res": 512,
+   "atlas": 1024,
+   "denoise": 0.6,
+   "mode": "holes",
+   "tiles": 9,
+   "masked_fraction": 0.3553,
+   "seconds": 8.402,
+   "texture_coverage_before": 0.56004,
+   "texture_coverage_after": 1.0,
+   "baker_coverage_unchanged": 0.54787,
+   "verdict": "The scenery failure is strongly reduced at the shipped 0.6 but not eliminated. Holes mask at 0.6 paints a plausible weathered-metal cap (no room/window). The same holes mask at 0.9 paints outdoor scenery (grass, pavement), and the 0.9 mask-with-seams run in figure 24 paints a room interior with a window. Denoise strength is the dominant control; the holes-only mask removes seam/low-confidence repainting but is still a large contiguous no-depth region.",
+   "control_denoise_0.9": {
+    "mode": "holes",
+    "tiles": 9,
+    "masked_fraction": 0.3553,
+    "seconds": 9.836,
+    "texture_coverage_after": 1.0,
+    "observed": "outdoor scenery (grass, pavement, white object) painted into the underside, not a room; confirms the 0.6 setting, not the mask mode alone, is what suppresses the failure"
+   }
+  },
+  "floor_sweep": {
+   "1000": {
+    "faces": 999,
+    "charts": 8,
+    "strategy": "box",
+    "seconds": 4.125000899999577,
+    "render_mad_255": 16.07055277314042,
+    "silhouette_delta": 0.08831385642737896
+   },
+   "2000": {
+    "faces": 1999,
+    "charts": 9,
+    "strategy": "box",
+    "seconds": 5.150181299999531,
+    "render_mad_255": 13.07417716011466,
+    "silhouette_delta": 0.04334264297985469
+   },
+   "3000": {
+    "faces": 2999,
+    "charts": 9,
+    "strategy": "box",
+    "seconds": 2.902430499998445,
+    "render_mad_255": 12.115135374201984,
+    "silhouette_delta": 0.03486236767972002
+   },
+   "5000": {
+    "faces": 4999,
+    "charts": 9,
+    "strategy": "box",
+    "seconds": 2.7137352999998257,
+    "render_mad_255": 12.521174704253061,
+    "silhouette_delta": 0.052254018793197174
+   },
+   "8000": {
+    "faces": 7999,
+    "charts": 10,
+    "strategy": "box",
+    "seconds": 3.0323299999981828,
+    "render_mad_255": 8.252319626010891,
+    "silhouette_delta": 0.017841533769740292
+   },
+   "10000": {
+    "faces": 9999,
+    "charts": 9,
+    "strategy": "box",
+    "seconds": 3.2226794000016525,
+    "render_mad_255": 7.597650456891583,
+    "silhouette_delta": 0.014260457344912669
+   },
+   "12000": {
+    "faces": 12000,
+    "charts": 10,
+    "strategy": "box",
+    "seconds": 3.8859473999982583,
+    "render_mad_255": 7.007984458474988,
+    "silhouette_delta": 0.011568722680913064
+   },
+   "15000": {
+    "faces": 15000,
+    "charts": 10,
+    "strategy": "box",
+    "seconds": 4.617752899997868,
+    "render_mad_255": 6.449740795067821,
+    "silhouette_delta": 0.00955868781753009
+   }
+  },
+  "default_target_verdict": "20k is sensible for a 248k reconstruction (12.4x reduction, 1.2 MB GLB vs 7.6 MB source, silhouette delta 0.74%, render MAD 5.96/255) but conservative: the bag stays under 2% silhouette delta at 8k (1.78%, MAD 8.25) and remains usable at 5k (5.2%, MAD 12.5). Below 3k the strap and flap edges visibly degrade (3.5% delta at 3k; 8.8% and a broken strap at 1k). Practical floor ~5k; 8k if silhouette must stay near 2%; 20k is a safe hero/PC default, not the floor."
+ },
+ "showcase": {
+  "date": "2026-11-26",
+  "run": "one model end to end through the best-known pipeline: barrel.obj -> six depth-conditioned views -> projected, seam-blended, AO-multiplied 2048 atlas -> obj/mtl/png + glb -> studio renders",
+  "mesh": "D:/repos/StableProjectorz/Assets/_gm/Features/3D Models/Test Meshes/barrel.obj (read-only; copied byte-for-byte to %TEMP%/showcase/barrel_src/barrel.obj)",
+  "mesh_polygons": 366,
+  "prompt": "weathered green painted steel drum, chipped enamel, rust streaks, grime in the seams",
+  "style": "weathered green painted steel drum, chipped enamel, rust streaks, grime in the seams",
+  "command": "python -m spz_tex \"C:\\Users\\meesa\\AppData\\Local\\Temp\\showcase\\barrel_src\\barrel.obj\" -p \"weathered green painted steel drum, chipped enamel, rust streaks, grime in the seams\" --style \"weathered green painted steel drum, chipped enamel, rust streaks, grime in the seams\" --views 6 --res 1024 --atlas 2048 --steps 20 --cfg 6 --seed 20261127 --ao --port 7860 --work-dir \"C:\\Users\\meesa\\AppData\\Local\\Temp\\showcase\\work\" --keep-work --save-views -o \"C:\\Users\\meesa\\AppData\\Local\\Temp\\showcase\\asset\"",
+  "server": "http://127.0.0.1:7860 (Forge, SD1.5 realisticvisionv51_v51vae + control_v11f1p_sd15_depth)",
+  "seed": 20261127,
+  "settings": {
+   "views": 6,
+   "res": 1024,
+   "atlas": 2048,
+   "steps": 20,
+   "cfg": 6.0,
+   "sampler": "DPM++ 2M",
+   "scheduler": "Karras",
+   "seed": 20261127,
+   "mode": "auto -> controlnet",
+   "control_weight": 0.85,
+   "control_guidance_start": 0.0,
+   "control_guidance_end": 1.0,
+   "facing_power": 2.0,
+   "dilate_px": 5,
+   "seam_blend": true,
+   "seam_band_px": 3,
+   "ao": true,
+   "ao_res": 512,
+   "ao_strength": 0.7,
+   "art_mask": true,
+   "refine_passes": 0,
+   "retopo": null,
+   "unwrap": "auto (input already UV-mapped, 1 tile)",
+   "format": "both (glb + obj)",
+   "preview": true,
+   "background": [
+    24,
+    24,
+    24
+   ]
+  },
+  "timings_s": {
+   "generate_total": 84.4,
+   "bake_total": 3.5,
+   "seam_blend": 0.9,
+   "ao_bake": 5.9,
+   "elapsed_reported": 100.3,
+   "average_generate_per_view": 14.07
+  },
+  "coverage": {
+   "cli_coverage": 0.8012224469319287,
+   "cli_coverage_note": "fraction of UV-covered atlas texels any camera painted",
+   "surface_seen_estimate": 0.913,
+   "uv_covered_frac_of_atlas": 0.437749,
+   "uv_covered_texels": 1836052,
+   "non_background_frac_of_atlas": 0.512195,
+   "non_background_texels": 2148300,
+   "covered_mean_rgb": [
+    51.98,
+    59.75,
+    46.16
+   ],
+   "covered_std_rgb": [
+    42.19,
+    44.16,
+    39.29
+   ],
+   "nonbg_mean_luma": 62.5,
+   "nonbg_std_luma": 45.01,
+   "art_mask_rejected_frac_of_lit_samples": 0.014,
+   "unseen_surface_check": "every exact-background atlas texel was replaced with magenta and the model re-rendered from all six cameras plus az315: zero magenta pixels, so no visible surface is unpainted"
+  },
+  "seam": {
+   "paired_measurement": "one bake (same seed, same views) measured with bench.rubric.seam_disagreement before and after UvBaker.finalize_seams(band_px=3); the dominant-view and weight maps are identical for both reads, so only the blend differs",
+   "ratio_before": 4.0652,
+   "ratio_after": 0.3702,
+   "boundary_chroma_before": 0.10995,
+   "boundary_chroma_after": 0.00999,
+   "interior_chroma_before": 0.02705,
+   "interior_chroma_after": 0.027,
+   "boundary_pairs": 14792,
+   "interior_pairs": 4060821,
+   "boundary_texels_reported_by_cli": 28636,
+   "band_px": 3,
+   "seconds": 0.9,
+   "second_run": {
+    "command": "python -m spz_tex \"C:\\Users\\meesa\\AppData\\Local\\Temp\\showcase\\barrel_src\\barrel.obj\" -p \"weathered green painted steel drum, chipped enamel, rust streaks, grime in the seams\" --style \"weathered green painted steel drum, chipped enamel, rust streaks, grime in the seams\" --views 6 --res 1024 --atlas 2048 --steps 20 --cfg 6 --seed 20261127 --no-seam-blend --ao --port 7860 --work-dir \"C:\\Users\\meesa\\AppData\\Local\\Temp\\showcase\\work\" --keep-work --save-views -o \"C:\\Users\\meesa\\AppData\\Local\\Temp\\showcase\\noseam\"",
+    "differences": "the only flag changed is --no-seam-blend; seed, prompt, views, res, atlas, steps and cfg are identical",
+    "coverage": 0.8012224469319287,
+    "elapsed_s": 96.7,
+    "atlas": "work_noseam/atlas.png"
+   },
+   "figure_crop": "x 224-554, y 656-946 at 2x nearest; 8.1% of the crop's texels change by more than 8/255 between the two runs, and no changed texel is atlas background in either run"
+  },
+  "ao": {
+   "res": 512,
+   "samples": "16 per texel",
+   "strength": 0.7,
+   "range": [
+    0.38,
+    1.0
+   ],
+   "mean": 0.98,
+   "seconds": 5.9,
+   "map": "asset_AO.png",
+   "background_check": "all 2,569,560 texels with AO = 1.0 (no UV coverage) are byte-identical before and after the multiply; only 196,655 background-coloured texels inside UV shells darken, and none of them is visible from any camera"
+  },
+  "exports": {
+   "glb": {
+    "path": "asset.glb",
+    "bytes": 3466696,
+    "verts": 371,
+    "faces": 366,
+    "material": "PBRMaterial, baseColorTexture 2048x2048 embedded PNG"
+   },
+   "obj": {
+    "path": "asset.obj",
+    "bytes": 44529
+   },
+   "mtl": {
+    "path": "asset.mtl",
+    "bytes": 154,
+    "body": "# spz_tex material for barrel\nnewmtl asset_material\nKa 1.000 1.000 1.000\nKd 1.000 1.000 1.000\nKs 0.000 0.000 0.000\nNs 10.0\nd 1.0\nillum 1\nmap_Kd asset.png\n"
+   },
+   "png": {
+    "path": "asset.png",
+    "bytes": 3448866,
+    "size": [
+     2048,
+     2048
+    ]
+   },
+   "ao_png": {
+    "path": "asset_AO.png",
+    "bytes": 531787
+   },
+   "preview": {
+    "path": "asset_preview.png",
+    "bytes": 371948
+   },
+   "glb_material": {
+    "name": null,
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.85,
+    "baseColorTexture": true,
+    "pbr_keys": [
+     "baseColorFactor",
+     "baseColorTexture",
+     "metallicFactor",
+     "roughnessFactor"
+    ],
+    "extensions": null,
+    "alphaMode": "OPAQUE"
+   },
+   "load_back": {
+    "obj": "trimesh: 1 geometry, 371 verts, 366 faces, UVs 0.000-0.984, bounds match the GLB to 3.7e-07",
+    "glb": "trimesh: 1 geometry, 371 verts, 366 faces, 2048x2048 texture, PBRMaterial",
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.85,
+    "alphaMode": "OPAQUE",
+    "obj_blender": "re-imported asset.obj in Blender 5.1: 366 faces, material asset_material with asset.png (2048x2048) wired to Base Color; a 640 frame at az315 renders the same textured drum, so the obj/mtl/png chain is intact"
+   }
+  },
+  "method": "The shipped defaults plus quality flags, run once end to end and captured at every step. Seam numbers come from a paired read of one bake: bench.rubric.seam_disagreement is evaluated on the accumulated atlas before and after UvBaker.finalize_seams(band_px=3), using the same dominant-view and weight maps, so only the relaxation differs. The --no-seam-blend atlas in figure 28 is the second CLI run (identical except for that flag). The pre-AO albedo is the seam-blended atlas of a third identical bake without --ao; multiplying bake_ao(0.7) into it reproduces the shipped asset.png exactly (mean abs diff 0.0000, identical array).",
+  "notes": [
+   "Baked-in view lighting is visible as vertical streaks and a soft horizontal band on the body: the generated views are lit studio shots, so some of their shading is baked into the atlas. It is a property of multi-view projection at 6 cameras, not a hole.",
+   "The dark wedge at the rim in the az315 close-up is a notch in the source mesh (it renders in the flat clay pass too); zero background-coloured texels are visible at az315.",
+   "19.9% of the UV shell area was never seen by a camera (surfaces hidden under the rim and the belt). Those texels stay at the atlas background and are invisible from every camera tested."
+  ],
+  "files": [
+   {
+    "file": "docs/img/25-step-input.jpg",
+    "content": "3-up on one camera (az000_el+12, 1024\u00b2), each panel labelled and stamped: (1) the raw 366-face mesh as a flat mid-grey clay render (spz_tex.preview.render_textured with a 64\u00b2 square grey atlas), (2) the linear depth map used as ControlNet conditioning - byte-identical to work/views/az000_el+12_depth.png (mean abs diff 0.000), (3) the camera-space normals render the img2img fallback would seed from."
+   },
+   {
+    "file": "docs/img/26-step-views.jpg",
+    "content": "The six generated views saved by --save-views in a 3x2 grid, each labelled with its camera label, generation time and bake time: az000 14.9/0.6 s, az090 14.7/0.6 s, az180 13.7/0.5 s, az270 13.7/0.6 s, top 13.7/0.6 s, bottom 13.7/0.6 s. All six are the same drum; none is a scene or a landscape; the top and bottom panels are the lid and the underside. Footer: 6 views, 1024\u00b2, 20 steps, CFG 6, seed 20261127."
+   },
+   {
+    "file": "docs/img/27-step-atlas.jpg",
+    "content": "The baked 2048\u00b2 atlas next to a 2x nearest crop of the body island at x 190-510, y 640-960: one continuous painted panel, no mosaic. UV shells cover 43.8% of the atlas (1,836,052 texels), coverage is 80.1% of that shell area, non-background texels are 51.2% of the atlas (2,148,300), mean luma 62.5 +/- 45.0, covered-pixel mean RGB 51.98/59.75/46.16 with std 42.19/44.16/39.29."
+   },
+   {
+    "file": "docs/img/28-step-seam-ao.jpg",
+    "content": "Top: identical 2x crop (x 224-554, y 656-946) of the same bake with --no-seam-blend and with the default blend - 8.1% of the crop's texels change by more than 8/255, and none of them is atlas background in either run, so what is removed is the hard chroma step plus each view's dark silhouette fringe. seam_disagreement 4.065 -> 0.370, boundary chroma 0.1100 -> 0.0100, interior 0.0270 unchanged, over 28,636 boundary texels, band 3 px, 0.9 s. Bottom: the inverted AO map (bright = occluded) and the same albedo crop before/after the multiply - AO range 0.38-1.00, mean 0.98, 5.9 s; every texel with AO = 1.0 is byte-identical before and after, so the atlas background is never darkened."
+   },
+   {
+    "file": "docs/img/29-final-render.jpg",
+    "content": "2x2 Blender Cycles orbits of %TEMP%/showcase/asset.glb at azimuth 0/90/180/270, 760\u00b2, 48 spp, through the existing studio script (framing and lighting matched to figures 11-13). The GLB is exactly as exported: metallicFactor 0, roughnessFactor 0.85, OPAQUE, embedded 2048\u00b2 PNG. All four angles read as the same weathered green painted steel drum, well lit and framed, with no black or untextured regions."
+   },
+   {
+    "file": "docs/img/30-final-closeup.jpg",
+    "content": "1:1 detail: a 1200x760 unresampled crop of a 1200\u00b2 Cycles render at azimuth 315\u00b0, 64 spp. Sharp at native pixel density; rivets, chipped enamel, rust streaks and the fine vertical paint grain all hold up with no smearing. The body island is 742 x 2,012 texels of the 2048\u00b2 atlas. The dark wedge at the top rim is a notch in the source mesh (it renders in the flat clay pass too), not an unpainted texel."
+   },
+   {
+    "file": "docs/img/31-final-turntable.gif",
+    "content": "12 frames at 480 px (30\u00b0 apart, 90 ms per frame, 1.23 MB, one shared 256-colour palette, key light fixed in world space) rendered from the same asset.glb."
+   }
+  ],
+  "figures": [
+   "docs/img/25-step-input.jpg",
+   "docs/img/26-step-views.jpg",
+   "docs/img/27-step-atlas.jpg",
+   "docs/img/28-step-seam-ao.jpg",
+   "docs/img/29-final-render.jpg",
+   "docs/img/30-final-closeup.jpg",
+   "docs/img/31-final-turntable.gif"
+  ],
+  "file_bytes": {
+   "25-step-input.jpg": 69119,
+   "26-step-views.jpg": 229955,
+   "27-step-atlas.jpg": 177123,
+   "28-step-seam-ao.jpg": 288704,
+   "29-final-render.jpg": 206083,
+   "30-final-closeup.jpg": 103612,
+   "31-final-turntable.gif": 1262591
+  },
+  "docs_img_total_bytes": 8507897,
+  "wood_variant": {
+   "date": "2026-11-26",
+   "run": "wood variant: the same barrel.obj through the identical best-known pipeline, second prompt (aged oak) so the two materials are directly comparable",
+   "mesh": "D:/repos/StableProjectorz/Assets/_gm/Features/3D Models/Test Meshes/barrel.obj (read-only; copied byte-for-byte to %TEMP%/wood/barrel_src/barrel.obj, sha256 8838c8629218152315dbe3b4f9b20be933b047f057b482c84be8f1bc1df1bd51 identical to the source)",
+   "mesh_polygons": 366,
+   "prompt": "aged oak barrel, vertical wooden staves, iron hoops, wood grain, weathered timber with dark banding",
+   "style": "aged oak barrel, vertical wooden staves, iron hoops, wood grain, weathered timber with dark banding",
+   "seed": 20261128,
+   "command": "python -m spz_tex \"C:\\Users\\meesa\\AppData\\Local\\Temp\\wood\\barrel_src\\barrel.obj\" -p \"aged oak barrel, vertical wooden staves, iron hoops, wood grain, weathered timber with dark banding\" --style \"aged oak barrel, vertical wooden staves, iron hoops, wood grain, weathered timber with dark banding\" --views 6 --res 1024 --atlas 2048 --steps 20 --cfg 6 --seed 20261128 --ao --port 7860 --work-dir \"C:\\Users\\meesa\\AppData\\Local\\Temp\\wood\\work\" --keep-work --save-views -o \"C:\\Users\\meesa\\AppData\\Local\\Temp\\wood\\asset\"",
+   "server": "http://127.0.0.1:7860 (Forge, SD1.5 realisticvisionv51_v51vae + control_v11f1p_sd15_depth)",
+   "settings": {
+    "views": 6,
+    "res": 1024,
+    "atlas": 2048,
+    "steps": 20,
+    "cfg": 6.0,
+    "sampler": "DPM++ 2M",
+    "scheduler": "Karras",
+    "seed": 20261128,
+    "mode": "auto -> controlnet",
+    "control_weight": 0.85,
+    "control_guidance_start": 0.0,
+    "control_guidance_end": 1.0,
+    "facing_power": 2.0,
+    "dilate_px": 5,
+    "seam_blend": true,
+    "seam_band_px": 3,
+    "ao": true,
+    "ao_res": 512,
+    "ao_strength": 0.7,
+    "art_mask": true,
+    "refine_passes": 0,
+    "retopo": null,
+    "grow": false,
+    "atlas_inpaint": false,
+    "unwrap": "auto (input already UV-mapped, 1 tile)",
+    "format": "both (glb + obj)",
+    "preview": true,
+    "background": [
+     24,
+     24,
+     24
+    ]
+   },
+   "timings_s": {
+    "generate_total": 74.4,
+    "bake_total": 2.6,
+    "seam_blend": 0.68,
+    "ao_bake": 5.0,
+    "elapsed_reported": 88.0,
+    "wall_seconds": 89.2,
+    "average_generate_per_view": 12.4
+   },
+   "coverage": {
+    "cli_coverage": 0.808,
+    "cli_coverage_note": "fraction of UV-covered atlas texels any camera painted",
+    "surface_seen_estimate": 0.913,
+    "uv_covered_frac_of_atlas": 0.43774890899658203,
+    "uv_covered_texels": 1836052,
+    "non_background_frac_of_atlas": 0.5126819610595703,
+    "non_background_texels": 2150344,
+    "covered_mean_rgb": [
+     56.25,
+     44.7,
+     34.81
+    ],
+    "covered_std_rgb": [
+     40.34,
+     34.56,
+     30.92
+    ],
+    "nonbg_mean_luma": 52.56,
+    "nonbg_std_luma": 39.83,
+    "art_mask_rejected_frac_of_lit_samples": 0.00044,
+    "unseen_surface_check": "every exact-background atlas texel (1,847,738) was replaced with magenta and the mesh re-rendered from 8 azimuths at el +12, az 0 at el +75/-75/+45/-40: 0 visible magenta pixels at el +12 and at el +/-75, 1 stray pixel at az090 el +12; only az000 el +45 shows 1,113 magenta pixels, two small slivers under the rim ledge that no orbit view in this sheet sees"
+   },
+   "seam": {
+    "paired_measurement": "the bake was rebuilt offline from the saved views (same cameras, same art, same order) and reproduces the CLI asset.png byte-identically (mean abs diff 0.0, identical array), so the metric below is the shipped bake; bench.rubric.seam_disagreement is read on the accumulated atlas before and after UvBaker.finalize_seams(band_px=3) with identical dominant-view and weight maps",
+    "ratio_before": 3.2709,
+    "ratio_after": 0.3669,
+    "boundary_chroma_before": 0.12586,
+    "boundary_chroma_after": 0.01404,
+    "interior_chroma_before": 0.03848,
+    "interior_chroma_after": 0.03827,
+    "boundary_pairs": 10462,
+    "interior_pairs": 4103041,
+    "boundary_texels_reported_by_cli": 20457,
+    "band_px": 3,
+    "seconds": 0.68,
+    "repro_vs_cli_mean_abs_diff": 0.0,
+    "repro_vs_cli_identical": true
+   },
+   "ao": {
+    "res": 512,
+    "samples": "16 per texel",
+    "strength": 0.7,
+    "range": [
+     0.38,
+     1.0
+    ],
+    "mean": 0.97,
+    "seconds": 5.0,
+    "map": "asset_AO.png",
+    "background_check": "the AO multiply changed 970,210 atlas texels and every one of them is inside the UV coverage (0 changed texels outside it), so the atlas background is never darkened"
+   },
+   "exports": {
+    "glb": {
+     "path": "asset.glb",
+     "bytes": 3739092,
+     "verts": 371,
+     "faces": 366,
+     "material": "PBRMaterial, baseColorTexture 2048x2048 embedded PNG"
+    },
+    "obj": {
+     "path": "asset.obj",
+     "bytes": 44529
+    },
+    "mtl": {
+     "path": "asset.mtl",
+     "bytes": 154,
+     "body": "# spz_tex material for barrel\nnewmtl asset_material\nKa 1.000 1.000 1.000\nKd 1.000 1.000 1.000\nKs 0.000 0.000 0.000\nNs 10.0\nd 1.0\nillum 1\nmap_Kd asset.png\n"
+    },
+    "png": {
+     "path": "asset.png",
+     "bytes": 3721262,
+     "size": [
+      2048,
+      2048
+     ]
+    },
+    "ao_png": {
+     "path": "asset_AO.png",
+     "bytes": 531787
+    },
+    "preview": {
+     "path": "asset_preview.png",
+     "bytes": 394591
+    },
+    "glb_material": {
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.85,
+     "baseColorTexture": true,
+     "alphaMode": "OPAQUE"
+    },
+    "load_back": {
+     "glb": "trimesh: 1 geometry, 371 verts, 366 faces, 2048x2048 texture, PBRMaterial",
+     "obj": "trimesh: 371 verts, 366 faces, UVs 0.000-0.984, PNG 2048x2048 map, bounds match the GLB to 3.7e-07, UVs to 4.4e-08"
+    }
+   },
+   "geometry_vs_steel": {
+    "check": "both GLBs loaded with trimesh: vertex arrays bit-identical (max abs diff 0.0), face arrays equal, UV arrays equal, bounds equal",
+    "silhouette_check": "az000 alpha render of both GLBs through the same studio camera: 310,792 silhouette pixels each, XOR = 0, so the two panels in figure 34 differ only in material",
+    "camera": "760 px, lens 50 mm, elevation 12 deg; background level of the two renders matches to <0.3/255, i.e. identical exposure"
+   },
+   "grain_check": {
+    "method": "mean absolute luminance gradient per pixel: |dx| (across the staves) vs |dy| (along them) on the 1:1 render crops",
+    "render_body_crop_1": {
+     "crop": "y 520-820, x 430-1010 of the 1200 render",
+     "dx": 2.96,
+     "dy": 1.71,
+     "ratio": 1.74
+    },
+    "render_body_crop_2": {
+     "crop": "y 560-900, x 380-1060",
+     "dx": 2.89,
+     "dy": 1.58,
+     "ratio": 1.83
+    },
+    "atlas_crop_rotated": {
+     "crop": "x 27-715, y 650-1338, rotated -90 deg",
+     "ratio": 1.73
+    },
+    "atlas_crop_unrotated": {
+     "ratio": 0.58
+    },
+    "conclusion": "the dominant structure changes ~1.8x faster across the staves than along them, so the grain runs vertically along the staves, not smeared around them. The atlas crop is rotated -90 deg in figure 33 because this mesh's UV u axis is height"
+   },
+   "method": "Identical command to the steel showcase except for the prompt/style text and the seed, so the two runs are directly comparable. Seam numbers come from a bake rebuilt offline from the saved views (same cameras, same art, same order); it reproduces the CLI asset.png exactly (mean abs diff 0.0, identical array), so the paired before/after read is the shipped bake. The 2x2 orbits use the same studio script, framing and exposure as figure 29.",
+   "notes": [
+    "All four orbit angles read as a wooden barrel: vertical staves, vertical grain, dark banding with rivets. The staves follow the mesh's 8-sided facets because that is the geometry; the silhouette is unchanged from the steel drum.",
+    "The prompt asked for iron hoops and SD gave dark vertical iron straps on every angle plus riveted horizontal bands. On az090 and az180 those bands read as iron; on az000 and az270 the protruding hoop ring catches the wood-brown tone and reads as dark oak with rivets, so 'iron' is the weakest word in the prompt at those two angles.",
+    "The generated art also contains a hanging bail handle, a chain and a plank backdrop (the backdrop is why the art mask barely fires: 0.04% of lit samples rejected). None of it reaches the atlas - projection only samples the mesh's own pixels - but it is visible in the work/views/*_art.png frames.",
+    "Baked-in view lighting is visible as soft vertical streaks on the upper body; that is the generated views' studio light, the same property the steel run documents.",
+    "The dark wedge at the rim in az000/az180 is a notch in the source mesh (it renders in the flat clay pass too), not an unpainted texel.",
+    "Six cameras leave two small slivers under the rim ledge (1,113 px at az000 el +45). They are invisible from every angle rendered in this sheet (el 12, top, bottom) and from el -40."
+   ],
+   "files": [
+    {
+     "file": "docs/img/32-wood-render.jpg",
+     "content": "2x2 Blender Cycles orbits of %TEMP%/wood/asset.glb at azimuth 0/90/180/270, 760\u00b2, 48 spp, through the same studio script and with the same camera distance, lights and exposure as figure 29's steel drum. All four angles read as a wooden barrel with vertical staves and vertical grain; the dark iron straps and riveted hoops are distinguishable from the timber. No angle is black, untextured or shows baked scenery. Gradient check on the body: |dx|/|dy| = 1.74-1.83, so the grain runs along the staves, not around them."
+    },
+    {
+     "file": "docs/img/33-wood-detail.jpg",
+     "content": "Two 688x688 native-pixel crops. Left: the 2048\u00b2 atlas body island, x 27-715, y 650-1338, rotated -90 deg so the staves read vertical (this mesh's UV u axis is height); visible are the staves, the dark iron bands with rivets and the view boundaries the seam blend relaxes. Right: the same scale in render space, a 1200\u00b2 Cycles render at azimuth 315 deg, 64 spp, cropped x 350-1038, y 460-1148 at 1:1 - sharp grain, no upscaling. Footer: 43.77% of the atlas is inside UV shells (1,836,052 texels), coverage 80.8% of the shells, non-background texels 51.27% of the atlas (2,150,344), painted mean luma 52.6 +/- 39.8, exported sizes."
+    },
+    {
+     "file": "docs/img/34-steel-vs-wood.jpg",
+     "content": "The az000 panel of figure 29 (green steel, seed 20261127) next to this run's az000 panel (oak, seed 20261128), both 760\u00b2, 48 spp, same camera, same lights, same exposure. The GLBs are bit-identical in geometry (max abs vertex diff 0.0) and an alpha render of both gives 310,792 silhouette pixels each with XOR = 0, so only the baked base colour differs. Each panel is labelled with its prompt and seed."
+    },
+    {
+     "file": "docs/img/35-wood-turntable.gif",
+     "content": "12 frames at 480 px, 30 deg apart, 90 ms per frame, 1.35 MB, one shared 256-colour palette, key light fixed in world space, rendered from the same asset.glb."
+    }
+   ],
+   "figures": [
+    "docs/img/32-wood-render.jpg",
+    "docs/img/33-wood-detail.jpg",
+    "docs/img/34-steel-vs-wood.jpg",
+    "docs/img/35-wood-turntable.gif"
+   ],
+   "file_bytes": {
+    "32-wood-render.jpg": 250053,
+    "33-wood-detail.jpg": 242808,
+    "34-steel-vs-wood.jpg": 172860,
+    "35-wood-turntable.gif": 1411958
+   },
+   "docs_img_total_bytes": 10585811,
+   "note": "the sibling showcase.* numbers are the steel run as shipped; docs/img holds 10,585,811 B once this variant's four figures are included"
+  }
+ },
+ "pig": {
+  "date": "2026-11-28",
+  "asset": "out/pig_rigged.glb (read-only; copied byte-for-byte to %TEMP%/pig/<id>/pig_rigged.glb for every run)",
+  "asset_facts": {
+   "bytes": 6286836,
+   "meshes": 1,
+   "vertices": 49732,
+   "triangles": 79990,
+   "attributes": [
+    "POSITION",
+    "NORMAL",
+    "TEXCOORD_0",
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "skins": 1,
+   "joints": 35,
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Fidget",
+    "Attack1",
+    "Gethit",
+    "Die1"
+   ],
+   "materials": 1,
+   "images": 1,
+   "embedded_atlas": "2048x2048 PNG, dark blue-grey studio hide (mean RGB 23/32/52)"
+  },
+  "method": {
+   "bake": "spz_tex.cli.run_texture (the same entry point the CLI calls) with unwrap='never' so the model's authored TEXCOORD_0 layout is used unchanged; 8 cameras, 1024 px art, 2048 px atlas, 18 steps, CFG 6, AO on, seam blend on, no retopo, no atlas inpaint, no grow.",
+   "inject": "spz_tex.glb_texture.replace_texture: the PNG is appended as a new bufferView at the end of the BIN chunk (existing views and byte offsets untouched), images[0].bufferView is repointed, mimeType forced to image/png and uri cleared. The written container is re-parsed and checked: animation channels, skins/joints, accessors, primitive vertex/triangle counts and materials must match the source; the image bufferView must resolve to the PNG bytes.",
+   "why_not_export": "A normal spz_tex GLB export writes fresh static nodes and drops the skin and all seven clips, so only the baked atlas is taken from the pipeline and the original container is kept.",
+   "display_note": "The source material has baseColorFactor 0.4 and metallicFactor 1.0 with no environment map, which renders almost black. Documentation renders rebuild a plain diffuse BSDF around the same image; texture pixels are not modified and every panel receives the identical treatment."
+  },
+  "seed": 20261128,
+  "settings": {
+   "views": 8,
+   "res": 1024,
+   "atlas": 2048,
+   "steps": 18,
+   "cfg": 6.0,
+   "sampler": "DPM++ 2M",
+   "scheduler": "Karras",
+   "mode": "auto -> controlnet",
+   "controlnet_model": "control_v11f1p_sd15_depth [cfd03158]",
+   "checkpoint": "realisticvisionv51_v51vae.safetensors",
+   "seam_blend": true,
+   "seam_band_px": 3,
+   "ao": true,
+   "ao_res": 512,
+   "ao_strength": 0.7,
+   "unwrap": "never (authored UVs)",
+   "retopo": null,
+   "atlas_inpaint": false,
+   "grow": false,
+   "control_weight": 0.85,
+   "control_weight_refined_muddy": 1.0,
+   "refined_seed": 20261129
+  },
+  "server": "http://127.0.0.1:7860 (Forge 2.0.1)",
+  "variants": {
+   "pink": {
+    "prompt": "pink domestic pig skin, fine sparse bristles, slight mud on the hooves",
+    "seed": 20261128,
+    "elapsed_s": 142.3,
+    "generate_s": 86.9,
+    "coverage_uv_atlas": 0.9688,
+    "coverage_estimated_surface": 0.9999,
+    "uv_covered_frac_of_atlas": 0.6518,
+    "non_background_frac_of_atlas": 0.8328,
+    "seam": {
+     "ratio": 0.5916,
+     "boundary_mean": 0.00261,
+     "interior_mean": 0.00442,
+     "boundary_pairs": 75856,
+     "interior_pairs": 5134680,
+     "boundary_texels_cli": 147606,
+     "band_px": 3,
+     "seconds": 3.86,
+     "note": "post-blend chromaticity jump at view-dominance boundaries / same-view interior jump (1.0 = as smooth as the interior)"
+    },
+    "ao": {
+     "min": 0.374,
+     "max": 1.0,
+     "mean": 0.959,
+     "seconds": 12.67,
+     "png": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\pink\\static_export\\pig_rigged_AO.png"
+    },
+    "atlas": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\pink\\atlas.png",
+    "atlas_bytes": 4847197,
+    "glb": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\pink\\pig_pink.glb",
+    "glb_bytes": 11182972,
+    "animations": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Fidget",
+     "Attack1",
+     "Gethit",
+     "Die1"
+    ],
+    "skins": 1,
+    "joints": 35,
+    "verts": 49732,
+    "tris": 79990,
+    "embedded_png_sha256_matches_atlas": true,
+    "structure_identical_to_source": true,
+    "views_detail": [
+     {
+      "label": "az000_el+12",
+      "gen_s": 15.7,
+      "bake_s": 1.93,
+      "coverage": 0.2467
+     },
+     {
+      "label": "az060_el+12",
+      "gen_s": 10.8,
+      "bake_s": 0.74,
+      "coverage": 0.5146
+     },
+     {
+      "label": "az120_el+12",
+      "gen_s": 10.1,
+      "bake_s": 0.61,
+      "coverage": 0.5892
+     },
+     {
+      "label": "az180_el+12",
+      "gen_s": 10.1,
+      "bake_s": 0.54,
+      "coverage": 0.6904
+     },
+     {
+      "label": "az240_el+12",
+      "gen_s": 10.1,
+      "bake_s": 0.61,
+      "coverage": 0.87
+     },
+     {
+      "label": "az300_el+12",
+      "gen_s": 10.1,
+      "bake_s": 0.6,
+      "coverage": 0.8948
+     },
+     {
+      "label": "top",
+      "gen_s": 10.1,
+      "bake_s": 0.61,
+      "coverage": 0.8955
+     },
+     {
+      "label": "bottom",
+      "gen_s": 10.1,
+      "bake_s": 0.57,
+      "coverage": 0.9688
+     }
+    ]
+   },
+   "boar": {
+    "prompt": "wild boar hide, dark coarse bristles, scarred leathery skin, mud-caked legs",
+    "seed": 20261128,
+    "elapsed_s": 135.3,
+    "generate_s": 81.0,
+    "coverage_uv_atlas": 0.9688,
+    "coverage_estimated_surface": 0.9999,
+    "uv_covered_frac_of_atlas": 0.6518,
+    "non_background_frac_of_atlas": 0.8328,
+    "seam": {
+     "ratio": 0.3985,
+     "boundary_mean": 0.01018,
+     "interior_mean": 0.02554,
+     "boundary_pairs": 76893,
+     "interior_pairs": 5133513,
+     "boundary_texels_cli": 149647,
+     "band_px": 3,
+     "seconds": 3.86,
+     "note": "post-blend chromaticity jump at view-dominance boundaries / same-view interior jump (1.0 = as smooth as the interior)"
+    },
+    "ao": {
+     "min": 0.374,
+     "max": 1.0,
+     "mean": 0.959,
+     "seconds": 15.77,
+     "png": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\boar\\static_export\\pig_rigged_AO.png"
+    },
+    "atlas": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\boar\\atlas.png",
+    "atlas_bytes": 5093575,
+    "glb": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\boar\\pig_boar.glb",
+    "glb_bytes": 11429348,
+    "animations": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Fidget",
+     "Attack1",
+     "Gethit",
+     "Die1"
+    ],
+    "skins": 1,
+    "joints": 35,
+    "verts": 49732,
+    "tris": 79990,
+    "embedded_png_sha256_matches_atlas": true,
+    "structure_identical_to_source": true,
+    "views_detail": [
+     {
+      "label": "az000_el+12",
+      "gen_s": 10.1,
+      "bake_s": 1.83,
+      "coverage": 0.2466
+     },
+     {
+      "label": "az060_el+12",
+      "gen_s": 10.0,
+      "bake_s": 0.63,
+      "coverage": 0.5146
+     },
+     {
+      "label": "az120_el+12",
+      "gen_s": 10.0,
+      "bake_s": 0.63,
+      "coverage": 0.5891
+     },
+     {
+      "label": "az180_el+12",
+      "gen_s": 10.1,
+      "bake_s": 0.54,
+      "coverage": 0.6903
+     },
+     {
+      "label": "az240_el+12",
+      "gen_s": 10.3,
+      "bake_s": 1.4,
+      "coverage": 0.8696
+     },
+     {
+      "label": "az300_el+12",
+      "gen_s": 10.3,
+      "bake_s": 0.67,
+      "coverage": 0.8948
+     },
+     {
+      "label": "top",
+      "gen_s": 10.1,
+      "bake_s": 0.6,
+      "coverage": 0.8955
+     },
+     {
+      "label": "bottom",
+      "gen_s": 10.1,
+      "bake_s": 0.57,
+      "coverage": 0.9688
+     }
+    ]
+   },
+   "berkshire": {
+    "prompt": "black pig, black bristly hide covering the entire body, pink snout, black hooves",
+    "seed": 20261129,
+    "elapsed_s": 154.6,
+    "generate_s": 100.2,
+    "coverage_uv_atlas": 0.9584,
+    "coverage_estimated_surface": 0.9999,
+    "uv_covered_frac_of_atlas": 0.6518,
+    "non_background_frac_of_atlas": 0.832,
+    "seam": {
+     "ratio": 0.4701,
+     "boundary_mean": 0.00986,
+     "interior_mean": 0.02097,
+     "boundary_pairs": 109634,
+     "interior_pairs": 5041047,
+     "boundary_texels_cli": 212255,
+     "band_px": 3,
+     "seconds": 5.32,
+     "note": "post-blend chromaticity jump at view-dominance boundaries / same-view interior jump (1.0 = as smooth as the interior)"
+    },
+    "ao": {
+     "min": 0.374,
+     "max": 1.0,
+     "mean": 0.959,
+     "seconds": 13.38,
+     "png": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\berkshire\\static_export\\pig_rigged_AO.png"
+    },
+    "atlas": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\berkshire\\atlas.png",
+    "atlas_bytes": 4557160,
+    "glb": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\berkshire\\pig_berkshire.glb",
+    "glb_bytes": 10892932,
+    "animations": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Fidget",
+     "Attack1",
+     "Gethit",
+     "Die1"
+    ],
+    "skins": 1,
+    "joints": 35,
+    "verts": 49732,
+    "tris": 79990,
+    "embedded_png_sha256_matches_atlas": true,
+    "structure_identical_to_source": true,
+    "views_detail": [
+     {
+      "label": "az000_el+12",
+      "gen_s": 12.5,
+      "bake_s": 1.98,
+      "coverage": 0.2432
+     },
+     {
+      "label": "az060_el+12",
+      "gen_s": 12.5,
+      "bake_s": 0.63,
+      "coverage": 0.497
+     },
+     {
+      "label": "az120_el+12",
+      "gen_s": 12.5,
+      "bake_s": 0.64,
+      "coverage": 0.5809
+     },
+     {
+      "label": "az180_el+12",
+      "gen_s": 12.5,
+      "bake_s": 0.56,
+      "coverage": 0.6808
+     },
+     {
+      "label": "az240_el+12",
+      "gen_s": 12.5,
+      "bake_s": 0.65,
+      "coverage": 0.8641
+     },
+     {
+      "label": "az300_el+12",
+      "gen_s": 12.6,
+      "bake_s": 0.64,
+      "coverage": 0.8904
+     },
+     {
+      "label": "top",
+      "gen_s": 12.5,
+      "bake_s": 0.64,
+      "coverage": 0.8939
+     },
+     {
+      "label": "bottom",
+      "gen_s": 12.6,
+      "bake_s": 0.6,
+      "coverage": 0.9584
+     }
+    ],
+    "control_weight": 0.85,
+    "refined": true
+   },
+   "mangalitsa": {
+    "prompt": "mangalitsa pig, thick curly blonde fleece covering the body",
+    "seed": 20261128,
+    "elapsed_s": 180.5,
+    "generate_s": 121.0,
+    "coverage_uv_atlas": 0.9688,
+    "coverage_estimated_surface": 0.9999,
+    "uv_covered_frac_of_atlas": 0.6518,
+    "non_background_frac_of_atlas": 0.8328,
+    "seam": {
+     "ratio": 0.4615,
+     "boundary_mean": 0.00344,
+     "interior_mean": 0.00745,
+     "boundary_pairs": 76259,
+     "interior_pairs": 5134267,
+     "boundary_texels_cli": 148387,
+     "band_px": 3,
+     "seconds": 5.45,
+     "note": "post-blend chromaticity jump at view-dominance boundaries / same-view interior jump (1.0 = as smooth as the interior)"
+    },
+    "ao": {
+     "min": 0.374,
+     "max": 1.0,
+     "mean": 0.959,
+     "seconds": 15.31,
+     "png": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\mangalitsa\\static_export\\pig_rigged_AO.png"
+    },
+    "atlas": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\mangalitsa\\atlas.png",
+    "atlas_bytes": 5168016,
+    "glb": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\mangalitsa\\pig_mangalitsa.glb",
+    "glb_bytes": 11503788,
+    "animations": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Fidget",
+     "Attack1",
+     "Gethit",
+     "Die1"
+    ],
+    "skins": 1,
+    "joints": 35,
+    "verts": 49732,
+    "tris": 79990,
+    "embedded_png_sha256_matches_atlas": true,
+    "structure_identical_to_source": true,
+    "views_detail": [
+     {
+      "label": "az000_el+12",
+      "gen_s": 26.0,
+      "bake_s": 1.89,
+      "coverage": 0.2467
+     },
+     {
+      "label": "az060_el+12",
+      "gen_s": 14.0,
+      "bake_s": 0.79,
+      "coverage": 0.5146
+     },
+     {
+      "label": "az120_el+12",
+      "gen_s": 13.5,
+      "bake_s": 0.63,
+      "coverage": 0.5892
+     },
+     {
+      "label": "az180_el+12",
+      "gen_s": 13.4,
+      "bake_s": 0.55,
+      "coverage": 0.6904
+     },
+     {
+      "label": "az240_el+12",
+      "gen_s": 13.3,
+      "bake_s": 0.65,
+      "coverage": 0.87
+     },
+     {
+      "label": "az300_el+12",
+      "gen_s": 13.5,
+      "bake_s": 0.75,
+      "coverage": 0.8948
+     },
+     {
+      "label": "top",
+      "gen_s": 13.8,
+      "bake_s": 1.2,
+      "coverage": 0.8955
+     },
+     {
+      "label": "bottom",
+      "gen_s": 13.5,
+      "bake_s": 0.62,
+      "coverage": 0.9688
+     }
+    ]
+   },
+   "muddy": {
+    "prompt": "pink pig covered in thick wet mud, mud caked over the whole body and legs, full body visible",
+    "seed": 20261129,
+    "elapsed_s": 230.1,
+    "generate_s": 170.2,
+    "coverage_uv_atlas": 0.9688,
+    "coverage_estimated_surface": 0.9999,
+    "uv_covered_frac_of_atlas": 0.6518,
+    "non_background_frac_of_atlas": 0.8328,
+    "seam": {
+     "ratio": 0.5685,
+     "boundary_mean": 0.0037,
+     "interior_mean": 0.00651,
+     "boundary_pairs": 75927,
+     "interior_pairs": 5134609,
+     "boundary_texels_cli": 147732,
+     "band_px": 3,
+     "seconds": 3.89,
+     "note": "post-blend chromaticity jump at view-dominance boundaries / same-view interior jump (1.0 = as smooth as the interior)"
+    },
+    "ao": {
+     "min": 0.374,
+     "max": 1.0,
+     "mean": 0.959,
+     "seconds": 13.62,
+     "png": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\muddy\\static_export\\pig_rigged_AO.png"
+    },
+    "atlas": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\muddy\\atlas.png",
+    "atlas_bytes": 4865711,
+    "glb": "C:\\Users\\meesa\\AppData\\Local\\Temp\\pig\\muddy\\pig_muddy.glb",
+    "glb_bytes": 11201484,
+    "animations": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Fidget",
+     "Attack1",
+     "Gethit",
+     "Die1"
+    ],
+    "skins": 1,
+    "joints": 35,
+    "verts": 49732,
+    "tris": 79990,
+    "embedded_png_sha256_matches_atlas": true,
+    "structure_identical_to_source": true,
+    "views_detail": [
+     {
+      "label": "az000_el+12",
+      "gen_s": 24.4,
+      "bake_s": 2.35,
+      "coverage": 0.2467
+     },
+     {
+      "label": "az060_el+12",
+      "gen_s": 24.2,
+      "bake_s": 0.89,
+      "coverage": 0.5146
+     },
+     {
+      "label": "az120_el+12",
+      "gen_s": 24.2,
+      "bake_s": 0.76,
+      "coverage": 0.5892
+     },
+     {
+      "label": "az180_el+12",
+      "gen_s": 12.5,
+      "bake_s": 0.57,
+      "coverage": 0.6904
+     },
+     {
+      "label": "az240_el+12",
+      "gen_s": 12.5,
+      "bake_s": 0.65,
+      "coverage": 0.87
+     },
+     {
+      "label": "az300_el+12",
+      "gen_s": 12.4,
+      "bake_s": 0.63,
+      "coverage": 0.8948
+     },
+     {
+      "label": "top",
+      "gen_s": 47.5,
+      "bake_s": 0.62,
+      "coverage": 0.8955
+     },
+     {
+      "label": "bottom",
+      "gen_s": 12.5,
+      "bake_s": 0.6,
+      "coverage": 0.9688
+     }
+    ],
+    "control_weight": 1.0,
+    "refined": true
+   }
+  },
+  "verification": {
+   "structure": "All five outputs re-parsed: 7 animations each (Idle, Walk, Run, Fidget, Attack1, Gethit, Die1), 1 skin with 35 joints, 49,732 vertices, 79,990 triangles, nodes/skins/animations/meshes/scenes/accessors semantically identical to the source.",
+   "texture": "SHA-256 of the bytes under images[0].bufferView equals SHA-256 of the injected atlas.png for all five variants; mimeType image/png and uri null.",
+   "camera": "Original and pink renders at 600 px with a transparent film produce identical alpha masks (IoU 1.0000, XOR 0 px).",
+   "animation": "Walk GIF: mean abs pixel difference vs frame 0 peaks at 10.35/255; consecutive frames 3.76-6.56/255; changed pixels are confined to the legs and lower body.",
+   "refinement": "The muddy and berkshire atlases were re-baked and re-injected at seed 20261129, then audited again: 7 animations, 1 skin with 35 joints, 49,732 vertices, 79,990 triangles, and nodes/skins/animations/meshes/scenes/accessors/materials identical to the source for both. The embedded PNG SHA-256 matches the new atlas in each case. Muddy used ControlNet weight 1.0; its eight saved view renders were inspected and all show the whole animal."
+  },
+  "failed_or_partial": {
+   "berkshire": "Resolved on the refinement (seed 20261129, refined prompt): the body now reads as a black bristly hide, the snout is pink and the hooves are black. Residual pink patches remain at the ear base and inner thigh; a faint vertical band behind the ear is still a UV-island boundary where adjacent islands received different view art.",
+   "muddy": "Refined bake (seed 20261129, ControlNet weight 1.0): all eight saved views now show the whole animal, so the macro-close-up collapse is gone. The mud reads as a thin wet film over a pink pig rather than a thick caked layer; kept in 37 as the best attempt.",
+   "mangalitsa": "Reads as a blonde fleece pig rather than a sheep, but the fleece is directional/lank rather than tightly curly and the head/legs stay bare. Partial success, kept."
+  },
+  "figures": [
+   "docs/img/36-pig-original.jpg",
+   "docs/img/37-pig-variants.jpg",
+   "docs/img/38-pig-pink.jpg",
+   "docs/img/39-pig-boar.jpg",
+   "docs/img/40-pig-closeup.jpg",
+   "docs/img/41-pig-animation.gif",
+   "docs/img/42-pig-before-after.jpg"
+  ],
+  "gif": {
+   "action": "Walk",
+   "frames": 16,
+   "duration_ms": 90,
+   "res": 480,
+   "diff_vs_frame0": [
+    5.77076099537037,
+    7.685520833333333,
+    7.914194155092592,
+    8.57412326388889,
+    9.282024016203703,
+    9.609288194444444,
+    10.072466724537037,
+    10.11523292824074,
+    10.348995949074075,
+    9.78826244212963,
+    8.905111400462962,
+    7.1056119791666665,
+    6.657100694444445,
+    6.554605034722222,
+    5.40583912037037
+   ],
+   "diff_consecutive": [
+    5.77076099537037,
+    5.756195023148148,
+    4.631294849537037,
+    3.931173321759259,
+    3.7645789930555558,
+    3.921506076388889,
+    4.213328993055556,
+    4.4568055555555555,
+    6.561263020833334,
+    3.7761414930555555,
+    4.1774305555555555,
+    5.913454861111111,
+    4.758100405092593,
+    4.202379918981482,
+    4.842573784722222
+   ]
+  },
+  "file_bytes": {
+   "36-pig-original.jpg": 153800,
+   "37-pig-variants.jpg": 157688,
+   "38-pig-pink.jpg": 190331,
+   "39-pig-boar.jpg": 188679,
+   "40-pig-closeup.jpg": 136853,
+   "41-pig-animation.gif": 1610652,
+   "42-pig-before-after.jpg": 116241
+  },
+  "docs_img_total_bytes": 13168121,
+  "seed_refined": 20261129
+ }
+}

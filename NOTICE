@@ -1,0 +1,27 @@
+MeesaReskin / spz-tex
+=====================
+
+This project is a derivative work. It reimplements, in Python, the approach and
+substantial behaviour of:
+
+  StableProjectorz
+  by Igor Aherne
+  https://github.com/IgorAherne/StableProjectorz
+  Licensed under the GNU Affero General Public License, version 3 (AGPL-3.0)
+
+The projection pipeline in this repository -- linear depth rendering for depth
+ControlNet conditioning, UV-space back-projection with a facing-weight term,
+order-independent multi-view accumulation, seam dilation, UDIM packing and the
+A1111 payload shape -- is a port of that project's approach rather than an
+independent invention. The original code, shaders and design are the work of
+Igor Aherne and the StableProjectorz contributors, and they are credited here
+and in the README.
+
+This repository is licensed under the GNU Affero General Public License,
+version 3 or (at your option) any later version (AGPL-3.0-or-later). See
+LICENSE for the full text of AGPL-3.0.
+
+StableProjectorz itself is distributed under AGPL-3.0. See the upstream
+repository for its own third-party notices. This project redistributes no
+StableProjectorz source code; it is a reimplementation, and any defects in it
+belong to this project, not to the original authors.
