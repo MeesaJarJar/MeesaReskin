@@ -647,6 +647,22 @@
   {
    "file": "docs/img/42-pig-before-after.jpg",
    "content": "Original vs pink at the identical camera (front-left 3/4, az 315, elevation 14), identical Idle frame 1, identical render settings. 600 pixel transparent-background masks are pixel-identical (IoU 1.0000, XOR 0 px), so geometry, pose and framing are unchanged; only images[0] differs. Both containers carry 7 animations, 1 skin and 79,990 triangles."
+  },
+  {
+   "file": "docs/img/43-dog-original.jpg",
+   "content": "2x2 studio contact sheet of the untouched rigged dog (front 3/4, side, rear 3/4, top), vertex colours only, rest pose"
+  },
+  {
+   "file": "docs/img/44-dog-textured.jpg",
+   "content": "same four cameras after the per-vertex UV projection and terrier bake; rig and counts unchanged"
+  },
+  {
+   "file": "docs/img/45-dog-closeup.jpg",
+   "content": "1:1 pixel head render of the retextured dog"
+  },
+  {
+   "file": "docs/img/46-dog-fly.gif",
+   "content": "Fly clip, 16 frames at 90 ms, 480 px; consecutive-frame mean abs difference 1.76-4.21/255"
   }
  ],
  "pipeline_strip_source": "run 1 / view az000_el+12",
@@ -1571,15 +1587,15 @@
   "files": [
    {
     "file": "docs/img/25-step-input.jpg",
-    "content": "3-up on one camera (az000_el+12, 1024Â²), each panel labelled and stamped: (1) the raw 366-face mesh as a flat mid-grey clay render (spz_tex.preview.render_textured with a 64Â² square grey atlas), (2) the linear depth map used as ControlNet conditioning - byte-identical to work/views/az000_el+12_depth.png (mean abs diff 0.000), (3) the camera-space normals render the img2img fallback would seed from."
+    "content": "3-up on one camera (az000_el+12, 1024\u00c2\u00b2), each panel labelled and stamped: (1) the raw 366-face mesh as a flat mid-grey clay render (spz_tex.preview.render_textured with a 64\u00c2\u00b2 square grey atlas), (2) the linear depth map used as ControlNet conditioning - byte-identical to work/views/az000_el+12_depth.png (mean abs diff 0.000), (3) the camera-space normals render the img2img fallback would seed from."
    },
    {
     "file": "docs/img/26-step-views.jpg",
-    "content": "The six generated views saved by --save-views in a 3x2 grid, each labelled with its camera label, generation time and bake time: az000 14.9/0.6 s, az090 14.7/0.6 s, az180 13.7/0.5 s, az270 13.7/0.6 s, top 13.7/0.6 s, bottom 13.7/0.6 s. All six are the same drum; none is a scene or a landscape; the top and bottom panels are the lid and the underside. Footer: 6 views, 1024Â², 20 steps, CFG 6, seed 20261127."
+    "content": "The six generated views saved by --save-views in a 3x2 grid, each labelled with its camera label, generation time and bake time: az000 14.9/0.6 s, az090 14.7/0.6 s, az180 13.7/0.5 s, az270 13.7/0.6 s, top 13.7/0.6 s, bottom 13.7/0.6 s. All six are the same drum; none is a scene or a landscape; the top and bottom panels are the lid and the underside. Footer: 6 views, 1024\u00c2\u00b2, 20 steps, CFG 6, seed 20261127."
    },
    {
     "file": "docs/img/27-step-atlas.jpg",
-    "content": "The baked 2048Â² atlas next to a 2x nearest crop of the body island at x 190-510, y 640-960: one continuous painted panel, no mosaic. UV shells cover 43.8% of the atlas (1,836,052 texels), coverage is 80.1% of that shell area, non-background texels are 51.2% of the atlas (2,148,300), mean luma 62.5 +/- 45.0, covered-pixel mean RGB 51.98/59.75/46.16 with std 42.19/44.16/39.29."
+    "content": "The baked 2048\u00c2\u00b2 atlas next to a 2x nearest crop of the body island at x 190-510, y 640-960: one continuous painted panel, no mosaic. UV shells cover 43.8% of the atlas (1,836,052 texels), coverage is 80.1% of that shell area, non-background texels are 51.2% of the atlas (2,148,300), mean luma 62.5 +/- 45.0, covered-pixel mean RGB 51.98/59.75/46.16 with std 42.19/44.16/39.29."
    },
    {
     "file": "docs/img/28-step-seam-ao.jpg",
@@ -1587,15 +1603,15 @@
    },
    {
     "file": "docs/img/29-final-render.jpg",
-    "content": "2x2 Blender Cycles orbits of %TEMP%/showcase/asset.glb at azimuth 0/90/180/270, 760Â², 48 spp, through the existing studio script (framing and lighting matched to figures 11-13). The GLB is exactly as exported: metallicFactor 0, roughnessFactor 0.85, OPAQUE, embedded 2048Â² PNG. All four angles read as the same weathered green painted steel drum, well lit and framed, with no black or untextured regions."
+    "content": "2x2 Blender Cycles orbits of %TEMP%/showcase/asset.glb at azimuth 0/90/180/270, 760\u00c2\u00b2, 48 spp, through the existing studio script (framing and lighting matched to figures 11-13). The GLB is exactly as exported: metallicFactor 0, roughnessFactor 0.85, OPAQUE, embedded 2048\u00c2\u00b2 PNG. All four angles read as the same weathered green painted steel drum, well lit and framed, with no black or untextured regions."
    },
    {
     "file": "docs/img/30-final-closeup.jpg",
-    "content": "1:1 detail: a 1200x760 unresampled crop of a 1200Â² Cycles render at azimuth 315Â°, 64 spp. Sharp at native pixel density; rivets, chipped enamel, rust streaks and the fine vertical paint grain all hold up with no smearing. The body island is 742 x 2,012 texels of the 2048Â² atlas. The dark wedge at the top rim is a notch in the source mesh (it renders in the flat clay pass too), not an unpainted texel."
+    "content": "1:1 detail: a 1200x760 unresampled crop of a 1200\u00c2\u00b2 Cycles render at azimuth 315\u00c2\u00b0, 64 spp. Sharp at native pixel density; rivets, chipped enamel, rust streaks and the fine vertical paint grain all hold up with no smearing. The body island is 742 x 2,012 texels of the 2048\u00c2\u00b2 atlas. The dark wedge at the top rim is a notch in the source mesh (it renders in the flat clay pass too), not an unpainted texel."
    },
    {
     "file": "docs/img/31-final-turntable.gif",
-    "content": "12 frames at 480 px (30Â° apart, 90 ms per frame, 1.23 MB, one shared 256-colour palette, key light fixed in world space) rendered from the same asset.glb."
+    "content": "12 frames at 480 px (30\u00c2\u00b0 apart, 90 ms per frame, 1.23 MB, one shared 256-colour palette, key light fixed in world space) rendered from the same asset.glb."
    }
   ],
   "figures": [
@@ -1806,15 +1822,15 @@
    "files": [
     {
      "file": "docs/img/32-wood-render.jpg",
-     "content": "2x2 Blender Cycles orbits of %TEMP%/wood/asset.glb at azimuth 0/90/180/270, 760Â², 48 spp, through the same studio script and with the same camera distance, lights and exposure as figure 29's steel drum. All four angles read as a wooden barrel with vertical staves and vertical grain; the dark iron straps and riveted hoops are distinguishable from the timber. No angle is black, untextured or shows baked scenery. Gradient check on the body: |dx|/|dy| = 1.74-1.83, so the grain runs along the staves, not around them."
+     "content": "2x2 Blender Cycles orbits of %TEMP%/wood/asset.glb at azimuth 0/90/180/270, 760\u00c2\u00b2, 48 spp, through the same studio script and with the same camera distance, lights and exposure as figure 29's steel drum. All four angles read as a wooden barrel with vertical staves and vertical grain; the dark iron straps and riveted hoops are distinguishable from the timber. No angle is black, untextured or shows baked scenery. Gradient check on the body: |dx|/|dy| = 1.74-1.83, so the grain runs along the staves, not around them."
     },
     {
      "file": "docs/img/33-wood-detail.jpg",
-     "content": "Two 688x688 native-pixel crops. Left: the 2048Â² atlas body island, x 27-715, y 650-1338, rotated -90 deg so the staves read vertical (this mesh's UV u axis is height); visible are the staves, the dark iron bands with rivets and the view boundaries the seam blend relaxes. Right: the same scale in render space, a 1200Â² Cycles render at azimuth 315 deg, 64 spp, cropped x 350-1038, y 460-1148 at 1:1 - sharp grain, no upscaling. Footer: 43.77% of the atlas is inside UV shells (1,836,052 texels), coverage 80.8% of the shells, non-background texels 51.27% of the atlas (2,150,344), painted mean luma 52.6 +/- 39.8, exported sizes."
+     "content": "Two 688x688 native-pixel crops. Left: the 2048\u00c2\u00b2 atlas body island, x 27-715, y 650-1338, rotated -90 deg so the staves read vertical (this mesh's UV u axis is height); visible are the staves, the dark iron bands with rivets and the view boundaries the seam blend relaxes. Right: the same scale in render space, a 1200\u00c2\u00b2 Cycles render at azimuth 315 deg, 64 spp, cropped x 350-1038, y 460-1148 at 1:1 - sharp grain, no upscaling. Footer: 43.77% of the atlas is inside UV shells (1,836,052 texels), coverage 80.8% of the shells, non-background texels 51.27% of the atlas (2,150,344), painted mean luma 52.6 +/- 39.8, exported sizes."
     },
     {
      "file": "docs/img/34-steel-vs-wood.jpg",
-     "content": "The az000 panel of figure 29 (green steel, seed 20261127) next to this run's az000 panel (oak, seed 20261128), both 760Â², 48 spp, same camera, same lights, same exposure. The GLBs are bit-identical in geometry (max abs vertex diff 0.0) and an alpha render of both gives 310,792 silhouette pixels each with XOR = 0, so only the baked base colour differs. Each panel is labelled with its prompt and seed."
+     "content": "The az000 panel of figure 29 (green steel, seed 20261127) next to this run's az000 panel (oak, seed 20261128), both 760\u00c2\u00b2, 48 spp, same camera, same lights, same exposure. The GLBs are bit-identical in geometry (max abs vertex diff 0.0) and an alpha render of both gives 310,792 silhouette pixels each with XOR = 0, so only the baked base colour differs. Each panel is labelled with its prompt and seed."
     },
     {
      "file": "docs/img/35-wood-turntable.gif",
@@ -2994,5 +3010,233 @@
    "51-wolf-fly.gif": 1698139
   },
   "docs_img_total_bytes": 15565109
+ },
+ "dog": {
+  "date": "2026-11-28",
+  "asset": "C:/Users/meesa/Downloads/chienvolant_dog_fly_rigged_fixed.glb (read-only; copied byte-for-byte to %TEMP%/dog/dog_original.glb)",
+  "asset_facts": {
+   "bytes": 5361820,
+   "vertices": 62936,
+   "triangles": 144525,
+   "attributes": [
+    "POSITION",
+    "NORMAL",
+    "COLOR_0",
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "skins": 1,
+   "joints": 36,
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Fidget",
+    "Attack1",
+    "Gethit",
+    "Die1",
+    "Fly"
+   ],
+   "materials": 1,
+   "images": 0,
+   "textures": 0,
+   "material": "Material_0 (pbrMetallicRoughness.metallicFactor 0, KHR_materials_unlit)",
+   "missing": "no TEXCOORD_0"
+  },
+  "method": {
+   "uvs": "spz_tex.glb_texture.add_uvs: read POSITION/NORMAL from the existing bufferViews, compute one UV per existing vertex, append a 5126/VEC2 accessor (index 1543) plus a 4-byte-aligned bufferView at the end of the BIN chunk, and add TEXCOORD_0 to the primitive. Vertex count, order, indices, JOINTS_0, WEIGHTS_0, skin, nodes and all eight clips are untouched.",
+   "box_rejection": "The requested box map assigns one of six cells per vertex. On this connected mesh 20-26 micro-triangles have vertices in three different cells; their vertices are 5-20 mm apart in 3D but span up to 0.233 of the atlas. Total unsigned box UV area was 7.48 (a correct packed map is about 1) and 58.7% of triangles crossed cells with raw normals, 2.4% with the position fallback. The baker produced atlas-wide diagonal bands, so add_uvs detected the pathology (total area > 2.0 or any triangle > 1/6 of the square) and fell back to the continuous planar layout automatically. axis_source='planar', box_fallback=true.",
+   "normal_quality": "The authored NORMAL field is not coherent: 13.4% of adjacent normals point in opposite directions, mean adjacent dot 0.62, and 43.98% of mesh edges fall in different box cells. That is why the normal-driven box path was unusable and why the position fallback was used before the planar fallback.",
+   "planar_layout": "One continuous projection through the thinnest bbox axis (X): u=Z, v=Y, normalised by the bbox and clamped to [0.01, 0.99]. No cell seams; the documented cost is front/back overlap and 1,348 zero-area UV triangles (0.93% of the mesh) where surfaces face the projection axis. 62,857 of 62,936 vertices have a unique UV.",
+   "bake": "spz_tex.cli.run_texture with unwrap='never' (the added TEXCOORD_0 is used as authored), 8 cameras, 1024 px art, 2048 atlas, 18 steps, CFG 6, seed 20261130, ControlNet depth, AO on, seam blend on, no retopo, no atlas inpaint.",
+   "inject": "spz_tex.glb_texture.attach_texture: append the atlas PNG as image 0 (the source has zero images), add texture 0, point Material_0.pbrMetallicRoughness.baseColorTexture at it with texCoord 0. Existing accessors, skin, joints, weights, animations and node graph are re-parsed and compared after writing.",
+   "ao": "The --ao pass ran and reported range 0.37-1.00, mean 0.83. On this overlapping planar unwrap the AO map is salt-and-pepper noise rather than occlusion; multiplying it into the atlas produced camo-like patches on the head, legs and tail. The delivered atlas is the pre-AO bake recovered by dividing the AO map back out (clip(atlas / (ao/255), 0, 255)); a 9 px median did not remove the patches because they are large, not pixel noise. The AO statistics are reported, but AO is not in the delivered texture."
+  },
+  "structural_preservation": {
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Fidget",
+    "Attack1",
+    "Gethit",
+    "Die1",
+    "Fly"
+   ],
+   "animation_count": 8,
+   "skins": 1,
+   "joints": 36,
+   "nodes": 37,
+   "vertices": 62936,
+   "triangles": 144525,
+   "attributes_textured": [
+    "POSITION",
+    "NORMAL",
+    "TEXCOORD_0",
+    "COLOR_0",
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "attribute_accessors_unchanged": {
+    "POSITION": 0,
+    "NORMAL": 1,
+    "COLOR_0": 2,
+    "JOINTS_0": 3,
+    "WEIGHTS_0": 4
+   },
+   "bin_prefix_identical": true,
+   "original_bin_sha256": "f05bf1635fd7d6296f7fab3b04f81c84b777fce6355ac7dc41f71c7cdb9363dd",
+   "added": "TEXCOORD_0 accessor 1543, count 62936, componentType 5126, VEC2, min [0.01, 0.01], max [0.99, 0.99]; one bufferView",
+   "bytes_original": 5361820,
+   "bytes_uv_added": 5918148,
+   "bytes_textured": 8898444
+  },
+  "bake": {
+   "elapsed_s": 216.1,
+   "atlas": "2048x2048 PNG, 2.8 MB with AO (the delivered atlas is the pre-AO bake)",
+   "coverage_pct": 100.0,
+   "estimated_surface_coverage_pct": 100.0,
+   "art_mask_rejected_pct": 0.9,
+   "seams": {
+    "boundary_texels": 414477,
+    "band_px": 3,
+    "seconds": 8.6
+   },
+   "ao": {
+    "range": [
+     0.37,
+     1.0
+    ],
+    "mean": 0.83,
+    "seconds": 22.6
+   },
+   "views": [
+    {
+     "label": "az000_el+12",
+     "gen_s": 11.2,
+     "bake_s": 4.6,
+     "cumulative_coverage_pct": 20.0
+    },
+    {
+     "label": "az060_el+12",
+     "gen_s": 11.5,
+     "bake_s": 2.8,
+     "cumulative_coverage_pct": 91.1
+    },
+    {
+     "label": "az120_el+12",
+     "gen_s": 11.1,
+     "bake_s": 2.9,
+     "cumulative_coverage_pct": 99.6
+    },
+    {
+     "label": "az180_el+12",
+     "gen_s": 11.1,
+     "bake_s": 3.0,
+     "cumulative_coverage_pct": 99.6
+    },
+    {
+     "label": "az240_el+12",
+     "gen_s": 12.0,
+     "bake_s": 3.8,
+     "cumulative_coverage_pct": 99.9
+    },
+    {
+     "label": "az300_el+12",
+     "gen_s": 11.0,
+     "bake_s": 2.5,
+     "cumulative_coverage_pct": 99.9
+    },
+    {
+     "label": "top",
+     "gen_s": 10.9,
+     "bake_s": 2.4,
+     "cumulative_coverage_pct": 99.9
+    },
+    {
+     "label": "bottom",
+     "gen_s": 22.4,
+     "bake_s": 4.7,
+     "cumulative_coverage_pct": 100.0
+    }
+   ],
+   "control_weight": 0.85,
+   "mode": "controlnet (probe ok, 0.4 s; control image changed output by mean abs diff 30.5/255)",
+   "all_eight_views_whole_dog": true
+  },
+  "uv_stats": {
+   "planar": {
+    "total_unsigned_area": 2.3849,
+    "unique_uvs": 62857,
+    "zero_area_triangles": 1348,
+    "tiny_area_triangles_lt_1e9": 2846,
+    "max_triangle_area": 0.00037
+   },
+   "box_before_fallback": {
+    "total_unsigned_area": 7.4801,
+    "max_triangle_area": 0.232588,
+    "cross_cell_triangles_pct_position": 2.41,
+    "cross_cell_triangles_pct_normals": 58.74
+   },
+   "normal_edge_disagreement": 0.4398,
+   "antiparallel_normal_neighbour_pct": 13.4
+  },
+  "render": {
+   "studio": "dark vertical-gradient world, 60 m grey floor, four area lights (key/fill/rim/top), Cycles 900x900 at 64 spp with OpenImageDenoise; the original is displayed with a Principled BSDF fed by COLOR_0, the retexture with the embedded atlas, so the comparison is surface-only.",
+   "cameras": [
+    {
+     "label": "front 3/4",
+     "azimuth_deg": 325,
+     "elevation_deg": 14
+    },
+    {
+     "label": "side",
+     "azimuth_deg": 90,
+     "elevation_deg": 12
+    },
+    {
+     "label": "rear 3/4",
+     "azimuth_deg": 145,
+     "elevation_deg": 14
+    },
+    {
+     "label": "top",
+     "azimuth_deg": 0,
+     "elevation_deg": 88
+    }
+   ],
+   "closeup": "1000x1000 render at 72 spp, no resampling, head target at the -Y end",
+   "fly": {
+    "action": "Fly",
+    "frames": 16,
+    "duration_ms": 90,
+    "resolution": 480,
+    "consecutive_mad_255": {
+     "min": 1.763,
+     "mean": 2.895,
+     "max": 4.21
+    }
+   }
+  },
+  "honest_limits": [
+   "Box projection seams are not merely visible; they make the atlas unusable. The fallback is planar, not box, so the delivered UVs do not cover all six views separately.",
+   "Planar overlap maps the left and right flanks onto the same texels. That duplicates the fur and is visible from the top/rear (the tail carries a patch of face texture).",
+   "1,348 triangles (0.93%) have zero UV area because they face the projection axis. They sample a line of atlas texels, which is why the chest and some leg edges look smeared rather than furred.",
+   "AO was measured but removed: on this overlapping unwrap it multiplied camo-like speckle into the fur.",
+   "The generated terrier is not colour-consistent across all eight views; where views disagree, the weighted bake produces the triangular patches visible on the chest in figure 45."
+  ],
+  "figures": [
+   "docs/img/43-dog-original.jpg",
+   "docs/img/44-dog-textured.jpg",
+   "docs/img/45-dog-closeup.jpg",
+   "docs/img/46-dog-fly.gif"
+  ],
+  "command": "python -m spz_tex \"%TEMP%\\dog\\dog_uv.glb\" -p \"scruffy grey terrier with fluffy ears, wiry fur, dark muzzle\" --style \"scruffy grey terrier with fluffy ears, wiry fur, dark muzzle\" --views 8 --res 1024 --atlas 2048 --steps 18 --cfg 6 --seed 20261130 --unwrap never --ao --port 7860 --work-dir \"%TEMP%\\dog\\work\" --keep-work --save-views -o \"%TEMP%\\dog\\asset\"",
+  "full_recipe": [
+   "python -c \"from spz_tex.glb_texture import add_uvs; add_uvs(r'chienvolant_dog_fly_rigged_fixed.glb', r'dog_uv.glb')\"",
+   "run the spz_tex command above (add --control-weight 1.0 if a view collapses; none did here)",
+   "python -c \"from spz_tex.glb_texture import attach_texture; attach_texture(r'dog_uv.glb', r'atlas_noao.png', r'dog_textured.glb', material=0)\""
+  ],
+  "docs_img_total_bytes": 16670723
  }
 }

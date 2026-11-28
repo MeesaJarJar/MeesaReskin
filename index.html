@@ -1221,6 +1221,64 @@ replace_texture("pig_rigged.glb", "asset.png", "pig_pink.glb")</code></pre>
      in every documented run rather than an optional review.</p>
 </div>
 
+<h3>8.4 · The harder case: a rigged model with no UVs at all</h3>
+
+<p>
+  <code>chienvolant_dog_fly_rigged_fixed.glb</code> is the same kind of asset as §8.3 but with a fatal
+  difference: <b>no <code>TEXCOORD_0</code></b>. 62,936 vertices carrying position, normal, vertex
+  colour, joints and weights — and nothing to bake into. A real unwrap would renumber vertices and
+  silently invalidate the skin.
+</p>
+<p>
+  So UVs are generated <b>per existing vertex</b>: same count, same order, same attribute accessors,
+  with one new <code>TEXCOORD_0</code> accessor appended. The rig survives byte-for-byte — the original
+  BIN chunk is an identical prefix of the new file.
+</p>
+
+<figure>
+  <img src="docs/img/44-dog-textured.jpg" alt="The UV-less dog retextured as a scruffy grey terrier from four angles">
+  <figcaption>
+    <b>Same container, same rig, same cameras — only the fur changes.</b> 100% atlas coverage in 216 s,
+    eight views, 2048². Reads as a shaggy grey terrier from the side and front; the top view exposes the
+    compromise below.
+    <span class="stat">8 animations · 1 skin / 36 joints · 62,936 verts / 144,525 tris preserved</span>
+  </figcaption>
+</figure>
+
+<div class="duo">
+  <figure>
+    <img src="docs/img/43-dog-original.jpg" alt="The original untextured dog showing only vertex colours">
+    <figcaption><b>Baseline.</b> Vertex colours only — no image, no UVs. This is what the tool had to work with.</figcaption>
+  </figure>
+  <figure>
+    <img src="docs/img/45-dog-closeup.jpg" alt="One-to-one close-up of the retextured dog head">
+    <figcaption><b>1:1 head.</b> Recognisable, but soft: projection UVs put a limited texel budget on the face.</figcaption>
+  </figure>
+</div>
+
+<figure>
+  <img src="docs/img/46-dog-fly.gif" alt="Sixteen-frame Fly animation of the retextured dog">
+  <figcaption>
+    <b>The <code>Fly</code> clip, 16 frames.</b> Consecutive-frame differences 1.76–4.21/255, so the
+    animation still drives the mesh after the UV accessor was added and the texture spliced.
+  </figcaption>
+</figure>
+
+<div class="note">
+  <p><b>What projection UVs cost you, measured:</b></p>
+  <p><b>Box projection was rejected by its own check.</b> 26 micro-triangles had vertices in three
+     different grid cells, spanning up to 23% of the atlas and painting global diagonal bands. The
+     automatic fallback is <b>planar</b>: no cell seams, but the left and right flanks share texels —
+     visible as a patch of face texture on the tail in the top view.</p>
+  <p><b>1,348 triangles (0.93%) collapse to zero UV area</b> and smear on the chest and leg edges.</p>
+  <p><b>AO does not work with overlapping UVs.</b> The occlusion map came out as salt-and-pepper noise
+     and multiplied into the fur as camouflage patches; the delivered atlas is the bake with AO divided
+     back out. AO needs an injective layout.</p>
+  <p><b>Verdict:</b> usable for a background prop or a distant NPC, not a hero asset. The proper fix is
+     a real unwrap with weights transferred onto the new vertices — more machinery, and the honest next
+     step rather than a prompt tweak.</p>
+</div>
+
 <h2 id="numbers"><span class="num">09</span>Performance</h2>
 
 <div class="grid">

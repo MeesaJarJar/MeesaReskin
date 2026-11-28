@@ -134,6 +134,30 @@ def test_spherical_leaves_the_wrap_seam():
     assert uv[0, 1] < 0.5 < uv[-1, 1]
 
 
+def test_triplanar_blends_without_collapsing_a_face():
+    # A sphere samples all three projections; no vertex may collapse onto a
+    # single line (which is what catches a pure planar map).
+    theta = np.linspace(0.15, np.pi - 0.15, 18)
+    phi = np.linspace(0.0, 2.0 * np.pi, 36, endpoint=False)
+    grid_theta, grid_phi = np.meshgrid(theta, phi, indexing="ij")
+    vertices = np.stack(
+        [
+            np.sin(grid_theta) * np.cos(grid_phi),
+            np.cos(grid_theta),
+            np.sin(grid_theta) * np.sin(grid_phi),
+        ],
+        axis=-1,
+    ).reshape(-1, 3)
+    normals = vertices / np.linalg.norm(vertices, axis=1, keepdims=True)
+    uv = project_uvs(vertices, normals, method="triplanar", padding=0.0)
+    assert uv.shape == (vertices.shape[0], 2)
+    assert np.all((uv >= 0.0) & (uv <= 1.0))
+    assert np.ptp(uv[:, 0]) > 0.6 and np.ptp(uv[:, 1]) > 0.6
+    assert np.array_equal(
+        uv, project_uvs(vertices, normals, method="triplanar", padding=0.0)
+    )
+
+
 def test_planar_is_one_continuous_frame():
     # Longest axis Z becomes u, height Y becomes v; there are no cells, so two
     # vertices that differ only along X share both coordinates (front/back

@@ -20,7 +20,9 @@ accuracy:
 the thinnest bbox axis.  It overlaps the front and back of a model in UV space
 but cannot smear a micro-triangle across distant atlas cells, which is what a
 per-vertex six-cell box map does whenever three neighbouring vertices fall in
-three different cells.
+three different cells.  ``"triplanar"`` blends the three plane projections with
+smooth normal weights instead: no cell jumps and no collapsed axis, at the cost
+of shear and overlap.
 
 For a rigged asset that is the accepted cost.  The UVs are an approximate
 *texture carrier*, not a production unwrap: bake at high resolution and let the
@@ -304,9 +306,10 @@ def project_uvs(
         ``(V, 3)`` array-like of positions.
     normals:
         Optional ``(V, 3)`` array-like.  Used by ``"box"`` to choose each
-        vertex's dominant axis; when absent (or for a zero-length normal) the
-        direction from the bounding-box centre is used instead.  The other
-        methods ignore normals.
+        vertex's dominant axis and by ``"triplanar"`` to weight the three
+        projections; when absent (or for a zero-length normal) the direction
+        from the bounding-box centre is used instead.  Spherical, cylindrical
+        and planar ignore normals.
     method:
         ``"box"`` (six cells in a 3x2 grid), ``"spherical"`` (longitude/latitude
         around the longest bbox axis), ``"cylindrical"`` (angle around the
