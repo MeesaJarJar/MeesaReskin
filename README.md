@@ -94,7 +94,7 @@ below:
 ## 2. Install and requirements
 
 ```console
-git clone https://github.com/meesajarjar/MeesaReskin.git
+git clone https://github.com/MeesaJarJar/MeesaReskin.git
 cd MeesaReskin
 pip install -e .
 ```
