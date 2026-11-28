@@ -1639,6 +1639,18 @@ that the seam metric discriminates solid / noisy / per-view atlases) and
 `make_figures.py` (the figures in `docs/img/`). They import without any path
 existing; the ones that need a mesh or a server say so and exit with a message.
 
+### Commit identity
+
+Use the ID-prefixed GitHub noreply address, never the bare-username form:
+
+```
+git config user.name  "MeesaJarJar"
+git config user.email "170759341+MeesaJarJar@users.noreply.github.com"
+```
+
+Bare `<username>@users.noreply.github.com` addresses can be reused by GitHub and
+attribute commits to a different account. `.mailmap` pins the canonical identity.
+
 ## 11. Licence and attribution
 
 `spz-tex` / **MeesaReskin** is licensed **AGPL-3.0-or-later**.
