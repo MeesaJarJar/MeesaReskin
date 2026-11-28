@@ -386,7 +386,7 @@ Constraints:
 |---|---|---|
 | `mesh` | – | input mesh, point cloud or 3DGS splat (OBJ, GLB, PLY, STL, `.splat`, ...); it is never modified |
 | `-p/--prompt` | required¹ | positive prompt describing the surface texture |
-| `-n/--negative` | `low quality, blurry, jpeg artifacts, watermark, text, signature, deformed, seam, stretched` | negative prompt |
+| `-n/--negative` | `low quality, blurry, jpeg artifacts, watermark, text, signature, deformed, seam, stretched, person, human, human body, people, nude, naked, woman, man, portrait` | negative prompt; passing `--negative` replaces the whole string, so repeat any terms of the default you still want (see [content safety](#715-content-safety)) |
 | `-o/--output` | `./out/<mesh stem>_textured` | output directory or stem. A value with no extension that is an existing directory or ends with a path separator receives `<mesh stem>_textured` inside it (`-o out/` → `out/<mesh stem>_textured`); anything else is the stem (`-o hero.glb` writes `hero.glb`) |
 | `--format` | `both` | export format: `glb`, `obj` or `both` |
 | `--mode` | `auto` | `auto`, `controlnet` or `img2img` (see below) |
@@ -1329,7 +1329,124 @@ What this case taught:
    better UV packing (padding/gutter), or a dilation pass across islands —
    documented, not yet built.
 
-### 7.14 Performance
+### 7.14 Wolf and husky reskins (rigged flyer)
+
+The pig in §7.13 is a 50k-triangle quadruped with seven ground clips.
+`chiennoir_dog_fly_rigged.glb` is the same contract at two and a half times the
+triangles: 19.5 MB, **146,518 verts / 199,999 tris**, one skin with **36
+joints**, eight animations — `Idle`, `Walk`, `Run`, `Fidget`, `Attack1`,
+`Gethit`, `Die1` and **`Fly`** — and authored UVs. It takes the in-place recipe
+from §5.5 unchanged: bake into the authored layout with `--unwrap never`, then
+splice the PNG with `replace_texture`. Nothing is re-exported, so nothing about
+the rig is rebuilt.
+
+```console
+# bake one coat into the flyer's own UVs (no unwrap, no retopo)
+python -m spz_tex chiennoir_dog_fly_rigged.glb `
+  -p "grey timber wolf, thick silver-grey fur with a dark saddle and pale underside" `
+  --views 8 --res 1024 --atlas 2048 --steps 18 --cfg 6 --seed 20261201 `
+  --unwrap never --ao --port 7860
+
+# splice that atlas back, preserving skin + all eight animations
+python -c "from spz_tex.glb_texture import replace_texture; \
+replace_texture('chiennoir_dog_fly_rigged.glb', 'asset.png', 'out/wolf_grey.glb')"
+```
+
+The other four coats repeat the bake with their own prompt and `-o` stem; only
+the prompt, the output name and (for `red`) the seed differ.
+
+The `red` coat was re-run at `--seed 20261202` after the content check in §7.15;
+the other four share seed `20261201`.
+
+![Five wolf coats — black, grey, arctic, red and husky — on the same rigged flyer](docs/img/47-wolf-variants.jpg)
+
+*Five coats, one rig, eight 1024² depth-ControlNet views each baked into the
+2048 atlas. Only prompt, seed and (for `red`) the re-run differ. Every exported
+GLB still contains 8 animations, 1 skin, 36 joints and the source's 146,518
+verts / 199,999 tris, verified by re-parsing each file rather than assumed.
+191–231 s per coat · atlas coverage 97.44–97.51% · `seam_disagreement` 0.55–0.85
+· AO 0.373–1.000 (mean 0.933) · GLB 25.2–26.8 MB*
+
+| coat | verdict |
+|---|---|
+| red | strongest — russet body, cream throat, dark dorsal stripe; the only coat with large-scale contrast |
+| arctic | unmistakably white, and distinct from grey; the close-up reads as clumped fur rather than strands |
+| grey | clearly silver-grey, but the dark saddle survives only as a slightly darker back |
+| husky | grey/white with the eye markings; the black facial mask is fragmented |
+| black | the weakest reskin — the source is already black, so it differs mainly by gloss and loses the red eye |
+
+![Four orbit views of the grey timber wolf reskin](docs/img/48-wolf-grey.jpg)
+
+*Grey, four orbits. Silver-grey holds around the body and the pale underside
+survives; the requested dark saddle reads only as a marginally darker back,
+which is the UV limitation below, not a prompt failure.
+191 s · coverage 97.5% · seam 0.65 · GLB 26.5 MB*
+
+![Four orbit views of the Siberian husky reskin](docs/img/49-wolf-husky.jpg)
+
+*Husky, four orbits. Grey/white body and eye markings register on the head, but
+the black facial mask arrives in fragments rather than as one mask.
+231 s · coverage 97.5% · seam 0.68 · GLB 26.4 MB*
+
+![One-to-one close-up crop of the arctic wolf head, muzzle and chest](docs/img/50-wolf-closeup.jpg)
+
+*1:1 crop of the arctic coat. The white is unambiguous; what is not there is
+strand detail. The crop is nearest-neighbour from the 1400² frame, with no
+upscaling or sharpening, and the fur reads as clumped mass — the atlas cannot
+resolve individual hairs on a layout this fragmented.
+191 s · coverage 97.4% · seam 0.85 · AO 0.37–1.00 · GLB 25.9 MB*
+
+Measured on the rigged flyer (8 views, 1024², 2048 atlas, 18 steps, CFG 6, seed
+`20261201`, `red` re-run at `20261202`, `--unwrap never`, AO on):
+
+| check | source | five outputs |
+|---|---|---|
+| animation clips | 8 | 8 |
+| skins / joints | 1 / 36 | 1 / 36 |
+| vertices / triangles | 146,518 / 199,999 | 146,518 / 199,999 |
+| embedded PNG | – | SHA-256 equals the atlas |
+
+Outputs are `out/wolf_{grey,arctic,black,red,husky}.glb`. Every output was
+verified to keep all eight clips, the single skin and its 36 joints, and the
+146,518 / 199,999 counts, with the embedded PNG's SHA-256 matching the atlas that
+was baked.
+
+![Sixteen-frame Fly animation of the wolf, texture deforming with the skeleton](docs/img/51-wolf-fly.gif)
+
+*`Fly`, 16 frames, on the grey coat. The clip the pig did not have: max
+difference against frame 0 is 12.87/255 and consecutive frames differ by
+2.16–7.71/255, so the motion is real and continuous — the texture moves with the
+skeleton instead of sliding over it.*
+
+**Limitation cached for this asset:** its UV layout is tens of thousands of tiny
+islands. Large coat patterns therefore average out across islands: a saddle or a
+facial mask that needs to span a big area arrives diluted or fragmented, which is
+exactly why the grey saddle is weak and the close-up has no strand detail. The
+layout is also why coverage is 97% while large-scale pattern fidelity is not —
+this is a property of the source mesh's UVs, not of the projection.
+
+### 7.15 Content safety
+
+Text-to-texture is still text-to-image, and a camera aimed at the underside of a
+quadruped is not an object prompt. During the first wolf pass, one variant's
+**bottom** view generated a nude human figure behind the upside-down dog. It was
+caught by inspecting the view sheet before baking; nothing was committed or
+published, and the figures were still untracked.
+
+That variant was re-run at a new seed with negatives `person, human, human body,
+nude, naked, woman, man, people`, and all eight views were re-inspected. Raising
+ControlNet weight alone did **not** fix it — the seed change did.
+
+The CLI's `DEFAULT_NEGATIVE` now includes `person, human, human body, people,
+nude, naked, woman, man, portrait`. It deliberately omits "skin" and "face" so pig
+and leather materials still work, and `--negative` overrides the whole string
+rather than appending to it.
+
+Negatives reduce this class of drift; they do not guarantee against it. The
+reliable gate is inspecting the generated views before baking, and that
+inspection is now part of every documented run.
+
+### 7.16 Performance
 
 Diffusion dominates wall time; geometry is effectively free. On the six-view bag
 run the CPU rasteriser and bake together accounted for under 4 seconds out of
@@ -1432,7 +1549,7 @@ pip install -e .[dev]
 pytest -q
 ```
 
-**344 tests**, and the suite is fully offline by default: it builds a synthetic
+**345 tests**, and the suite is fully offline by default: it builds a synthetic
 UV sphere in a temporary directory and injects a fake generation client, so no
 server, GPU or network is touched.
 
@@ -1482,16 +1599,16 @@ assets rather than on the network:
 * `pig_rigged.glb` — the rig-preservation test **skips** when neither
   `SPZ_TEST_MESHES` nor `out/pig_rigged.glb` exists.
 
-So a clean clone runs 342 of them and skips 2; point the asset directory at a
+So a clean clone runs 343 of them and skips 2; point the asset directory at a
 checkout that has the reference meshes and the rest run:
 
 ```console
 # clean clone: neither asset present
-pytest -q                                  # 342 passed, 2 skipped
+pytest -q                                  # 343 passed, 2 skipped
 # reference meshes present, baked pig absent
-SPZ_TEST_MESHES=/path/to/test_meshes pytest -q   # 343 passed, 1 skipped
+SPZ_TEST_MESHES=/path/to/test_meshes pytest -q   # 344 passed, 1 skipped
 # both present (a local run leaves out/pig_rigged.glb behind)
-pytest -q                                  # 344 passed
+pytest -q                                  # 345 passed
 ```
 
 No test writes outside `tmp_path`, and the test helper never hardcodes a
