@@ -154,7 +154,7 @@
   <div class="card"><div class="k">Inputs</div><div class="v">4 kinds</div><div class="n">mesh · UV-less · splat · rigged GLB</div></div>
   <div class="card"><div class="k">Outputs</div><div class="v">GLB + OBJ</div><div class="n">atlas PNG · PBR maps · preview · turntable</div></div>
   <div class="card"><div class="k">Backends</div><div class="v">2</div><div class="n">A1111/Forge, or the bundled <code>spz_ctl</code> service</div></div>
-  <div class="card"><div class="k">Tests</div><div class="v">319</div><div class="n">offline by default; live paths opt-in</div></div>
+  <div class="card"><div class="k">Tests</div><div class="v">344</div><div class="n">offline by default; live paths opt-in</div></div>
 </div>
 
 <h3>Origin and credit</h3>
@@ -244,7 +244,7 @@
 <h2 id="cli"><span class="num">04</span>The CLI: <code>spz-tex</code></h2>
 
 <p>
-  A standalone Python package at <code>D:\repos\spz-texture-cli</code> that reimplements those ideas
+  A standalone Python package in this repository that reimplements those ideas
   without Unity, without a GPU, and without a project file.
 </p>
 
@@ -1280,12 +1280,12 @@ replace_texture("pig_rigged.glb", "asset.png", "pig_pink.glb")</code></pre>
 pip install -e .
 
 # full run — whole model, both formats
-python -m spz_tex "D:\models\barrel.obj" ^
+python -m spz_tex "model.obj" ^
   -p "chipped green painted iron barrel with rust, game texture" ^
   --views 6 --res 1024 --atlas 2048 -o out\barrel
 
 # no GPU server needed: check framing and depth only
-python -m spz_tex "D:\models\barrel.obj" -p "test" --dry-run
+python -m spz_tex "model.obj" -p "test" --dry-run
 
 # tests (offline)
 python -m pytest -q</code></pre>

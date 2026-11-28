@@ -21,6 +21,8 @@ dependencies = [
     "open3d>=0.18",  # point-cloud / gaussian-splat Poisson reconstruction
     "xatlas>=0.0.9",  # UV unwrapping for meshes without texture coordinates
     "plyfile>=1.0",  # reading point-cloud / splat PLY vertex payloads
+    "pygltflib>=1.16",  # in-place texture splicing into rigged/animated GLBs
+    "scipy>=1.10",  # KD-tree lookup in --retopo texture transfer
 ]
 
 [project.optional-dependencies]
