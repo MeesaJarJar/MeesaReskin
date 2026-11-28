@@ -1,4 +1,4 @@
-MeesaReskin / spz-tex
+﻿MeesaReskin / spz-tex
 =====================
 
 This project is a derivative work. It reimplements, in Python, the approach and
@@ -25,3 +25,14 @@ StableProjectorz itself is distributed under AGPL-3.0. See the upstream
 repository for its own third-party notices. This project redistributes no
 StableProjectorz source code; it is a reimplementation, and any defects in it
 belong to this project, not to the original authors.
+
+Sample assets (out/)
+----------------------
+
+The textured .glb files under out/ are produced by this repository's
+pipeline. The two untextured source rigs (pig_rigged.glb,
+chiennoir_dog_fly_rigged.glb) were supplied by the repository owner, who
+asserts the right to redistribute them; the derived textured files embed that
+same geometry. Anyone reusing these sample assets is responsible for confirming
+that the underlying model licences permit their use. Nothing here grants a
+licence to that third-party geometry beyond what its own terms allow.

@@ -6,7 +6,6 @@ dist/
 .venv/
 .pytest_cache/
 .ruff_cache/
-out/
 work/
 # Optional real assets used by the skip-when-absent tests.  They are not
 # redistributed; point SPZ_TEST_MESHES here or anywhere else.

@@ -172,6 +172,21 @@ The run writes its atlas to `work/<mesh stem>/atlas.png`. For the animated
 path, **that file is the payload** — copy or rename it to `asset.png` before
 calling `replace_texture`.
 
+## 3.1 Sample assets (`out/`)
+
+Every model discussed in this document is committed, so results can be opened without running diffusion:
+
+| file | what | MB |
+|---|---|---:|
+| `barrel_textured.glb` / `.obj` / `.mtl` / `.png` | worked example - green steel drum, then oak | 0.7 |
+| `pig_rigged.glb` | the source rigged pig (skinned, 7 clips) | 6.0 |
+| `pig_pink.glb` / `pig_boar.glb` / `pig_berkshire.glb` / `pig_mangalitsa.glb` / `pig_muddy.glb` | five pig hides, rig preserved | 10.4-11.0 |
+| `chiennoir_dog_fly_rigged.glb` | the source black dog (skinned, 8 clips incl. `Fly`) | 19.5 |
+| `wolf_grey.glb` / `wolf_arctic.glb` / `wolf_black.glb` / `wolf_red.glb` / `wolf_husky.glb` | five wolf/husky coats, rig preserved | 24.0-25.6 |
+| `dog_textured.glb` | the UV-less dog, projected UVs + spliced texture | 8.5 |
+
+Committed directly rather than through Git LFS, so a clone is about 230 MB. The two untextured source rigs were supplied by the repository owner, who asserts the right to redistribute them; see `NOTICE` - the derived files embed that geometry, and anyone reusing them must check the underlying model licences.
+
 ## 4. Pipeline, and how it maps to StableProjectorz
 
 ```text

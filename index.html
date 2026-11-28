@@ -1426,6 +1426,20 @@ python -m pytest -q</code></pre>
   model if you want conditioning to actually land — <code>--mode auto</code> tells you which you have.
 </p>
 
+<h3>Every sample ships with the repo</h3>
+<p>
+  The <code>out/</code> folder contains the models produced for this document, committed as-is
+  (~214 MB, no Git LFS): <code>barrel_textured</code> (steel and oak), the source rigs
+  <code>pig_rigged</code> and <code>chiennoir_dog_fly_rigged</code>, five <code>pig_*</code> hides,
+  five <code>wolf_*</code> coats, and <code>dog_textured</code> from the UV-less case. Open any of them
+  in Blender or a glTF viewer to inspect the result and check that the animations still play.
+</p>
+<p class="lede">
+  The two untextured source rigs were supplied by the repository owner, who asserts the right to
+  redistribute them. The textured files embed that same geometry, so reuse is subject to the
+  underlying model licences — see <code>NOTICE</code>.
+</p>
+
 <footer>
   <b>MeesaReskin</b> by MeesaJarJar — AGPL-3.0. Derived from
   <a href="https://github.com/IgorAherne/StableProjectorz">StableProjectorz</a> by Igor Aherne (AGPL-3.0);
