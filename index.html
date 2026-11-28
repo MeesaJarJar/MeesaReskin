@@ -1148,6 +1148,79 @@ replace_texture("pig_rigged.glb", "asset.png", "pig_pink.glb")</code></pre>
      packing (padding/gutter), or a dilation pass across islands — documented, not yet built.</p>
 </div>
 
+<h3>8.3 · A black dog, five wolf coats — and a safety failure</h3>
+
+<p>
+  The last asset is a second rigged flyer: <code>chiennoir_dog_fly_rigged.glb</code>, 19.5 MB,
+  <b>146,518 verts / 199,999 tris</b>, one skin with 36 joints, eight clips including <code>Fly</code>,
+  and this time with authored UVs. Same in-place recipe as the pigs — bake, splice, rig untouched.
+</p>
+
+<figure>
+  <img src="docs/img/47-wolf-variants.jpg" alt="Original black dog plus five coat variants: grey timber wolf, arctic wolf, black wolf, red wolf and Siberian husky">
+  <figcaption>
+    <b>One rig, five coats, 97.4–97.5% atlas coverage.</b> Eight depth-conditioned views each at
+    1024², baked into the 2048 atlas, AO applied, texture spliced into the original GLB. Every output
+    still carries <b>8 animations, 1 skin, 36 joints, 146,518 verts and 199,999 triangles</b>.
+    <span class="stat">191–231 s per coat · seam_disagreement 0.55–0.85 · glb 25.2–26.8 MB</span>
+  </figcaption>
+</figure>
+
+<table>
+  <thead><tr><th>Coat</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><code>red</code></td><td class="ok">strongest — russet body, cream throat, dark dorsal stripe; the only coat with large-scale contrast</td></tr>
+    <tr><td><code>arctic</code></td><td class="ok">unmistakably white, distinct from grey; close-up reads as clumped fur, not strands</td></tr>
+    <tr><td><code>grey</code></td><td class="warn">clearly silver-grey, but the requested dark saddle survives only as a slightly darker back</td></tr>
+    <tr><td><code>husky</code></td><td class="warn">grey/white with eye markings; the black facial mask is fragmented rather than clean</td></tr>
+    <tr><td><code>black</code></td><td class="bad">weakest as a reskin — the source is already a black dog, so it differs mainly by gloss and loses the red eye</td></tr>
+  </tbody>
+</table>
+
+<div class="duo">
+  <figure>
+    <img src="docs/img/48-wolf-grey.jpg" alt="Four orbit renders of the grey timber wolf coat">
+    <figcaption><b>Grey timber wolf.</b> Four orbits, same camera distance — the coat holds around the body.</figcaption>
+  </figure>
+  <figure>
+    <img src="docs/img/49-wolf-husky.jpg" alt="Four orbit renders of the Siberian husky coat">
+    <figcaption><b>Siberian husky.</b> Double coat reads; the facial mask is the weak point.</figcaption>
+  </figure>
+</div>
+
+<div class="duo">
+  <figure>
+    <img src="docs/img/50-wolf-closeup.jpg" alt="One-to-one close-up of the arctic wolf head">
+    <figcaption>
+      <b>1:1 arctic head.</b> Lit at a raking 18° with −0.35 EV so white does not clip. Honest limit:
+      at this texel density there is no strand-scale detail — it is clumped fur and a soft albedo.
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="docs/img/51-wolf-fly.gif" alt="Sixteen-frame Fly animation of the red wolf variant">
+    <figcaption>
+      <b>The <code>Fly</code> clip, 16 frames.</b> Frames differ by up to <b>12.87/255</b>, consecutive
+      frames 2.16–7.71 — the mesh really moves, so the rig survived the reskin.
+    </figcaption>
+  </figure>
+</div>
+
+<div class="note bad">
+  <p><b>Content-safety failure, and what it changed.</b> On the first pass one variant's
+     <b>bottom</b> view generated a nude human figure behind the upside-down dog. It was caught by
+     looking at the view sheet before anything was baked, committed or published — the figures were
+     still untracked, so nothing reached the public repo.</p>
+  <p>The variant was re-run at a new seed with explicit negatives (<code>person, human, human body,
+     nude, naked, woman, man, people</code>) and all eight views re-inspected at full size. Raising
+     ControlNet weight alone did <i>not</i> remove the figure; the seed change did.</p>
+  <p><b>Systemic change:</b> the CLI's default negative now includes those human-suppression terms.
+     It deliberately omits "skin" and "face", which would break the pig and leather cases — bare
+     animal skin is a legitimate material.</p>
+  <p><b>What this does not solve:</b> negatives reduce the rate, they do not guarantee it. The only
+     reliable gate is opening the generated views before they are baked, which is now an explicit step
+     in every documented run rather than an optional review.</p>
+</div>
+
 <h2 id="numbers"><span class="num">09</span>Performance</h2>
 
 <div class="grid">

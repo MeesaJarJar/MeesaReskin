@@ -1571,15 +1571,15 @@
   "files": [
    {
     "file": "docs/img/25-step-input.jpg",
-    "content": "3-up on one camera (az000_el+12, 1024\u00b2), each panel labelled and stamped: (1) the raw 366-face mesh as a flat mid-grey clay render (spz_tex.preview.render_textured with a 64\u00b2 square grey atlas), (2) the linear depth map used as ControlNet conditioning - byte-identical to work/views/az000_el+12_depth.png (mean abs diff 0.000), (3) the camera-space normals render the img2img fallback would seed from."
+    "content": "3-up on one camera (az000_el+12, 1024Â²), each panel labelled and stamped: (1) the raw 366-face mesh as a flat mid-grey clay render (spz_tex.preview.render_textured with a 64Â² square grey atlas), (2) the linear depth map used as ControlNet conditioning - byte-identical to work/views/az000_el+12_depth.png (mean abs diff 0.000), (3) the camera-space normals render the img2img fallback would seed from."
    },
    {
     "file": "docs/img/26-step-views.jpg",
-    "content": "The six generated views saved by --save-views in a 3x2 grid, each labelled with its camera label, generation time and bake time: az000 14.9/0.6 s, az090 14.7/0.6 s, az180 13.7/0.5 s, az270 13.7/0.6 s, top 13.7/0.6 s, bottom 13.7/0.6 s. All six are the same drum; none is a scene or a landscape; the top and bottom panels are the lid and the underside. Footer: 6 views, 1024\u00b2, 20 steps, CFG 6, seed 20261127."
+    "content": "The six generated views saved by --save-views in a 3x2 grid, each labelled with its camera label, generation time and bake time: az000 14.9/0.6 s, az090 14.7/0.6 s, az180 13.7/0.5 s, az270 13.7/0.6 s, top 13.7/0.6 s, bottom 13.7/0.6 s. All six are the same drum; none is a scene or a landscape; the top and bottom panels are the lid and the underside. Footer: 6 views, 1024Â², 20 steps, CFG 6, seed 20261127."
    },
    {
     "file": "docs/img/27-step-atlas.jpg",
-    "content": "The baked 2048\u00b2 atlas next to a 2x nearest crop of the body island at x 190-510, y 640-960: one continuous painted panel, no mosaic. UV shells cover 43.8% of the atlas (1,836,052 texels), coverage is 80.1% of that shell area, non-background texels are 51.2% of the atlas (2,148,300), mean luma 62.5 +/- 45.0, covered-pixel mean RGB 51.98/59.75/46.16 with std 42.19/44.16/39.29."
+    "content": "The baked 2048Â² atlas next to a 2x nearest crop of the body island at x 190-510, y 640-960: one continuous painted panel, no mosaic. UV shells cover 43.8% of the atlas (1,836,052 texels), coverage is 80.1% of that shell area, non-background texels are 51.2% of the atlas (2,148,300), mean luma 62.5 +/- 45.0, covered-pixel mean RGB 51.98/59.75/46.16 with std 42.19/44.16/39.29."
    },
    {
     "file": "docs/img/28-step-seam-ao.jpg",
@@ -1587,15 +1587,15 @@
    },
    {
     "file": "docs/img/29-final-render.jpg",
-    "content": "2x2 Blender Cycles orbits of %TEMP%/showcase/asset.glb at azimuth 0/90/180/270, 760\u00b2, 48 spp, through the existing studio script (framing and lighting matched to figures 11-13). The GLB is exactly as exported: metallicFactor 0, roughnessFactor 0.85, OPAQUE, embedded 2048\u00b2 PNG. All four angles read as the same weathered green painted steel drum, well lit and framed, with no black or untextured regions."
+    "content": "2x2 Blender Cycles orbits of %TEMP%/showcase/asset.glb at azimuth 0/90/180/270, 760Â², 48 spp, through the existing studio script (framing and lighting matched to figures 11-13). The GLB is exactly as exported: metallicFactor 0, roughnessFactor 0.85, OPAQUE, embedded 2048Â² PNG. All four angles read as the same weathered green painted steel drum, well lit and framed, with no black or untextured regions."
    },
    {
     "file": "docs/img/30-final-closeup.jpg",
-    "content": "1:1 detail: a 1200x760 unresampled crop of a 1200\u00b2 Cycles render at azimuth 315\u00b0, 64 spp. Sharp at native pixel density; rivets, chipped enamel, rust streaks and the fine vertical paint grain all hold up with no smearing. The body island is 742 x 2,012 texels of the 2048\u00b2 atlas. The dark wedge at the top rim is a notch in the source mesh (it renders in the flat clay pass too), not an unpainted texel."
+    "content": "1:1 detail: a 1200x760 unresampled crop of a 1200Â² Cycles render at azimuth 315Â°, 64 spp. Sharp at native pixel density; rivets, chipped enamel, rust streaks and the fine vertical paint grain all hold up with no smearing. The body island is 742 x 2,012 texels of the 2048Â² atlas. The dark wedge at the top rim is a notch in the source mesh (it renders in the flat clay pass too), not an unpainted texel."
    },
    {
     "file": "docs/img/31-final-turntable.gif",
-    "content": "12 frames at 480 px (30\u00b0 apart, 90 ms per frame, 1.23 MB, one shared 256-colour palette, key light fixed in world space) rendered from the same asset.glb."
+    "content": "12 frames at 480 px (30Â° apart, 90 ms per frame, 1.23 MB, one shared 256-colour palette, key light fixed in world space) rendered from the same asset.glb."
    }
   ],
   "figures": [
@@ -1806,15 +1806,15 @@
    "files": [
     {
      "file": "docs/img/32-wood-render.jpg",
-     "content": "2x2 Blender Cycles orbits of %TEMP%/wood/asset.glb at azimuth 0/90/180/270, 760\u00b2, 48 spp, through the same studio script and with the same camera distance, lights and exposure as figure 29's steel drum. All four angles read as a wooden barrel with vertical staves and vertical grain; the dark iron straps and riveted hoops are distinguishable from the timber. No angle is black, untextured or shows baked scenery. Gradient check on the body: |dx|/|dy| = 1.74-1.83, so the grain runs along the staves, not around them."
+     "content": "2x2 Blender Cycles orbits of %TEMP%/wood/asset.glb at azimuth 0/90/180/270, 760Â², 48 spp, through the same studio script and with the same camera distance, lights and exposure as figure 29's steel drum. All four angles read as a wooden barrel with vertical staves and vertical grain; the dark iron straps and riveted hoops are distinguishable from the timber. No angle is black, untextured or shows baked scenery. Gradient check on the body: |dx|/|dy| = 1.74-1.83, so the grain runs along the staves, not around them."
     },
     {
      "file": "docs/img/33-wood-detail.jpg",
-     "content": "Two 688x688 native-pixel crops. Left: the 2048\u00b2 atlas body island, x 27-715, y 650-1338, rotated -90 deg so the staves read vertical (this mesh's UV u axis is height); visible are the staves, the dark iron bands with rivets and the view boundaries the seam blend relaxes. Right: the same scale in render space, a 1200\u00b2 Cycles render at azimuth 315 deg, 64 spp, cropped x 350-1038, y 460-1148 at 1:1 - sharp grain, no upscaling. Footer: 43.77% of the atlas is inside UV shells (1,836,052 texels), coverage 80.8% of the shells, non-background texels 51.27% of the atlas (2,150,344), painted mean luma 52.6 +/- 39.8, exported sizes."
+     "content": "Two 688x688 native-pixel crops. Left: the 2048Â² atlas body island, x 27-715, y 650-1338, rotated -90 deg so the staves read vertical (this mesh's UV u axis is height); visible are the staves, the dark iron bands with rivets and the view boundaries the seam blend relaxes. Right: the same scale in render space, a 1200Â² Cycles render at azimuth 315 deg, 64 spp, cropped x 350-1038, y 460-1148 at 1:1 - sharp grain, no upscaling. Footer: 43.77% of the atlas is inside UV shells (1,836,052 texels), coverage 80.8% of the shells, non-background texels 51.27% of the atlas (2,150,344), painted mean luma 52.6 +/- 39.8, exported sizes."
     },
     {
      "file": "docs/img/34-steel-vs-wood.jpg",
-     "content": "The az000 panel of figure 29 (green steel, seed 20261127) next to this run's az000 panel (oak, seed 20261128), both 760\u00b2, 48 spp, same camera, same lights, same exposure. The GLBs are bit-identical in geometry (max abs vertex diff 0.0) and an alpha render of both gives 310,792 silhouette pixels each with XOR = 0, so only the baked base colour differs. Each panel is labelled with its prompt and seed."
+     "content": "The az000 panel of figure 29 (green steel, seed 20261127) next to this run's az000 panel (oak, seed 20261128), both 760Â², 48 spp, same camera, same lights, same exposure. The GLBs are bit-identical in geometry (max abs vertex diff 0.0) and an alpha render of both gives 310,792 silhouette pixels each with XOR = 0, so only the baked base colour differs. Each panel is labelled with its prompt and seed."
     },
     {
      "file": "docs/img/35-wood-turntable.gif",
@@ -2462,5 +2462,537 @@
   },
   "docs_img_total_bytes": 13168121,
   "seed_refined": 20261129
+ },
+ "wolves": {
+  "date": "2026-11-28",
+  "asset": "out/chiennoir_dog_fly_rigged.glb (read-only; copied byte-for-byte to %TEMP%/wolf/<id>/chiennoir_dog_fly_rigged.glb for every run)",
+  "asset_facts": {
+   "bytes": 20433692,
+   "meshes": 1,
+   "vertices": 146518,
+   "triangles": 199999,
+   "attributes": [
+    "POSITION",
+    "NORMAL",
+    "TEXCOORD_0",
+    "JOINTS_0",
+    "WEIGHTS_0"
+   ],
+   "skins": 1,
+   "joints": 36,
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Fidget",
+    "Attack1",
+    "Gethit",
+    "Die1",
+    "Fly"
+   ],
+   "materials": 1,
+   "images": 1,
+   "embedded_atlas": "4096x4096 PNG, dark blue-black fur with a glowing red eye"
+  },
+  "method": {
+   "bake": "spz_tex.cli.run_texture with unwrap='never' so the authored TEXCOORD_0 layout is used unchanged; 8 cameras, 1024 px art, 2048 px atlas, 18 steps, CFG 6, AO on, seam blend on, no retopo, no atlas inpaint, no grow.",
+   "inject": "spz_tex.glb_texture.replace_texture appends the atlas PNG as a new bufferView, repoints images[0].bufferView and re-parses the container; animations, skins/joints, accessors, primitive counts and materials must match the source.",
+   "why_not_export": "a static spz_tex GLB export drops the skin and all eight clips, so only the baked atlas is taken from the pipeline and the original container is kept.",
+   "display_note": "the source material has baseColorFactor 0.4 and the glTF default metallicFactor 1.0 with no environment map; documentation renders rebuild a plain diffuse BSDF around the same image (texture pixels unmodified, identical treatment in every panel). Figure 50 uses a raking key at 18 deg elevation and -0.35 EV so the white coat does not clip; every other panel uses the pig-sheet studio at 0 EV."
+  },
+  "seed": 20261201,
+  "seeds": {
+   "grey": 20261201,
+   "arctic": 20261201,
+   "black": 20261201,
+   "red": 20261202,
+   "husky": 20261201
+  },
+  "settings": {
+   "views": 8,
+   "res": 1024,
+   "atlas": 2048,
+   "steps": 18,
+   "cfg": 6.0,
+   "sampler": "DPM++ 2M",
+   "scheduler": "Karras",
+   "mode": "auto -> controlnet",
+   "controlnet_model": "control_v11f1p_sd15_depth [cfd03158]",
+   "checkpoint": "realisticvisionv51_v51vae.safetensors",
+   "control_weight": 0.85,
+   "seam_blend": true,
+   "seam_band_px": 3,
+   "ao": true,
+   "ao_res": 512,
+   "ao_strength": 0.7,
+   "unwrap": "never (authored UVs)",
+   "retopo": null,
+   "atlas_inpaint": false,
+   "grow": false,
+   "negative_default": "low quality, blurry, jpeg artifacts, watermark, text, signature, deformed, seam, stretched",
+   "negative_red_rerun": "person, human, human body, nude, naked, woman, man, people, skin, text, watermark"
+  },
+  "server": "http://127.0.0.1:7860 (Forge 2.0.1)",
+  "safety_incident": {
+   "variant": "red",
+   "first_attempt_seed": 20261201,
+   "problem": "the bottom-view artwork (work/views/bottom_art.png) showed a nude woman beside the upside-down dog; the generated art was never part of a shipped GLB, but the view was rejected and the variant re-baked.",
+   "control_weight_retry": "a re-run at control weight 1.0 did not remove the figure, so the variant was regenerated at a new seed with explicit human/nudity negatives.",
+   "resolution": "seed 20261202 with negatives 'person, human, human body, nude, naked, woman, man, people, skin, text, watermark'; all eight new views contain only wolves.",
+   "deleted": [
+    "%TEMP%/wolf/red (whole first attempt: 8 art views incl. bottom_art.png, depth maps, views_views_sheet.jpg, atlas.png, static_export/)",
+    "%TEMP%/wolf/fig/red (renders of the first attempt)",
+    "%TEMP%/wolf/red_atlas_small.png",
+    "%TEMP%/wolf/probe/redbot (blank bottom probe of the first attempt)",
+    "out/wolf_red.glb (first attempt)",
+    "docs/img/47-wolf-variants.jpg and docs/img/51-wolf-fly.gif (rebuilt from the clean run)"
+   ],
+   "audit_other_four": {
+    "grey": "clean (double upside-down dog in top/bottom only)",
+    "arctic": "clean (double upside-down white wolf in top/bottom only)",
+    "black": "clean (double upside-down black wolf in top/bottom only)",
+    "husky": "clean (double upside-down husky with a collar in top/bottom only)"
+   }
+  },
+  "variants": {
+   "grey": {
+    "title": "grey timber wolf",
+    "prompt": "grey timber wolf, thick silver-grey fur with a dark saddle and pale underside",
+    "seed": 20261201,
+    "elapsed_s": 191.3,
+    "generate_s": 98.7,
+    "coverage_uv_atlas": 0.9751,
+    "coverage_estimated_surface": 1.0,
+    "uv_covered_frac_of_atlas": 0.6309,
+    "non_background_frac_of_atlas": 0.9955,
+    "covered_mean_rgb": [
+     106.4,
+     99.1,
+     97.0
+    ],
+    "saved_views": [
+     "az000_el+12",
+     "az060_el+12",
+     "az120_el+12",
+     "az180_el+12",
+     "az240_el+12",
+     "az300_el+12",
+     "top",
+     "bottom"
+    ],
+    "seam": {
+     "ratio": 0.6491,
+     "boundary_mean": 0.00252,
+     "interior_mean": 0.00388,
+     "boundary_pairs": 211849,
+     "interior_pairs": 4677011,
+     "boundary_texels_cli": 404098,
+     "band_px": 3,
+     "seconds": 9.15
+    },
+    "ao": {
+     "min": 0.373,
+     "max": 1.0,
+     "mean": 0.933,
+     "seconds": 19.55,
+     "png": "C:\\Users\\meesa\\AppData\\Local\\Temp\\wolf\\grey\\static_export\\dog_AO.png"
+    },
+    "atlas": "C:\\Users\\meesa\\AppData\\Local\\Temp\\wolf\\grey\\atlas.png",
+    "atlas_bytes": 5990990,
+    "atlas_sha256": "36bf1a12ca7a39cb9d0fd58d7a25e6cad9fb50415c7c75c4267b40ec1672fef9",
+    "glb": "D:\\repos\\spz-texture-cli\\out\\wolf_grey.glb",
+    "glb_bytes": 26477292,
+    "animations": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Fidget",
+     "Attack1",
+     "Gethit",
+     "Die1",
+     "Fly"
+    ],
+    "skins": 1,
+    "joints": 36,
+    "verts": 146518,
+    "tris": 199999,
+    "embedded_png_sha256_matches_atlas": true,
+    "structure_identical_to_source": {
+     "nodes": true,
+     "skins": true,
+     "animations": true,
+     "meshes": true,
+     "scenes": true,
+     "accessors": true,
+     "materials": true
+    },
+    "views_audit": "all 8 saved *_art.png inspected at full size: whole dog in every view, no person, no nudity, no room/landscape subject; top/bottom views contain a second, upside-down dog (a depth-view ambiguity of this asset) that lies outside the baked silhouette and does not reach the atlas"
+   },
+   "arctic": {
+    "title": "arctic wolf",
+    "prompt": "arctic wolf, thick white double coat with pale grey shading",
+    "seed": 20261201,
+    "elapsed_s": 190.7,
+    "generate_s": 88.8,
+    "coverage_uv_atlas": 0.9744,
+    "coverage_estimated_surface": 1.0,
+    "uv_covered_frac_of_atlas": 0.6309,
+    "non_background_frac_of_atlas": 0.9954,
+    "covered_mean_rgb": [
+     166.2,
+     168.4,
+     172.7
+    ],
+    "saved_views": [
+     "az000_el+12",
+     "az060_el+12",
+     "az120_el+12",
+     "az180_el+12",
+     "az240_el+12",
+     "az300_el+12",
+     "top",
+     "bottom"
+    ],
+    "seam": {
+     "ratio": 0.8488,
+     "boundary_mean": 0.00119,
+     "interior_mean": 0.0014,
+     "boundary_pairs": 212937,
+     "interior_pairs": 4672014,
+     "boundary_texels_cli": 406028,
+     "band_px": 3,
+     "seconds": 8.92
+    },
+    "ao": {
+     "min": 0.373,
+     "max": 1.0,
+     "mean": 0.933,
+     "seconds": 18.99,
+     "png": "C:\\Users\\meesa\\AppData\\Local\\Temp\\wolf\\arctic\\static_export\\dog_AO.png"
+    },
+    "atlas": "C:\\Users\\meesa\\AppData\\Local\\Temp\\wolf\\arctic\\atlas.png",
+    "atlas_bytes": 5451714,
+    "atlas_sha256": "06d4d6ea44810693f0e1efa34f0b3b12debce3daeae05b6620d7690402e1d8d1",
+    "glb": "D:\\repos\\spz-texture-cli\\out\\wolf_arctic.glb",
+    "glb_bytes": 25938016,
+    "animations": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Fidget",
+     "Attack1",
+     "Gethit",
+     "Die1",
+     "Fly"
+    ],
+    "skins": 1,
+    "joints": 36,
+    "verts": 146518,
+    "tris": 199999,
+    "embedded_png_sha256_matches_atlas": true,
+    "structure_identical_to_source": {
+     "nodes": true,
+     "skins": true,
+     "animations": true,
+     "meshes": true,
+     "scenes": true,
+     "accessors": true,
+     "materials": true
+    },
+    "views_audit": "all 8 saved *_art.png inspected at full size: whole dog in every view, no person, no nudity, no room/landscape subject; top/bottom views contain a second, upside-down dog (a depth-view ambiguity of this asset) that lies outside the baked silhouette and does not reach the atlas"
+   },
+   "black": {
+    "title": "black wolf",
+    "prompt": "black wolf, glossy charcoal fur with a grey muzzle",
+    "seed": 20261201,
+    "elapsed_s": 200.2,
+    "generate_s": 91.2,
+    "coverage_uv_atlas": 0.9751,
+    "coverage_estimated_surface": 1.0,
+    "uv_covered_frac_of_atlas": 0.6309,
+    "non_background_frac_of_atlas": 0.9955,
+    "covered_mean_rgb": [
+     22.3,
+     21.7,
+     27.2
+    ],
+    "saved_views": [
+     "az000_el+12",
+     "az060_el+12",
+     "az120_el+12",
+     "az180_el+12",
+     "az240_el+12",
+     "az300_el+12",
+     "top",
+     "bottom"
+    ],
+    "seam": {
+     "ratio": 0.5786,
+     "boundary_mean": 0.01644,
+     "interior_mean": 0.02841,
+     "boundary_pairs": 212225,
+     "interior_pairs": 4676635,
+     "boundary_texels_cli": 404760,
+     "band_px": 3,
+     "seconds": 11.66
+    },
+    "ao": {
+     "min": 0.373,
+     "max": 1.0,
+     "mean": 0.933,
+     "seconds": 28.89,
+     "png": "C:\\Users\\meesa\\AppData\\Local\\Temp\\wolf\\black\\static_export\\dog_AO.png"
+    },
+    "atlas": "C:\\Users\\meesa\\AppData\\Local\\Temp\\wolf\\black\\atlas.png",
+    "atlas_bytes": 4720439,
+    "atlas_sha256": "32be12f1749e5122246d5fdd0e19f947a2011a8a883adba60c70cd432b652639",
+    "glb": "D:\\repos\\spz-texture-cli\\out\\wolf_black.glb",
+    "glb_bytes": 25206740,
+    "animations": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Fidget",
+     "Attack1",
+     "Gethit",
+     "Die1",
+     "Fly"
+    ],
+    "skins": 1,
+    "joints": 36,
+    "verts": 146518,
+    "tris": 199999,
+    "embedded_png_sha256_matches_atlas": true,
+    "structure_identical_to_source": {
+     "nodes": true,
+     "skins": true,
+     "animations": true,
+     "meshes": true,
+     "scenes": true,
+     "accessors": true,
+     "materials": true
+    },
+    "views_audit": "all 8 saved *_art.png inspected at full size: whole dog in every view, no person, no nudity, no room/landscape subject; top/bottom views contain a second, upside-down dog (a depth-view ambiguity of this asset) that lies outside the baked silhouette and does not reach the atlas"
+   },
+   "red": {
+    "title": "red wolf",
+    "prompt": "red wolf, tawny russet fur with a cream throat and chest",
+    "seed": 20261202,
+    "elapsed_s": 218.4,
+    "generate_s": 115.8,
+    "coverage_uv_atlas": 0.9745,
+    "coverage_estimated_surface": 1.0,
+    "uv_covered_frac_of_atlas": 0.6309,
+    "non_background_frac_of_atlas": 0.9954,
+    "covered_mean_rgb": [
+     99.2,
+     75.0,
+     62.8
+    ],
+    "saved_views": [
+     "az000_el+12",
+     "az060_el+12",
+     "az120_el+12",
+     "az180_el+12",
+     "az240_el+12",
+     "az300_el+12",
+     "top",
+     "bottom"
+    ],
+    "seam": {
+     "ratio": 0.5498,
+     "boundary_mean": 0.00668,
+     "interior_mean": 0.01214,
+     "boundary_pairs": 212714,
+     "interior_pairs": 4672344,
+     "boundary_texels_cli": 405551,
+     "band_px": 3,
+     "seconds": 12.82
+    },
+    "ao": {
+     "min": 0.373,
+     "max": 1.0,
+     "mean": 0.933,
+     "seconds": 22.77,
+     "png": "C:\\Users\\meesa\\AppData\\Local\\Temp\\wolf\\red\\static_export\\dog_AO.png"
+    },
+    "atlas": "C:\\Users\\meesa\\AppData\\Local\\Temp\\wolf\\red\\atlas.png",
+    "atlas_bytes": 6309824,
+    "atlas_sha256": "ac2c70846aaa98a9b243c37d4d0ad35adc2718a8bf8c7070758f2ba77238f78d",
+    "glb": "D:\\repos\\spz-texture-cli\\out\\wolf_red.glb",
+    "glb_bytes": 26796124,
+    "animations": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Fidget",
+     "Attack1",
+     "Gethit",
+     "Die1",
+     "Fly"
+    ],
+    "skins": 1,
+    "joints": 36,
+    "verts": 146518,
+    "tris": 199999,
+    "embedded_png_sha256_matches_atlas": true,
+    "structure_identical_to_source": {
+     "nodes": true,
+     "skins": true,
+     "animations": true,
+     "meshes": true,
+     "scenes": true,
+     "accessors": true,
+     "materials": true
+    },
+    "views_audit": "all 8 saved *_art.png inspected at full size after the safety re-run: whole dog in every view, no person, no nudity, no text or scene backdrop as the subject; the top/bottom views repeat the upside-down dog, which stays outside the baked silhouette"
+   },
+   "husky": {
+    "title": "siberian husky",
+    "prompt": "siberian husky, grey and white double coat with a black facial mask",
+    "seed": 20261201,
+    "elapsed_s": 230.8,
+    "generate_s": 135.9,
+    "coverage_uv_atlas": 0.9751,
+    "coverage_estimated_surface": 1.0,
+    "uv_covered_frac_of_atlas": 0.6309,
+    "non_background_frac_of_atlas": 0.9954,
+    "covered_mean_rgb": [
+     138.3,
+     134.6,
+     133.7
+    ],
+    "saved_views": [
+     "az000_el+12",
+     "az060_el+12",
+     "az120_el+12",
+     "az180_el+12",
+     "az240_el+12",
+     "az300_el+12",
+     "top",
+     "bottom"
+    ],
+    "seam": {
+     "ratio": 0.6848,
+     "boundary_mean": 0.00232,
+     "interior_mean": 0.00339,
+     "boundary_pairs": 211920,
+     "interior_pairs": 4676715,
+     "boundary_texels_cli": 404228,
+     "band_px": 3,
+     "seconds": 11.75
+    },
+    "ao": {
+     "min": 0.373,
+     "max": 1.0,
+     "mean": 0.933,
+     "seconds": 20.83,
+     "png": "C:\\Users\\meesa\\AppData\\Local\\Temp\\wolf\\husky\\static_export\\dog_AO.png"
+    },
+    "atlas": "C:\\Users\\meesa\\AppData\\Local\\Temp\\wolf\\husky\\atlas.png",
+    "atlas_bytes": 5936214,
+    "atlas_sha256": "246abab35ba3f6e91c19b2c1009bf9d58bcd634de86002184c43bf77cb6b13d1",
+    "glb": "D:\\repos\\spz-texture-cli\\out\\wolf_husky.glb",
+    "glb_bytes": 26422516,
+    "animations": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Fidget",
+     "Attack1",
+     "Gethit",
+     "Die1",
+     "Fly"
+    ],
+    "skins": 1,
+    "joints": 36,
+    "verts": 146518,
+    "tris": 199999,
+    "embedded_png_sha256_matches_atlas": true,
+    "structure_identical_to_source": {
+     "nodes": true,
+     "skins": true,
+     "animations": true,
+     "meshes": true,
+     "scenes": true,
+     "accessors": true,
+     "materials": true
+    },
+    "views_audit": "all 8 saved *_art.png inspected at full size: whole dog in every view, no person, no nudity, no room/landscape subject; top/bottom views contain a second, upside-down dog (a depth-view ambiguity of this asset) that lies outside the baked silhouette and does not reach the atlas"
+   }
+  },
+  "verification": {
+   "structure": "All five outputs re-parsed: 8 animations each (Idle, Walk, Run, Fidget, Attack1, Gethit, Die1, Fly), 1 skin with 36 joints, 146,518 vertices, 199,999 triangles; nodes/skins/animations/meshes/scenes/accessors/materials semantically identical to the source.",
+   "texture": "SHA-256 of the bytes under images[0].bufferView equals SHA-256 of the injected atlas.png for all five variants; mimeType image/png, uri null.",
+   "renders": "all six panels of figure 47 are the same Idle frame 1 pose and silhouette; the only difference is the baked coat.",
+   "views": "every saved *_art.png was opened at 1024 px; no panel is a close-up, a human, or a scene in place of the dog."
+  },
+  "failed_or_partial": {
+   "grey": "reads as a pale silver-grey wolf; the requested dark saddle survives only as a slightly darker back, because this asset's UV layout is tens of thousands of tiny islands and the atlas averages large-scale coat pattern away.",
+   "black": "coat is glossy charcoal with a grey muzzle, but the source asset is already a black dog, so this is the least distinguishable from panel 0 (the red eye is gone, the coat is lighter and less blue).",
+   "husky": "grey/white double coat with dark eye markings and a pale chest; the black facial mask is fragmented rather than a clean mask for the same UV-island reason.",
+   "arctic": "white coat with grey shading; at 1:1 the coat reads as clumped fur with a smooth, soft albedo rather than individual strands (no strand texture exists at this texel density), so the close-up is the weakest figure.",
+   "red": "rebuilt clean; russet body with a cream throat and a dark dorsal stripe. The first seed is documented above and not shipped."
+  },
+  "figures": [
+   "docs/img/47-wolf-variants.jpg",
+   "docs/img/48-wolf-grey.jpg",
+   "docs/img/49-wolf-husky.jpg",
+   "docs/img/50-wolf-closeup.jpg",
+   "docs/img/51-wolf-fly.gif"
+  ],
+  "gif": {
+   "action": "Fly",
+   "variant": "red",
+   "frames": 16,
+   "duration_ms": 90,
+   "res": 480,
+   "azimuth": 312,
+   "elevation": 9,
+   "zoom": 1.25,
+   "diff_vs_frame0": [
+    7.199,
+    9.969,
+    11.445,
+    12.533,
+    12.867,
+    12.299,
+    10.68,
+    8.54,
+    6.483,
+    6.086,
+    6.884,
+    6.851,
+    6.319,
+    4.797,
+    3.971
+   ],
+   "diff_consecutive": [
+    7.199,
+    7.707,
+    5.938,
+    5.787,
+    3.147,
+    3.789,
+    6.822,
+    7.42,
+    6.24,
+    6.001,
+    4.52,
+    2.156,
+    2.738,
+    4.007,
+    2.568
+   ],
+   "note": "mean abs pixel difference /255 on the 480 px frames; the clip moves the mesh (max 12.87 vs frame 0, consecutive 2.16-7.71), so the GIF is a real animation."
+  },
+  "file_bytes": {
+   "47-wolf-variants.jpg": 182795,
+   "48-wolf-grey.jpg": 184826,
+   "49-wolf-husky.jpg": 187083,
+   "50-wolf-closeup.jpg": 125398,
+   "51-wolf-fly.gif": 1698139
+  },
+  "docs_img_total_bytes": 15565109
  }
 }

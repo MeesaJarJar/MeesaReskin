@@ -134,6 +134,25 @@ def test_spherical_leaves_the_wrap_seam():
     assert uv[0, 1] < 0.5 < uv[-1, 1]
 
 
+def test_planar_is_one_continuous_frame():
+    # Longest axis Z becomes u, height Y becomes v; there are no cells, so two
+    # vertices that differ only along X share both coordinates (front/back
+    # overlap is the documented cost).
+    vertices = np.array(
+        [
+            [0.0, 0.0, 0.0],
+            [0.5, 0.0, 0.0],
+            [0.0, 1.0, 4.0],
+            [0.5, 1.0, 4.0],
+        ]
+    )
+    uv = project_uvs(vertices, method="planar", padding=0.0)
+    assert np.allclose(uv[0], uv[1])
+    assert np.allclose(uv[2], uv[3])
+    assert np.isclose(uv[0, 0], 0.0) and np.isclose(uv[2, 0], 1.0)
+    assert np.isclose(uv[0, 1], 0.0) and np.isclose(uv[2, 1], 1.0)
+
+
 def test_cylindrical_height_follows_the_longest_axis():
     # Longest axis is Z; height must increase with Z.
     vertices = np.array(

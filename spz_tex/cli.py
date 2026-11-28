@@ -113,7 +113,12 @@ __all__ = [
 #: noisy output, baked-in text/watermarks and UV-seam artefacts.
 DEFAULT_NEGATIVE = (
     "low quality, blurry, jpeg artifacts, watermark, text, signature, "
-    "deformed, seam, stretched"
+    "deformed, seam, stretched, "
+    # Content guard. Object-centric prompts occasionally resolve to a human
+    # body -- observed once on a quadruped's underside view, which then baked a
+    # nude figure into the atlas. These terms suppress that class of drift.
+    # Deliberately excludes "skin" and "face" so animal/pig materials still work.
+    "person, human, human body, people, nude, naked, woman, man, portrait"
 )
 
 #: Atlas background shown where no camera saw the surface (8-bit sRGB).

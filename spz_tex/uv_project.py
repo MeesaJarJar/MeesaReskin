@@ -16,6 +16,12 @@ accuracy:
   or across the +/-180 degree wrap (spherical/cylindrical);
 * a quadruped's legs, ears and muzzle are foreshortened by axis projection.
 
+``"planar"`` is the extra, seam-free option: one continuous projection through
+the thinnest bbox axis.  It overlaps the front and back of a model in UV space
+but cannot smear a micro-triangle across distant atlas cells, which is what a
+per-vertex six-cell box map does whenever three neighbouring vertices fall in
+three different cells.
+
 For a rigged asset that is the accepted cost.  The UVs are an approximate
 *texture carrier*, not a production unwrap: bake at high resolution and let the
 atlas inpaint/seam blend hide the projective distortion.
@@ -31,7 +37,7 @@ import numpy as np
 __all__ = ["UvProjectionError", "project_uvs", "project_uvs_for_mesh"]
 
 #: Methods accepted by :func:`project_uvs`.
-METHODS = ("box", "spherical", "cylindrical")
+METHODS = ("box", "spherical", "cylindrical", "planar", "triplanar")
 
 #: Box packing: six axis/sign cells laid out over three columns and two rows,
 #: matching :func:`spz_tex.ingest.box_project_uv`.
@@ -197,14 +203,17 @@ def _spherical(vertices: np.ndarray, padding: float) -> np.ndarray:
 
 
 def _cylindrical(vertices: np.ndarray, padding: float) -> np.ndarray:
-    """Angle around the longest axis, scaled height along it.
+    """Angle around Y, scaled height along it.
 
-    The angular coordinate wraps (seam at +/-180 degrees); height is normalised
-    by the bounding box.  Both coordinates share the full square, so the
-    cylinder is packed as one 1x1 cell.
+    Y is the default because a standing character wraps naturally around the
+    vertical axis.  For a model that is nearly flat in Y (a plate, a terrain
+    patch) the longest bbox axis is used instead.  The angular coordinate wraps
+    (seam at +/-180 degrees); height is normalised by the bounding box.  Both
+    coordinates share the full square, so the cylinder is packed as one 1x1
+    cell.
     """
-    axis = _long_axis(vertices)
     low, high, extent, _ = _bbox(vertices)
+    axis = 1 if extent[1] >= 0.25 * float(extent.max()) else int(np.argmax(extent))
     other = [index for index in range(3) if index != axis]
     a1, a2 = other
 
@@ -214,6 +223,70 @@ def _cylindrical(vertices: np.ndarray, padding: float) -> np.ndarray:
     u = np.arctan2(dz, dx) / (2.0 * np.pi) + 0.5
     height = (vertices[:, axis] - low[axis]) / max(float(extent[axis]), 1e-12)
     return np.stack([u, height], axis=1)
+
+
+def _planar(vertices: np.ndarray, padding: float) -> np.ndarray:
+    """Single continuous projection through the thinnest bbox axis.
+
+    This is the no-seam fallback: one face of the box, with the two remaining
+    axes scaled to their bounding box.  It cannot smear a triangle across
+    distant atlas cells because every vertex shares one coordinate frame, at
+    the cost of overlapping the front and back of the model in UV space.
+    """
+    _, _, extent, normalized = _bbox(vertices)
+    plane = int(np.argmin(extent))
+    other = [index for index in range(3) if index != plane]
+    # Longest remaining axis becomes u (the dog's length), so the projection is
+    # landscape rather than portrait.
+    other.sort(key=lambda index: extent[index], reverse=True)
+    return normalized[:, other]
+
+
+def _triplanar(
+    vertices: np.ndarray, normals: np.ndarray | None, padding: float
+) -> np.ndarray:
+    """Blend the three planar projections with smooth normal weights.
+
+    Each vertex gets a weighted average of its side/top/front projections.  The
+    weights are ``|normal|^4``, so a surface facing one axis is projected almost
+    exclusively through it, while curved transitions blend.  Unlike a packed box
+    map there are no cell jumps, and unlike a single plane no axis collapses to
+    zero area.  The cost is UV overlap (front and back share texels) and some
+    projective shear.
+    """
+    _, _, _, normalized = _bbox(vertices)
+
+    if normals is None:
+        direction = normalized - 0.5
+    else:
+        direction = normals
+    length = np.linalg.norm(direction, axis=1)
+    unit = np.zeros_like(direction, dtype=np.float64)
+    usable = length > 1e-9
+    unit[usable] = direction[usable] / length[usable, None]
+    if not np.all(usable):
+        fallback = normalized - 0.5
+        fallback_length = np.linalg.norm(fallback, axis=1)
+        keep = (~usable) & (fallback_length > 1e-12)
+        unit[keep] = fallback[keep] / fallback_length[keep, None]
+        unit[(~usable) & (~keep)] = (0.0, 0.0, 1.0)
+
+    weights = np.abs(unit) ** 4
+    total = weights.sum(axis=1, keepdims=True)
+    weights = np.divide(weights, total, out=np.full_like(weights, 1.0 / 3.0), where=total > 1e-12)
+
+    # X -> (y, z), Y -> (x, z), Z -> (x, y).  Adjacent projections share one
+    # coordinate, which keeps the blend from spinning near a 45-degree edge.
+    side = normalized[:, [1, 2]]
+    top = normalized[:, [0, 2]]
+    front = normalized[:, [0, 1]]
+
+    uv = (
+        weights[:, 0, None] * side
+        + weights[:, 1, None] * top
+        + weights[:, 2, None] * front
+    )
+    return uv
 
 
 def project_uvs(
@@ -236,8 +309,10 @@ def project_uvs(
         methods ignore normals.
     method:
         ``"box"`` (six cells in a 3x2 grid), ``"spherical"`` (longitude/latitude
-        around the longest bbox axis) or ``"cylindrical"`` (angle around the
-        longest axis plus height).
+        around the longest bbox axis), ``"cylindrical"`` (angle around the
+        longest axis plus height), ``"planar"`` (one continuous projection
+        through the thinnest bbox axis) or ``"triplanar"`` (smoothly weighted
+        blend of the side/top/front projections).
     padding:
         Inset in UV units, in ``[0, 0.5)``.  Every result is clamped into
         ``[padding, 1 - padding]``.
@@ -252,8 +327,11 @@ def project_uvs(
     -----
     Every method is an approximate projection: texel density varies across the
     surface and seams exist at cell boundaries (box) or at the angular wrap
-    (spherical/cylindrical).  Spherical and cylindrical are included for
-    completeness and for round objects; a quadruped is best served by ``box``.
+    (spherical/cylindrical).  ``"planar"`` trades overlap for having no seam at
+    all, which makes it the safe choice for a connected organic mesh whose
+    vertices cannot be split.  Spherical and cylindrical are included for
+    completeness and for round objects; a quadruped is best served by
+    ``"planar"`` or ``"box"`` when its vertices can be duplicated.
     """
     key, pad = _check_options(method, padding)
     positions = _as_positions(vertices)
@@ -263,6 +341,10 @@ def project_uvs(
         uv = _box(positions, normal_array, pad)
     elif key == "spherical":
         uv = _spherical(positions, pad)
+    elif key == "planar":
+        uv = _planar(positions, pad)
+    elif key == "triplanar":
+        uv = _triplanar(positions, normal_array, pad)
     else:
         uv = _cylindrical(positions, pad)
     return _finish(uv, pad)
