@@ -1,5 +1,7 @@
 # MeesaReskin — `spz-tex`
 
+*Anything you can model, you can reskin.*
+
 `spz-tex` turns a text prompt into a baked texture on an arbitrary 3D asset:
 a UV-mapped mesh, a mesh with no UVs at all (unwrapped automatically), a
 gaussian-splat or point-cloud scan (reconstructed first), or a rigged,
@@ -101,10 +103,19 @@ pip install -e .
 
 `python -m spz_tex …` is equivalent to `spz-tex …`.
 
-**Python 3.10+.** The core dependencies are `numpy`, `trimesh`, `pillow` and
-`requests`; `open3d`, `xatlas` and `plyfile` are installed with the package but
-imported lazily, so a plain UV-mapped mesh run never pays for them. A 2048²
-atlas bake needs no GPU of its own — the rasteriser is CPU/numpy.
+| | |
+|---|---|
+| Runtime | Python ≥ 3.10 (tested on 3.12); all geometry is pure CPU — no GPU except for diffusion |
+| Core | `numpy`, `trimesh`, `pillow`, `requests` |
+| Installable extras | `xatlas` (unwrapping), `open3d` (Poisson / quadric), `plyfile` (splats), `scipy` (retopo transfer) — imported lazily, so a plain mesh run never touches them |
+| Test-only | `pytest`, `ruff`, `pygltflib` (verifies rigged-GLB surgery), `fastapi` + `httpx` (the `spz_ctl` routes) |
+| Backends | A1111/Forge on `:7860`, or the bundled `spz_ctl` FastAPI + diffusers service on `:7861` |
+| Rendering | own numpy rasteriser and soft preview renderer; Blender/Cycles only for the documentation sheets |
+
+A 2048² atlas bake needs no GPU of its own — the rasteriser is CPU/numpy.
+`--retopo` additionally needs `scipy` (the KD-tree transfer imports
+`scipy.spatial.cKDTree` lazily, so nothing else pays for it); a plain
+`pip install -e .` does not pull it in.
 
 You also need:
 
@@ -229,8 +240,11 @@ band is the part of the atlas no camera saw, so it stays empty.*
 
 ### How it maps to StableProjectorz internals
 
-The pipeline is a CPU/numpy port of StableProjectorz's projection stack, split
-into small, independently testable stages:
+The reference is StableProjectorz **v2.4.5** (Unity 6.2, Built-in Render
+Pipeline, C#/HLSL). Everything in the right-hand column below describes *that*
+codebase, not MeesaReskin; the left-hand column is where this project
+reimplements the same behaviour in Python. The pipeline is a CPU/numpy port of
+its projection stack, split into small, independently testable stages:
 
 | spz-tex | StableProjectorz |
 |---|---|
